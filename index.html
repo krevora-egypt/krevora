@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KREVORA V14 | نظام المقايسات الموحد</title><meta name="theme-color" content="#0c0d10"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#0c0d10;--side:#14161b;--panel:#191c22;--panel2:#20242b;--line:#30343d;--gold:#c8a45b;--gold2:#e0c27c;--txt:#f5f2ea;--muted:#9da3ad;--green:#6ec49a;--red:#e58a82}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{background:var(--side);border-left:1px solid var(--line);padding:18px 13px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:8px 10px 20px;border-bottom:1px solid var(--line);margin-bottom:15px}
+.brand h1{margin:0;color:var(--gold);letter-spacing:2px;font-size:27px}.brand p{margin:7px 0 0;color:var(--muted);font-size:12px}
+.nav-label{font-size:11px;color:#737b88;padding:13px 10px 6px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:right;border:0;background:transparent;color:#c7cbd2;padding:11px 12px;border-radius:9px;margin:3px 0}
+.nav button:hover,.nav button.active{background:#2b281f;color:var(--gold2)}
+.nav .ico{width:23px;text-align:center;font-size:16px}
+.side-foot{margin-top:20px;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:11px;line-height:1.7}
+main{min-width:0}.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#101216;position:sticky;top:0;z-index:5}
+.topbar .crumb{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:8px;align-items:center}
+.content{max-width:1350px;margin:auto;padding:25px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}
+h2{font-size:23px;margin:0 0 7px}h3{font-size:16px;margin:0 0 13px;color:var(--gold2)}
+.sub{color:var(--muted);font-size:13px;line-height:1.7}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field label{display:block;color:#c9b98f;font-size:12px;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:#101318;border:1px solid #3b414b;color:var(--txt);padding:11px;border-radius:8px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.btn{border:1px solid #55482e;background:#282b31;color:var(--txt);padding:10px 14px;border-radius:9px}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#17130b;font-weight:bold}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn.danger{border-color:#74413d;color:#ffb2aa}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{background:linear-gradient(145deg,#20232a,#17191e);border:1px solid var(--line);padding:16px;border-radius:12px}
+.stat small{display:block;color:var(--muted);margin-bottom:8px}.stat strong{font-size:22px;color:var(--gold2)}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.module{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px;text-align:right;color:var(--txt)}
+.module:hover{border-color:var(--gold)}.module b{display:block;margin:8px 0;color:var(--gold2)}.module span{color:var(--muted);font-size:12px;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 9px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--gold2);font-weight:600;background:#20232a}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.total{font-size:23px;color:var(--gold2);font-weight:bold}.pill{display:inline-block;border:1px solid #5d5034;border-radius:20px;padding:4px 9px;color:var(--gold2);font-size:11px}
+.notice{background:#29251d;border-right:3px solid var(--gold);padding:12px;border-radius:9px;color:#ded4bf;font-size:12px;line-height:1.8;margin-bottom:15px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.mobile-menu{display:none}
+.mobile-brand{display:none}
+.hidden{display:none!important}
+.small{font-size:11px;color:var(--muted)}
+.notice.warn{border-right-color:var(--red);background:#2d201e;color:#f0d9d5}.warn-pill{border-color:#74413d;color:#ffb2aa}label.btn{cursor:pointer;text-align:center}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;right:-270px;width:250px;transition:right .2s}.sidebar.open{right:0}.mobile-menu{display:inline-block}.content{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 14px}}
+@media(max-width:520px){.grid,.grid2{grid-template-columns:1fr}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.content{padding:12px}.panel{padding:13px}.stat{padding:12px}.module{padding:13px 11px;min-height:104px}.module b{font-size:14px}.module span{font-size:11px}.page-head{display:block}.page-head .btn{margin-top:10px;width:100%}.stat strong{font-size:18px}.mobile-brand{display:block;margin-bottom:14px}.mobile-brand h1{margin:0;color:var(--gold);letter-spacing:3px;font-size:30px}.mobile-brand p{margin:5px 0 0;color:var(--muted);font-size:12px}}
+@media print{.sub,.small{color:#333}.sidebar,.topbar,.no-print{display:none!important}.app{display:block}body{background:white;color:black}.content{max-width:none;padding:0}.panel,.stat{background:white;color:black;border:1px solid #bbb}th{background:#eee;color:#222}td{color:#222}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><h1>KREVORA</h1><p>نظام الحصر والتسعير وإدارة المقايسات</p></div>
+ <nav class="nav">
+  <div class="nav-label">الرئيسية</div>
+  <button class="active" data-page="home"><span class="ico">⌂</span>لوحة التحكم</button>
+  <button data-page="project"><span class="ico">▤</span>بيانات المشروع</button>
+  <div class="nav-label">محركات الحصر والتكلفة</div>
+  <button data-page="masonry"><span class="ico">▦</span>المباني والطوب</button>
+  <button data-page="plaster"><span class="ico">▤</span>المحارة</button>
+  <button data-page="plumbing"><span class="ico">♧</span>السباكة</button>
+  <button data-page="electric"><span class="ico">ϟ</span>الكهرباء</button>
+  <button data-page="insulation"><span class="ico">◈</span>العزل</button>
+  <button data-page="flooring"><span class="ico">▧</span>الأرضيات</button>
+  <button data-page="painting"><span class="ico">◩</span>الدهانات</button>
+  <button data-page="carpentry"><span class="ico">▣</span>النجارة والأبواب</button>
+  <button data-page="kitchen"><span class="ico">▤</span>المطابخ والأخشاب</button>
+  <button data-page="aluminum"><span class="ico">▥</span>الألوميتال والزجاج</button>
+  <button data-page="decor"><span class="ico">◇</span>الديكورات والتجليد</button>
+  <div class="nav-label">الإدارة والتسعير</div>
+  <button data-page="library"><span class="ico">▤</span>مكتبة الخامات والأسعار</button>
+  <button data-page="boq"><span class="ico">▧</span>المقايسة الموحدة</button>
+ </nav>
+ <div class="side-foot">نسخة محلية V14<br>البيانات محفوظة على هذا الجهاز والمتصفح فقط.</div>
+</aside>
+<main>
+ <div class="topbar"><div><button class="btn ghost mobile-menu" onclick="toggleMenu()">☰</button> <span class="crumb" id="crumb">الرئيسية / لوحة التحكم</span></div><div class="top-actions"><span class="pill">KREVORA V14</span></div></div>
+ <div class="content" id="content"></div>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const money=x=>(Number(x)||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
+const num=x=>(Number(x)||0).toLocaleString('ar-EG',{maximumFractionDigits:3});
+const read=(id)=>Number($(id)?.value||0);
+const get=(id,def=0)=>Number($(id)?.value??def)||0;
+let page='home', currentResult=null;
+let project=safeLoad('kr10_project',{});
+let prices=safeLoad('kr10_prices',{});
+let boq=safeLoad('kr10_boq',[]);
+let pricing=safeLoad('kr11_pricing',{overhead:0,contingency:0,profit:0,tax:0});
+const pageNames={home:'لوحة التحكم',project:'بيانات المشروع',masonry:'المباني والطوب',plaster:'المحارة',plumbing:'السباكة',electric:'الكهرباء',insulation:'العزل',flooring:'الأرضيات',painting:'الدهانات',carpentry:'النجارة والأبواب',kitchen:'المطابخ والأخشاب',aluminum:'الألوميتال والزجاج',decor:'الديكورات والتجليد',library:'مكتبة الخامات والأسعار',boq:'المقايسة الموحدة'};
+const priceMeta={
+brick:['طوبة','طوبة'],cement:['أسمنت','شيكارة 50 كجم'],sand:['رمل','م³'],masonryLabor:['مصنعية مباني','م²'],
+plasterCement:['أسمنت محارة','شيكارة 50 كجم'],plasterSand:['رمل محارة','م³'],plasterLabor:['مصنعية محارة','م²'],
+coldPipe:['ماسورة تغذية باردة','متر'],hotPipe:['ماسورة تغذية ساخنة','متر'],drainPipe:['ماسورة صرف','متر'],plumbFitting:['وصلات وأكواع','قطعة'],valve:['محبس','قطعة'],sanitary:['جهاز صحي','قطعة'],plumbLabor:['مصنعية سباكة','نقطة'],
+conduit:['ماسورة كهرباء','متر'],wire:['سلك كهرباء','متر'],box:['علبة كهرباء','قطعة'],socket:['مخرج قوى','نقطة'],switch:['مفتاح','نقطة'],light:['نقطة إنارة','نقطة'],panel:['لوحة توزيع','قطعة'],electricLabor:['مصنعية كهرباء','نقطة'],
+membrane:['مادة عزل','كجم'],primer:['برايمر','كجم'],mesh:['شبك عزل','م²'],insulationLabor:['مصنعية عزل','م²'],
+tile:['بلاط/سيراميك','م²'],adhesive:['لاصق بلاط','كجم'],grout:['مادة ملء فواصل','كجم'],floorExtra:['مستلزمات أرضيات','م²'],floorLabor:['مصنعية تركيب','م²'],
+putty:['معجون','كجم'],paintPrimer:['بطانة','لتر'],topcoat:['دهان نهائي','لتر'],sandpaper:['صنفرة ومستهلكات','م²'],paintLabor:['مصنعية دهان','م²'],
+woodBoard:['لوح خشب/مصنعية خامة','لوح'],hinge:['مفصلة','قطعة'],handle:['مقبض','قطعة'],carpLabor:['مصنعية نجارة','م²'],
+kitchenBoard:['ألواح جسم المطبخ','م²'],kitchenAccessory:['إكسسوارات مطبخ متنوعة','طقم'],kitchenLabor:['مصنعية تصنيع وتركيب مطبخ','م طولي'],
+kitchenDoorBoard:['ألواح الأبواب والواجهات','م²'],kitchenBackBoard:['ألواح الظهر','م²'],kitchenEdge:['شريط حواف PVC','م طولي'],kitchenHinge:['مفصلة باب مطبخ','قطعة'],kitchenRunner:['طقم مجرى درج','طقم'],kitchenHandle:['مقبض مطبخ','قطعة'],kitchenLeg:['رجل وحدة','قطعة'],kitchenSkirting:['وزرة مطبخ','م طولي'],kitchenShelfBoard:['لوح رف داخلي','م²'],kitchenWorktop:['سطح عمل / رخامة مطبخ','م²'],kitchenBacksplash:['وزرة خلفية / ظهر رخامة','م²'],kitchenSink:['حوض مطبخ','قطعة'],kitchenTap:['خلاط مطبخ','قطعة'],
+alumProfile:['قطاع ألومنيوم','كجم'],glass:['زجاج','م²'],alumAccessory:['إكسسوارات ألوميتال','طقم'],alumLabor:['مصنعية ألوميتال','م²'],
+decorMaterial:['خامة ديكور/تجليد','م²'],decorLabor:['مصنعية ديكور','م²']
+};
+function toggleMenu(){$('sidebar').classList.toggle('open')}
+function go(p){page=p;currentResult=null;resultStale=false;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('crumb').textContent='KREVORA / '+pageNames[p];$('sidebar').classList.remove('open');render()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function field(id,label,val,unit='',type='number'){return `<div class="field"><label>${label}${unit?' ('+unit+')':''}</label><input id="${id}" type="${type}" ${type==='number'?'min="0" step="any"':''} value="${esc(val??'')}"></div>`}
+function selectField(id,label,opts){return `<div class="field"><label>${label}</label><select id="${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`}
+function panel(title,body){return `<section class="panel"><h3>${title}</h3>${body}</section>`}
+function render(){if(page==='home')home();else if(page==='project')projectPage();else if(page==='library')libraryPage();else if(page==='boq')boqPage();else if(page==='kitchen')kitchenPage();else calcPage(page)}
+function home(){
+let total=boq.reduce((s,x)=>s+x.total,0),count=boq.length;
+$('content').innerHTML=`<div class="mobile-brand"><h1>KREVORA</h1><p>نظام الحصر والتسعير وإدارة المقايسات</p></div><div class="page-head"><div><h2>أهلاً بك في KREVORA</h2><div class="sub">كل أدوات الحصر والتسعير والمقايسات في مكان واحد.</div></div><button class="btn primary" onclick="go('project')">بيانات المشروع</button></div>
+<div class="stats"><div class="stat"><small>عدد بنود المقايسة</small><strong>${num(count)}</strong></div><div class="stat"><small>إجمالي المقايسة الحالية</small><strong>${money(total)}</strong></div><div class="stat"><small>الخامات المسجلة</small><strong>${Object.keys(priceMeta).filter(k=>prices[k]>0).length}</strong></div><div class="stat"><small>حالة المشروع</small><strong style="font-size:16px">${project.name?'قيد التسعير':'لم يبدأ بعد'}</strong></div></div>
+${panel('ابدأ من القسم المطلوب',`<div class="module-grid">${[['masonry','▦','المباني والطوب','حساب الطوب والمونة والأسمنت والرمل'],['plaster','▤','المحارة','حساب المونة ومكونات المحارة'],['plumbing','♧','السباكة','المواسير والوصلات والمحابس والنقاط'],['electric','ϟ','الكهرباء','المواسير والأسلاك والعلب والنقاط'],['insulation','◈','العزل','مواد العزل والبرايمر والشبك'],['flooring','▧','الأرضيات','عدد البلاطات واللاصق والفواصل'],['painting','◩','الدهانات','المعجون والبطانة والدهان'],['carpentry','▣','النجارة والأبواب','تسعير الأبواب والنجارة'],['kitchen','▤','المطابخ والأخشاب','وحدات المطبخ والخامات والإكسسوارات'],['aluminum','▥','الألوميتال والزجاج','القطاعات والزجاج والإكسسوارات'],['decor','◇','الديكورات والتجليد','الخامات والمصنعية']].map(x=>`<button class="module" onclick="go('${x[0]}')"><span>${x[1]}</span><b>${x[2]}</b><span>${x[3]}</span></button>`).join('')}</div>`)}
+${panel('المقايسة الموحدة',`<div class="sub">كل بند تضيفه من أي قسم يظهر هنا في إجمالي واحد، ويمكنك طباعته للعميل أو تصديره أو مراجعة ملخصه الداخلي.</div><div class="actions"><button class="btn primary" onclick="go('boq')">فتح المقايسة (${count} بند)</button><button class="btn" onclick="go('library')">تحديث مكتبة الأسعار</button></div>`)}
+<div class="notice">تنبيه: KREVORA V14 نسخة محلية للاستخدام والاختبار، وليست منصة سحابية. الحفظ على هذا الجهاز والمتصفح فقط، فصدّر نسخة احتياطية بانتظام. الأسعار ومعدلات الاستهلاك مسؤولية المستخدم وتحتاج تحققًا من المورد والرسومات قبل اعتماد أي سعر.</div>`;
+}
+function projectPage(){
+$('content').innerHTML=`<div class="page-head"><div><h2>بيانات المشروع</h2><div class="sub">بيانات رأس المقايسة التي ستظهر في الطباعة للعميل.</div></div></div><section class="panel"><div class="grid">${field('prjName','اسم المشروع',project.name||'','','text')}${field('client','اسم العميل',project.client||'','','text')}${field('location','الموقع',project.location||'','','text')}${field('date','تاريخ المقايسة',project.date||new Date().toISOString().slice(0,10),'','date')}${field('engineer','إعداد / مسؤول التسعير',project.engineer||'','','text')}${field('notes','ملاحظات عامة',project.notes||'','','text')}</div><h3 style="margin-top:22px">إعدادات التسعير العامة</h3><div class="sub">تُطبق على البنود عند حسابها فقط، ولا تغيّر بنودًا أُضيفت سابقًا. الربح نسبة على التكلفة قبل الربح، والضريبة تُحسب بعد الربح.</div><div class="grid">${field('overhead','مصاريف غير مباشرة',pricing.overhead,'%')}${field('contingency','احتياطي / مخاطر',pricing.contingency,'%')}${field('profit','الربح على التكلفة',pricing.profit,'%')}${field('tax','الضريبة',pricing.tax||0,'%')}</div><div class="actions"><button class="btn primary" onclick="saveProject()">حفظ بيانات المشروع</button><button class="btn" onclick="go('boq')">عرض المقايسة</button><button class="btn danger" onclick="newProject()">بدء مشروع جديد</button></div></section>
+<section class="panel"><h3>النسخ الاحتياطي</h3><div class="sub">الحفظ الحالي على هذا الجهاز والمتصفح فقط. صدّر نسخة احتياطية بانتظام، خصوصًا قبل تغيير الهاتف أو مسح بيانات المتصفح.</div><div class="actions"><button class="btn primary" onclick="exportBackup()">تصدير نسخة احتياطية JSON</button><label class="btn" style="display:inline-block">استيراد نسخة احتياطية<input type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)"></label></div></section>`;
+}
+function saveProject(){
+if(!validateNonNegative(['overhead','contingency','profit','tax']))return;
+project={name:$('prjName').value.trim(),client:$('client').value.trim(),location:$('location').value.trim(),date:$('date').value,engineer:$('engineer').value.trim(),notes:$('notes').value.trim()};
+pricing={overhead:Math.max(0,Number($('overhead').value)||0),contingency:Math.max(0,Number($('contingency').value)||0),profit:Math.max(0,Number($('profit').value)||0),tax:Math.max(0,Number($('tax').value)||0)};
+if(persist())alert('تم حفظ بيانات المشروع وإعدادات التسعير على هذا الجهاز.');
+}
+function libraryPage(){
+let rows=Object.entries(priceMeta);
+$('content').innerHTML=`<div class="page-head"><div><h2>مكتبة الخامات والأسعار</h2><div class="sub">مكتبة واحدة مشتركة لكل الأقسام. السعر بالجنيه لكل وحدة بيع موضحة.</div></div><button class="btn primary" onclick="saveLibrary()">حفظ المكتبة</button></div>
+<div class="notice">لا توجد أسعار افتراضية حتى لا نعرض سعرًا غير موثق على أنه سعر سوق. <b>حجم عبوة الشراء</b> اختياري: إذا كان سعر الدهان للتر والعبوة 10 لتر اكتب 10، فيقرّب التطبيق الشراء لأعلى ويظهر الفائض. اتركه صفرًا إذا اشتريت بالوحدة نفسها.</div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>الخامة / الخدمة</th><th>وحدة البيع</th><th>السعر (ج.م)</th><th>حجم عبوة الشراء</th><th>المورد</th><th>الجودة / المواصفة</th><th>مصدر السعر</th><th>تاريخ التحديث</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><td>${esc(v[0])}${prices[k]>0?'':' <span class="pill warn-pill">بدون سعر</span>'}${priceAgeDays(k)>180?' <span class="pill warn-pill">سعر قديم</span>':''}</td><td>${esc(v[1])}</td><td style="min-width:120px"><input id="price_${k}" type="number" min="0" step="0.01" value="${prices[k]||''}" placeholder="السعر"></td><td style="min-width:110px"><input id="pack_${k}" type="number" min="0" step="any" value="${prices['_pack_'+k]||''}" placeholder="اختياري"></td><td style="min-width:140px"><input id="supplier_${k}" value="${esc(prices['_s_'+k]||'')}" placeholder="اسم المورد"></td><td style="min-width:130px"><input id="quality_${k}" value="${esc(prices['_q_'+k]||'')}" placeholder="الجودة"></td><td style="min-width:130px"><input id="source_${k}" value="${esc(prices['_src_'+k]||'')}" placeholder="عرض سعر / فاتورة"></td><td style="min-width:140px"><input id="date_${k}" type="date" value="${esc(prices['_d_'+k]||'')}"></td></tr>`).join('')}</tbody></table></div><div class="actions"><button class="btn primary" onclick="saveLibrary()">حفظ جميع الأسعار</button><button class="btn ghost" onclick="exportLibrary()">تصدير المكتبة CSV</button></div></section>`;
+}
+function saveLibrary(){
+for(const k of Object.keys(priceMeta)){if(Number($('price_'+k).value)<0||Number($('pack_'+k).value)<0){alert('لا يمكن إدخال سعر أو حجم عبوة سالب: '+priceMeta[k][0]);return}}
+Object.keys(priceMeta).forEach(k=>{prices[k]=Math.max(0,Number($('price_'+k).value)||0);prices['_pack_'+k]=Math.max(0,Number($('pack_'+k).value)||0);prices['_s_'+k]=$('supplier_'+k).value.trim();prices['_q_'+k]=$('quality_'+k).value.trim();prices['_src_'+k]=$('source_'+k).value.trim();prices['_d_'+k]=$('date_'+k).value});
+currentResult=null;resultStale=false;
+if(persist())alert('تم حفظ مكتبة الأسعار. أعد حساب أي بند قبل إضافته حتى يستخدم الأسعار الجديدة.');
+}
+function exportLibrary(){let rows=[['الخامة','الوحدة','السعر','حجم عبوة الشراء','المورد','الجودة','مصدر السعر','تاريخ التحديث'],...Object.entries(priceMeta).map(([k,v])=>[v[0],v[1],prices[k]||0,prices['_pack_'+k]||'',prices['_s_'+k]||'',prices['_q_'+k]||'',prices['_src_'+k]||'',prices['_d_'+k]||''])];downloadCSV('KREVORA_Materials.csv',rows)}
+const moduleConfig={
+masonry:{title:'المباني والطوب',fields:[['L','طول الحائط',4,'م'],['H','ارتفاع الحائط',3,'م'],['O','مساحة الفتحات المخصومة',0,'م²'],['wall','سمك الحائط',[['0.12','12 سم'],['0.25','25 سم']],null],['bw','طول الطوبة',25,'سم'],['bh','ارتفاع الطوبة',6,'سم'],['bd','عرض/سمك الطوبة',12,'سم'],['joint','سمك اللحام',1,'سم'],['waste','هالك الطوب والمونة',5,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'masonry'},
+plaster:{title:'المحارة الأسمنتية',fields:[['area','المساحة الصافية',20,'م²'],['thick','متوسط السمك',20,'مم'],['waste','هالك المونة',10,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'plaster'},
+plumbing:{title:'السباكة',fields:[['coldPts','نقاط التغذية الباردة',6,'نقطة'],['hotPts','نقاط التغذية الساخنة',3,'نقطة'],['drainPts','نقاط الصرف',4,'نقطة'],['coldLen','طول مواسير البارد',24,'م'],['hotLen','طول مواسير الساخن',12,'م'],['drainLen','طول مواسير الصرف',18,'م'],['fitPer','وصلات لكل نقطة',3,'قطعة'],['valves','عدد المحابس',6,'قطعة'],['sanitary','عدد الأجهزة الصحية',4,'قطعة'],['waste','هالك المواسير والوصلات',7,'%']],kind:'plumbing'},
+electric:{title:'الكهرباء',fields:[['lights','نقاط الإنارة',12,'نقطة'],['sockets','مخارج القوى',10,'نقطة'],['switches','المفاتيح',8,'نقطة'],['conPer','متوسط مواسير لكل نقطة',5,'م/نقطة'],['wireRuns','مسارات الأسلاك داخل الماسورة',3,'مسار'],['wirePer','متوسط طول السلك لكل نقطة',5,'م/نقطة'],['boxPer','علب لكل نقطة',1,'علبة/نقطة'],['panels','لوحات التوزيع',1,'لوحة'],['waste','هالك',10,'%']],kind:'electric'},
+insulation:{title:'العزل',fields:[['area','المساحة',50,'م²'],['coats','عدد الأوجه',2,'وجه'],['rate','استهلاك المادة لكل وجه',1.5,'كجم/م²'],['primerRate','استهلاك البرايمر',1,'كجم/م²'],['waste','هالك',5,'%']],kind:'insulation'},
+flooring:{title:'الأرضيات',fields:[['area','المساحة',50,'م²'],['tileL','طول البلاطة',60,'سم'],['tileW','عرض البلاطة',60,'سم'],['waste','هالك وقص',7,'%'],['adhRate','استهلاك اللاصق',4,'كجم/م²'],['groutRate','استهلاك ملء الفواصل',0.3,'كجم/م²']],kind:'flooring'},
+painting:{title:'الدهانات',fields:[['area','المساحة',100,'م²'],['puttyCoats','أوجه المعجون',2,'وجه'],['puttyRate','استهلاك المعجون لكل وجه',0.8,'كجم/م²'],['primerCoats','أوجه البطانة',1,'وجه'],['primerRate','استهلاك البطانة لكل وجه',0.12,'لتر/م²'],['paintCoats','أوجه الدهان النهائي',2,'وجه'],['paintRate','استهلاك الدهان لكل وجه',0.12,'لتر/م²'],['waste','هالك',5,'%']],kind:'painting'},
+carpentry:{title:'النجارة والأبواب',fields:[['qty','عدد الأبواب / الوحدات',1,'وحدة'],['width','عرض الوحدة',0.9,'م'],['height','ارتفاع الوحدة',2.1,'م'],['faceFactor','عدد الأوجه المحسوبة',2,'وجه'],['frameFactor','معامل الإطار والتجهيز',1.15,'معامل'],['sheetArea','مساحة اللوح التجاري',2.88,'م²/لوح'],['hingeQty','عدد المفصلات لكل وحدة',3,'قطعة/وحدة'],['handleQty','عدد المقابض لكل وحدة',1,'قطعة/وحدة']],kind:'assembly'},
+aluminum:{title:'الألوميتال والزجاج',fields:[['area','مساحة الشغل',5,'م²'],['profileKg','معدل وزن القطاعات',12,'كجم/م²'],['glassRatio','نسبة مساحة الزجاج من الشغل',0.85,'معامل'],['setsRate','معدل أطقم الإكسسوارات',0.4,'طقم/م²'],['waste','هالك القطاعات والزجاج',8,'%']],kind:'assembly'},
+decor:{title:'الديكورات والتجليد',fields:[['area','مساحة التنفيذ',20,'م²'],['waste','هالك وقص',8,'%']],kind:'manual'}
+};
+function kitchenPage(){
+$('content').innerHTML=`<div class="page-head"><div><h2>محرك تسعير المطابخ التفصيلي</h2><div class="sub">حصر الوحدات العلوية والسفلية والأبواب والأدراج والأرفف وسطح العمل والوزرة الخلفية والحوض والخلاط، وكل الأسعار من المكتبة المشتركة.</div></div><span class="pill">محرك تفصيلي V14</span></div>
+<div class="notice">اترك طول العلوي أو السفلي صفرًا إذا لم يوجد. عدد الأبواب/الأدراج/الأرفف: أدخل العدد الفعلي من الرسمة، أو اتركه صفرًا للتقدير التلقائي وسيظهر تنبيه بأنه تقديري.</div>
+<section class="panel"><h3>1) أبعاد الوحدات</h3><div class="grid">
+${field('kuLength','طول الوحدات العلوية',3,'م طولي')}${field('kuHeight','ارتفاع الوحدة العلوية',0.72,'م')}${field('kuDepth','عمق الوحدة العلوية',0.35,'م')}
+${field('klLength','طول الوحدات السفلية',4,'م طولي')}${field('klHeight','ارتفاع جسم الوحدة السفلية',0.72,'م')}${field('klDepth','عمق الوحدة السفلية',0.60,'م')}
+${field('kBay','متوسط عرض التقسيمة',0.60,'م')}${field('kSheetArea','مساحة اللوح التجاري',2.88,'م²/لوح')}${field('kWaste','هالك قص الألواح',12,'%')}
+</div></section>
+<section class="panel"><h3>2) الأعداد الفعلية ومعاملات التصنيع</h3><div class="grid">
+${field('kDoors','عدد الأبواب الفعلي (0 = تقديري)',0,'باب')}${field('kDrawers','عدد الأدراج الفعلي (0 = تقديري)',0,'درج')}${field('kShelvesCount','عدد الأرفف الفعلي (0 = تقديري)',0,'رف')}
+${field('kShelfWidth','متوسط عرض الرف',0.60,'م')}${field('kShelfDepth','متوسط عمق الرف',0.50,'م')}${field('kDoorCoverage','نسبة تغطية واجهات الأبواب والأدراج',90,'%')}
+${field('kBackCoverage','نسبة تغطية الظهر من الواجهة',100,'%')}${field('kEdgeFactor','متر حواف لكل م² واجهات',3.5,'م/م²')}${field('kHingePerDoor','مفصلات لكل باب',2,'قطعة')}
+${field('kHandlePerFront','مقابض لكل باب/درج',1,'قطعة')}${field('kLegPerM','أرجل لكل متر سفلي',4,'قطعة/م')}${field('kAccessorySets','أطقم إكسسوارات إضافية',0,'طقم')}
+</div></section>
+<section class="panel"><h3>3) سطح العمل والحوض</h3><div class="grid">
+${field('kWorktopLength','طول سطح العمل/الرخامة (0 = طول السفلي)',0,'م')}${field('kWorktopDepth','عمق سطح العمل',0.62,'م')}${field('kWorktopWaste','هالك سطح العمل',5,'%')}
+${field('kBacksplashLength','طول الوزرة الخلفية (0 = طول السفلي)',0,'م')}${field('kBacksplashHeight','ارتفاع الوزرة الخلفية',0.60,'م')}${field('kBacksplashWaste','هالك الوزرة الخلفية',5,'%')}
+${field('kSinkQty','عدد الأحواض',1,'قطعة')}${field('kTapQty','عدد الخلاطات',1,'قطعة')}${field('kExtraLabor','مصنعية إضافية من التكلفة المباشرة قبلها',0,'%')}
+</div>
+<div class="actions"><button class="btn primary" onclick="calculateKitchen()">احسب تكلفة المطبخ</button><button class="btn" onclick="kitchenPage()">إعادة ضبط المدخلات</button><button class="btn ghost" onclick="go('library')">فتح مكتبة الأسعار</button></div><div id="calcResult"></div></section>
+<section class="panel"><h3>4) تفصيل الكميات والتكلفة</h3><div id="calcDetails" class="sub">بعد الحساب سيظهر تفصيل كل خامة ووحدتها وتكلفتها.</div><div class="actions"><button class="btn primary" onclick="addCurrentToBOQ()">＋ إضافة المطبخ للمقايسة الموحدة</button><button class="btn ghost" onclick="go('boq')">فتح المقايسة</button></div></section>`;
+}
+function calculateKitchen(){
+const ids=['kuLength','kuHeight','kuDepth','klLength','klHeight','klDepth','kBay','kSheetArea','kWaste','kDoors','kDrawers','kShelvesCount','kShelfWidth','kShelfDepth','kDoorCoverage','kBackCoverage','kEdgeFactor','kHingePerDoor','kHandlePerFront','kLegPerM','kAccessorySets','kWorktopLength','kWorktopDepth','kWorktopWaste','kBacksplashLength','kBacksplashHeight','kBacksplashWaste','kSinkQty','kTapQty','kExtraLabor'];
+if(!validateNonNegative(ids))return;
+const v=id=>Math.max(0,Number($(id)?.value)||0);
+const upL=v('kuLength'),upH=v('kuHeight'),upD=v('kuDepth'),loL=v('klLength'),loH=v('klHeight'),loD=v('klDepth'),bay=v('kBay');
+if(upL+loL<=0){alert('أدخل طول الوحدات العلوية أو السفلية على الأقل');return}
+if((upL>0&&(upH<=0||upD<=0))||(loL>0&&(loH<=0||loD<=0))){alert('أدخل ارتفاع وعمق كل وحدة لها طول أكبر من صفر');return}
+if(bay<=0||v('kSheetArea')<=0){alert('راجع عرض التقسيمة ومساحة اللوح التجاري');return}
+if(v('kDoorCoverage')>100||v('kBackCoverage')>100){alert('نسب التغطية لا يمكن أن تتجاوز 100%');return}
+const waste=1+v('kWaste')/100,doorFactor=v('kDoorCoverage')/100,backFactor=v('kBackCoverage')/100;
+function calcRun(L,H,D){if(L<=0)return{dividers:0,sides:0,topBottom:0,carcass:0,doors:0,back:0};const dividers=Math.ceil(L/bay)+1;const sides=dividers*H*D;const topBottom=2*L*D;return{dividers,sides,topBottom,carcass:sides+topBottom,doors:L*H*doorFactor,back:L*H*backFactor}}
+const U=calcRun(upL,upH,upD),B=calcRun(loL,loH,loD);
+const estimated=[];
+let doorCount=Math.ceil(v('kDoors'));if(!doorCount){doorCount=(upL>0?Math.ceil(upL/bay):0)+(loL>0?Math.ceil(loL/bay):0);estimated.push('عدد الأبواب')}
+let drawerCount=Math.ceil(v('kDrawers'));if(!drawerCount&&loL>0){drawerCount=Math.ceil(loL*0.5);estimated.push('عدد الأدراج')}
+let shelfCount=Math.ceil(v('kShelvesCount'));let shelfArea;
+if(shelfCount){if(v('kShelfWidth')<=0||v('kShelfDepth')<=0){alert('أدخل عرض وعمق الرف');return}shelfArea=shelfCount*v('kShelfWidth')*v('kShelfDepth')}
+else{shelfCount=Math.ceil(upL+loL);shelfArea=(upL*upD+loL*loD);estimated.push('عدد الأرفف ومساحتها')}
+const carcassArea=(U.carcass+B.carcass)*waste,doorArea=(U.doors+B.doors)*waste,backArea=(U.back+B.back)*waste,shelfAreaW=shelfArea*waste;
+const hinges=Math.ceil(doorCount*v('kHingePerDoor')),handles=Math.ceil((doorCount+drawerCount)*v('kHandlePerFront'));
+const legs=Math.ceil(loL*v('kLegPerM')),edge=doorArea*v('kEdgeFactor'),skirting=loL;
+const worktopLength=v('kWorktopLength')||loL,backsplashLength=v('kBacksplashLength')||loL;
+const worktopArea=worktopLength*v('kWorktopDepth')*(1+v('kWorktopWaste')/100);
+const backsplashArea=backsplashLength*v('kBacksplashHeight')*(1+v('kBacksplashWaste')/100);
+const base=upL+loL;
+const lines=[
+ lineFor('kitchenBoard','ألواح جسم الوحدات (علوي + سفلي)',carcassArea,'م²'),
+ lineFor('kitchenDoorBoard','ألواح الأبواب وواجهات الأدراج',doorArea,'م²'),
+ lineFor('kitchenBackBoard','ألواح الظهر',backArea,'م²'),
+ lineFor('kitchenShelfBoard','الأرفف الداخلية',shelfAreaW,'م²'),
+ lineFor('kitchenEdge','شريط حواف PVC',edge,'م طولي'),
+ lineFor('kitchenHinge','المفصلات',hinges,'قطعة'),
+ lineFor('kitchenRunner','مجاري الأدراج',drawerCount,'طقم'),
+ lineFor('kitchenHandle','المقابض',handles,'قطعة'),
+ lineFor('kitchenLeg','الأرجل',legs,'قطعة'),
+ lineFor('kitchenSkirting','وزرة المطبخ السفلية',skirting,'م طولي'),
+ lineFor('kitchenWorktop','سطح العمل / الرخامة',worktopArea,'م²'),
+ lineFor('kitchenBacksplash','الوزرة الخلفية / ظهر الرخامة',backsplashArea,'م²'),
+ lineFor('kitchenSink','الحوض',Math.ceil(v('kSinkQty')),'قطعة'),
+ lineFor('kitchenTap','الخلاط',Math.ceil(v('kTapQty')),'قطعة'),
+ lineFor('kitchenAccessory','إكسسوارات إضافية',Math.ceil(v('kAccessorySets')),'طقم'),
+ lineFor('kitchenLabor','مصنعية التصنيع والتركيب',base,'م طولي علوي+سفلي')
+];
+const directBeforeExtra=lines.reduce((s,l)=>s+l.cost,0);
+const extra=directBeforeExtra*v('kExtraLabor')/100;
+const extraLine={key:'kitchenExtraLabor',label:'مصنعية إضافية',qty:v('kExtraLabor'),unit:'%',price:0,pack:0,packs:null,purchase:v('kExtraLabor'),surplus:0,cost:extra,missing:false,isLabor:true};
+const sheet=v('kSheetArea');
+const q={'طول الوحدات العلوية':num(upL)+' م','طول الوحدات السفلية':num(loL)+' م','عدد تقسيمات العلوي':U.dividers,'عدد تقسيمات السفلي':B.dividers,'عدد الأبواب':doorCount,'عدد الأدراج':drawerCount,'عدد الأرفف':shelfCount,'مساحة جسم الوحدات بعد الهالك':num(carcassArea)+' م²','مساحة الواجهات بعد الهالك':num(doorArea)+' م²','مساحة الظهر بعد الهالك':num(backArea)+' م²','مساحة الأرفف بعد الهالك':num(shelfAreaW)+' م²','ألواح جسم للشراء (تقريب لأعلى)':Math.ceil(carcassArea/sheet)+' لوح','ألواح واجهات للشراء (تقريب لأعلى)':Math.ceil(doorArea/sheet)+' لوح','ألواح ظهر للشراء (تقريب لأعلى)':Math.ceil(backArea/sheet)+' لوح','ألواح أرفف للشراء (تقريب لأعلى)':Math.ceil(shelfAreaW/sheet)+' لوح','مساحة سطح العمل مع الهالك':num(worktopArea)+' م²','مساحة الوزرة الخلفية مع الهالك':num(backsplashArea)+' م²'};
+const r=finishCalc('kitchen','تصنيع وتركيب مطبخ تفصيلي',base,'م طولي',q,lines,extraLine);
+$('calcResult').innerHTML=resultStatsHTML(r,'إجمالي طول العلوي + السفلي')+(estimated.length?`<div class="notice warn">⚠ قيم تقديرية لأنك لم تدخل العدد الفعلي: ${esc(estimated.join('، '))}. راجعها على الرسمة قبل الاعتماد.</div>`:'');
+$('calcDetails').innerHTML=`<div class="table-wrap"><table><thead><tr><th>بند الحصر</th><th>الكمية</th></tr></thead><tbody>${Object.entries(q).map(([k,val])=>`<tr><td>${esc(k)}</td><td>${esc(val)}</td></tr>`).join('')}</tbody></table></div><h3 style="margin-top:18px">تفصيل تكلفة الخامات والمصنعية</h3>${linesTableHTML(r)}<p class="small">تنبيه: عدد الألواح للشراء تقريب مساحي لأعلى فقط، ولا يغني عن خطة تقطيع تراعي مقاسات القطع واتجاه العروق. سعر مصنعية المتر الطولي مطبق على مجموع العلوي والسفلي كما هو موضح في وحدة البند.</p>`;
+}
+function calcPage(p){
+let c=moduleConfig[p];
+let fhtml=c.fields.map(([k,label,val,unit])=>Array.isArray(val)?selectField(k,label,val):field(k,label,val,unit)).join('');
+let note=c.kind==='assembly'?'المحرك يحسب استهلاك الخامات تلقائيًا من الأبعاد ومعاملات الاستهلاك الظاهرة. المعاملات تقديرية وقابلة للتعديل حسب التصميم ونظام التصنيع والمورد.':'راجع معدلات الاستهلاك حسب المواصفات الفعلية، ولا تعتمد الناتج قبل المراجعة الهندسية.';
+$('content').innerHTML=`<div class="page-head"><div><h2>${c.title}</h2><div class="sub">احسب استهلاك الخامات والتكلفة ثم أضف الناتج إلى المقايسة الموحدة.</div></div><span class="pill">محرك موحد</span></div><div class="notice">${note}</div><section class="panel"><h3>بيانات الحصر</h3><div class="grid">${fhtml}</div><div class="actions"><button class="btn primary" onclick="calculateModule('${p}')">احسب التكلفة</button><button class="btn" onclick="resetCalc('${p}')">إعادة ضبط</button></div><div id="calcResult"></div></section><section class="panel"><h3>تفصيل الكميات والتكلفة</h3><div id="calcDetails" class="sub">بعد الحساب سيظهر تفصيل الخامات والتكلفة.</div><div class="actions"><button class="btn primary" onclick="addCurrentToBOQ()">＋ إضافة للمقايسة الموحدة</button><button class="btn ghost" onclick="go('boq')">فتح المقايسة</button></div></section>`;
+}
+function calculateModule(p){
+let c=moduleConfig[p];
+const ids=c.fields.map(f=>f[0]);
+if(!validateNonNegative(ids))return;
+let v=k=>Math.max(0,Number($(k)?.value)||0),q={},lines=[],baseArea=0,unit='م²';
+const L=(key,label,qty,u)=>lines.push(lineFor(key,label,qty,u));
+if(p==='masonry'){
+let area=v('L')*v('H')-v('O'),wall=v('wall'),bw=v('bw')/100,bh=v('bh')/100,bd=v('bd')/100,j=v('joint')/100,w=v('waste')/100,mc=v('mixC'),ms=v('mixS');
+if(area<=0||wall<=0||bw<=0||bh<=0||bd<=0||mc+ms<=0){alert('راجع الأبعاد والفتحات وأبعاد الطوبة ونسب الخلطة');return}
+let wallVol=area*wall;
+let bricksNet=wallVol/((bw+j)*(bh+j)*(bd+j));
+let bricksBuy=Math.ceil(bricksNet*(1+w));
+let brickVol=bricksNet*bw*bh*bd;
+let wet=Math.max(0,wallVol-brickVol),dry=wet*1.33*(1+w),bags=(dry*mc/(mc+ms))/.035,sand=dry*ms/(mc+ms);
+q={'مساحة المباني الصافية':num(area)+' م²','حجم الحائط':num(wallVol)+' م³','عدد الطوب الصافي قبل الهالك':num(bricksNet)+' طوبة','عدد الطوب للشراء بعد الهالك (تقريب لأعلى)':bricksBuy+' طوبة','المونة الرطبة':num(wet)+' م³','المونة الجافة بعد الهالك':num(dry)+' م³','الأسمنت':num(bags)+' شيكارة','الرمل':num(sand)+' م³'};
+L('brick','الطوب',bricksBuy,'طوبة');L('cement','الأسمنت',bags,'شيكارة 50 كجم');L('sand','الرمل',sand,'م³');L('masonryLabor','مصنعية المباني',area,'م²');baseArea=area;
+}else if(p==='plaster'){
+let area=v('area'),wet=area*v('thick')/1000,dry=wet*1.33*(1+v('waste')/100),mc=v('mixC'),ms=v('mixS');
+if(area<=0||v('thick')<=0||mc+ms<=0){alert('راجع المساحة والسمك ونسب الخلطة');return}
+let bags=(dry*mc/(mc+ms))/.035,sand=dry*ms/(mc+ms);
+q={'المساحة الصافية':num(area)+' م²','المونة الرطبة قبل الهالك':num(wet)+' م³','المونة الجافة بعد الهالك':num(dry)+' م³','الأسمنت':num(bags)+' شيكارة','الرمل':num(sand)+' م³'};
+L('plasterCement','أسمنت المحارة',bags,'شيكارة 50 كجم');L('plasterSand','رمل المحارة',sand,'م³');L('plasterLabor','مصنعية المحارة',area,'م²');baseArea=area;
+}else if(p==='plumbing'){
+let cp=v('coldPts'),hp=v('hotPts'),dp=v('drainPts'),w=v('waste')/100,pts=cp+hp+dp;
+if(pts<=0){alert('أدخل عدد نقاط السباكة');return}
+let fit=Math.ceil(pts*v('fitPer')*(1+w));
+q={'مواسير بارد مع الهالك':num(v('coldLen')*(1+w))+' م','مواسير ساخن مع الهالك':num(v('hotLen')*(1+w))+' م','مواسير صرف مع الهالك':num(v('drainLen')*(1+w))+' م','وصلات وأكواع للشراء':fit+' قطعة','محابس':Math.ceil(v('valves'))+' قطعة','أجهزة صحية':Math.ceil(v('sanitary'))+' قطعة','إجمالي النقاط':num(pts)};
+L('coldPipe','مواسير تغذية باردة',v('coldLen')*(1+w),'متر');L('hotPipe','مواسير تغذية ساخنة',v('hotLen')*(1+w),'متر');L('drainPipe','مواسير صرف',v('drainLen')*(1+w),'متر');L('plumbFitting','وصلات وأكواع',fit,'قطعة');L('valve','محابس',Math.ceil(v('valves')),'قطعة');L('sanitary','أجهزة صحية',Math.ceil(v('sanitary')),'قطعة');L('plumbLabor','مصنعية السباكة',pts,'نقطة');baseArea=pts;unit='نقطة';
+}else if(p==='electric'){
+let pts=v('lights')+v('sockets')+v('switches'),w=v('waste')/100;
+if(pts<=0){alert('أدخل عدد نقاط الكهرباء');return}
+let con=pts*v('conPer')*(1+w),wire=pts*v('wirePer')*v('wireRuns')*(1+w),boxes=Math.ceil(pts*v('boxPer')*(1+w));
+q={'مواسير كهرباء مع الهالك':num(con)+' م','أسلاك مع الهالك':num(wire)+' م','علب للشراء مع الهالك':boxes+' علبة','نقاط إنارة':num(v('lights')),'مخارج قوى':num(v('sockets')),'مفاتيح':num(v('switches')),'لوحات توزيع':Math.ceil(v('panels'))};
+L('conduit','مواسير كهرباء',con,'متر');L('wire','أسلاك كهرباء',wire,'متر');L('box','علب كهرباء',boxes,'قطعة');L('light','نقاط/وحدات إنارة',Math.ceil(v('lights')),'نقطة');L('socket','مخارج قوى',Math.ceil(v('sockets')),'نقطة');L('switch','مفاتيح',Math.ceil(v('switches')),'نقطة');L('panel','لوحات توزيع',Math.ceil(v('panels')),'قطعة');L('electricLabor','مصنعية الكهرباء',pts,'نقطة');baseArea=pts;unit='نقطة';
+}else if(p==='insulation'){
+let a=v('area'),w=1+v('waste')/100;
+if(a<=0||v('coats')<=0||v('rate')<=0){alert('راجع المساحة وعدد الأوجه ومعدل الاستهلاك');return}
+let kg=a*v('coats')*v('rate')*w,primer=a*v('primerRate')*w,mesh=a*w;
+q={'المساحة':num(a)+' م²','مادة العزل مع الهالك':num(kg)+' كجم','البرايمر مع الهالك':num(primer)+' كجم','الشبك مع الهالك والتراكب':num(mesh)+' م²'};
+L('membrane','مادة العزل',kg,'كجم');L('primer','البرايمر',primer,'كجم');L('mesh','شبك العزل',mesh,'م²');L('insulationLabor','مصنعية العزل',a,'م²');baseArea=a;
+}else if(p==='flooring'){
+let a=v('area'),tileArea=v('tileL')/100*v('tileW')/100,w=1+v('waste')/100;
+if(a<=0||tileArea<=0){alert('راجع المساحة ومقاس البلاطة');return}
+let tiles=Math.ceil(a*w/tileArea),tileBuyArea=tiles*tileArea,adh=a*v('adhRate')*w,grout=a*v('groutRate')*w;
+q={'مساحة التنفيذ':num(a)+' م²','عدد البلاطات للشراء (تقريب لأعلى)':tiles+' قطعة','مساحة البلاط للشراء':num(tileBuyArea)+' م²','الفائض عن مساحة التنفيذ':num(tileBuyArea-a)+' م²','لاصق البلاط مع الهالك':num(adh)+' كجم','مواد ملء الفواصل مع الهالك':num(grout)+' كجم'};
+L('tile','البلاط / السيراميك',tileBuyArea,'م²');L('adhesive','لاصق البلاط',adh,'كجم');L('grout','مادة ملء الفواصل',grout,'كجم');L('floorExtra','مستلزمات الأرضيات',a,'م²');L('floorLabor','مصنعية التركيب',a,'م²');baseArea=a;
+}else if(p==='painting'){
+let a=v('area'),w=1+v('waste')/100;
+if(a<=0){alert('أدخل مساحة الدهان');return}
+let putty=a*v('puttyCoats')*v('puttyRate')*w,primer=a*v('primerCoats')*v('primerRate')*w,paint=a*v('paintCoats')*v('paintRate')*w;
+q={'مساحة الدهان':num(a)+' م²','المعجون مع الهالك':num(putty)+' كجم','البطانة مع الهالك':num(primer)+' لتر','الدهان النهائي مع الهالك':num(paint)+' لتر','الصنفرة والمستهلكات':num(a*w)+' م²'};
+L('putty','المعجون',putty,'كجم');L('paintPrimer','البطانة',primer,'لتر');L('topcoat','الدهان النهائي',paint,'لتر');L('sandpaper','الصنفرة والمستهلكات',a*w,'م²');L('paintLabor','مصنعية الدهان',a,'م²');baseArea=a;
+}else if(p==='carpentry'){
+let qty=v('qty');
+if(qty<=0||v('width')<=0||v('height')<=0||v('sheetArea')<=0){alert('راجع عدد الوحدات والأبعاد ومساحة اللوح');return}
+let faceArea=qty*v('width')*v('height'),boardArea=faceArea*v('faceFactor')*v('frameFactor'),boards=Math.ceil(boardArea/v('sheetArea')),hinges=Math.ceil(qty*v('hingeQty')),handles=Math.ceil(qty*v('handleQty'));
+q={'عدد الوحدات':num(qty)+' وحدة','مساحة وجه الوحدة':num(v('width')*v('height'))+' م²','مساحة الألواح المحسوبة':num(boardArea)+' م²','عدد الألواح للشراء (تقريب لأعلى)':boards+' لوح','المفصلات':hinges+' قطعة','المقابض':handles+' قطعة'};
+L('woodBoard','ألواح الخشب',boards,'لوح');L('hinge','المفصلات',hinges,'قطعة');L('handle','المقابض',handles,'قطعة');L('carpLabor','مصنعية النجارة',faceArea,'م² وجه واحد');baseArea=qty;unit='وحدة';
+}else if(p==='aluminum'){
+let qty=v('area'),w=1+v('waste')/100;
+if(qty<=0){alert('أدخل مساحة شغل الألوميتال');return}
+if(v('glassRatio')>1){alert('نسبة مساحة الزجاج يجب أن تكون بين 0 و1');return}
+let profileWeight=qty*v('profileKg')*w,glassArea=qty*v('glassRatio')*w,sets=Math.ceil(qty*v('setsRate'));
+q={'مساحة الشغل':num(qty)+' م²','وزن القطاعات بعد الهالك':num(profileWeight)+' كجم','مساحة الزجاج بعد الهالك':num(glassArea)+' م²','أطقم الإكسسوارات':sets+' طقم'};
+L('alumProfile','قطاعات الألومنيوم',profileWeight,'كجم');L('glass','الزجاج',glassArea,'م²');L('alumAccessory','إكسسوارات الألوميتال',sets,'طقم');L('alumLabor','مصنعية الألوميتال',qty,'م²');baseArea=qty;
+}else if(p==='decor'){
+let qty=v('area');
+if(qty<=0){alert('أدخل مساحة التنفيذ');return}
+let qArea=qty*(1+v('waste')/100);
+q={'مساحة التنفيذ':num(qty)+' م²','الخامة مع الهالك':num(qArea)+' م²'};
+L('decorMaterial','خامة الديكور/التجليد',qArea,'م²');L('decorLabor','مصنعية الديكور',qty,'م²');baseArea=qty;
+}else{alert('قسم غير معروف');return}
+const r=finishCalc(p,c.title,baseArea,unit,q,lines);
+$('calcResult').innerHTML=resultStatsHTML(r,'الكمية الأساسية');
+$('calcDetails').innerHTML=`<div class="table-wrap"><table><thead><tr><th>بند الحصر</th><th>الكمية</th></tr></thead><tbody>${Object.entries(q).map(([k,val])=>`<tr><td>${esc(k)}</td><td>${esc(val)}</td></tr>`).join('')}</tbody></table></div><h3 style="margin-top:18px">تفصيل الكميات والتكلفة</h3>${linesTableHTML(r)}<p class="small">معدلات الاستهلاك الظاهرة في المدخلات تقديرية وتحتاج تحققًا مهنيًا حسب المواصفة والمورد وطريقة التنفيذ. إذا أدخلت حجم عبوة الشراء في المكتبة، تُقرّب كمية الشراء لأعلى ويظهر الفائض.</p>`;
+}
+function resetCalc(p){currentResult=null;resultStale=false;calcPage(p)}
+function addCurrentToBOQ(){
+if(!currentResult){alert('احسب البند أولًا');return}
+if(resultStale){alert('تغيّرت المدخلات بعد الحساب. اضغط «احسب» مرة أخرى قبل الإضافة.');return}
+if(currentResult.quantity<=0||currentResult.total<0){alert('لا يمكن إضافة بند بكمية صفر أو إجمالي سالب');return}
+if(currentResult.missingPrices.length&&!confirm('تنبيه: توجد أسعار مفقودة محسوبة بصفر ('+currentResult.missingPrices.join('، ')+')، والإجمالي غير مكتمل. إضافة البند رغم ذلك؟'))return;
+const fingerprint=[currentResult.page,currentResult.name,currentResult.quantity.toFixed(6),currentResult.total.toFixed(2),JSON.stringify(currentResult.qty)].join('|');
+if(boq.some(x=>x.fingerprint===fingerprint)&&!confirm('يوجد بند مطابق بالفعل في المقايسة. هل تريد إضافته مرة أخرى؟'))return;
+boq.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),fingerprint,sourcePage:currentResult.page,name:currentResult.name,quantity:currentResult.quantity,unit:currentResult.unit,rate:currentResult.rate,total:currentResult.total,details:currentResult.qty,lines:currentResult.lines,breakdown:{materials:currentResult.materialsTotal,labor:currentResult.laborTotal,direct:currentResult.directTotal,overhead:currentResult.overheadValue,contingency:currentResult.contingencyValue,profit:currentResult.profitValue,tax:currentResult.taxValue},pricingSnapshot:currentResult.pricingSnapshot,missingPrices:currentResult.missingPrices,stalePrices:currentResult.stalePrices,createdAt:new Date().toISOString()});
+if(persist()){alert('تمت إضافة البند إلى المقايسة الموحدة.');currentResult=null;resultStale=false;go('boq')}
+}
+function boqIssues(){
+const issues=[];const seen=new Map();
+boq.forEach((x,i)=>{
+ if(!(x.quantity>0))issues.push(`البند ${i+1} (${x.name}): كمية صفر أو سالبة`);
+ if(!(x.rate>0))issues.push(`البند ${i+1} (${x.name}): سعر وحدة صفر أو سالب`);
+ if(!(x.total>0))issues.push(`البند ${i+1} (${x.name}): إجمالي صفر أو سالب`);
+ if(Math.abs(x.quantity*x.rate-x.total)>Math.max(0.05,x.total*0.001))issues.push(`البند ${i+1} (${x.name}): الإجمالي لا يساوي الكمية × سعر الوحدة`);
+ if(x.missingPrices&&x.missingPrices.length)issues.push(`البند ${i+1} (${x.name}): أُضيف بأسعار مفقودة: ${x.missingPrices.join('، ')}`);
+ if(x.stalePrices&&x.stalePrices.length)issues.push(`البند ${i+1} (${x.name}): أسعار قديمة وقت الحساب: ${x.stalePrices.join('، ')}`);
+ const key=x.fingerprint||[x.name,x.quantity,x.rate].join('|');
+ if(seen.has(key))issues.push(`البند ${i+1} (${x.name}): مكرر محتمل للبند ${seen.get(key)+1}`);else seen.set(key,i);
+});
+if(!project.name)issues.push('اسم المشروع غير مسجل');
+if(!project.client)issues.push('اسم العميل غير مسجل');
+return issues;
+}
+function boqPage(){
+let total=boq.reduce((s,x)=>s+x.total,0);
+let issues=boqIssues();
+let internal=boq.filter(x=>x.breakdown);
+let sum=k=>internal.reduce((s,x)=>s+(Number(x.breakdown[k])||0),0);
+$('content').innerHTML=`<div class="page-head"><div><h2>المقايسة الموحدة</h2><div class="sub">${esc(project.name||'مشروع بدون اسم')}${project.client?' — العميل: '+esc(project.client):''}</div></div><div class="actions no-print"><button class="btn primary" onclick="window.print()">طباعة للعميل</button><button class="btn" onclick="exportBOQ()">تصدير للعميل CSV</button><button class="btn" onclick="exportBOQInternal()">تصدير داخلي CSV</button></div></div>
+${issues.length?`<div class="notice warn no-print"><b>مراجعة قبل الاعتماد (${issues.length}):</b><br>${issues.map(esc).join('<br>')}</div>`:'<div class="notice no-print">✓ لم تظهر مشاكل آلية في البنود أو بيانات المشروع. المراجعة الهندسية والأسعار ما زالت مسؤوليتك.</div>'}
+<section class="panel"><div class="grid"><div class="field"><label>اسم المشروع</label><input value="${esc(project.name||'—')}" readonly></div><div class="field"><label>العميل</label><input value="${esc(project.client||'—')}" readonly></div><div class="field"><label>الموقع</label><input value="${esc(project.location||'—')}" readonly></div><div class="field"><label>التاريخ</label><input value="${esc(project.date||'—')}" readonly></div></div></section>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>#</th><th>وصف البند</th><th>الكمية</th><th>الوحدة</th><th>سعر الوحدة</th><th>الإجمالي</th><th class="no-print">إجراء</th></tr></thead><tbody>${boq.length?boq.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}${x.missingPrices&&x.missingPrices.length?' <span class="pill warn-pill no-print">سعر مفقود</span>':''}</td><td>${num(x.quantity)}</td><td>${esc(x.unit)}</td><td>${money(x.rate)}</td><td>${money(x.total)}</td><td class="no-print"><button class="btn danger" data-id="${esc(x.id)}" onclick="removeBOQ(this.dataset.id)">حذف</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">لم تتم إضافة بنود بعد. افتح أي قسم واضغط إضافة للمقايسة.</td></tr>'}</tbody></table></div><div style="display:flex;justify-content:flex-end;margin-top:18px"><div class="total">الإجمالي الكلي: ${money(total)}</div></div></section>
+<section class="panel no-print"><h3>ملخص داخلي — لا يظهر في طباعة العميل</h3>${internal.length?`<div class="table-wrap"><table><tbody><tr><td>الخامات</td><td>${money(sum('materials'))}</td></tr><tr><td>المصنعية</td><td>${money(sum('labor'))}</td></tr><tr><td>التكلفة المباشرة</td><td>${money(sum('direct'))}</td></tr><tr><td>المصاريف غير المباشرة</td><td>${money(sum('overhead'))}</td></tr><tr><td>الاحتياطي</td><td>${money(sum('contingency'))}</td></tr><tr><td>الربح</td><td>${money(sum('profit'))}</td></tr><tr><td>الضريبة</td><td>${money(sum('tax'))}</td></tr></tbody></table></div>${internal.length<boq.length?`<p class="small">الملخص يشمل ${internal.length} من ${boq.length} بندًا؛ البنود القديمة من V13 لا تحتوي تفصيلًا داخليًا.</p>`:''}`:'<div class="sub">لا يوجد تفصيل داخلي للبنود الحالية. البنود الجديدة في V14 تحفظ تفصيل الخامات والمصنعية والربح والضريبة.</div>'}
+<div class="actions"><button class="btn" onclick="exportBackup()">نسخة احتياطية JSON</button><button class="btn danger" onclick="clearBOQ()">حذف كل البنود</button></div></section>
+<section class="panel"><h3>ملاحظات واعتماد</h3><p class="sub">${esc(project.notes||'لا توجد ملاحظات مسجلة.')}</p><div class="grid2"><div class="sub">إعداد: ${esc(project.engineer||'________________')}</div><div class="sub">اعتماد العميل: __________________</div></div></section>`;
+}
+function removeBOQ(id){const item=boq.find(x=>String(x.id)===String(id));if(!item)return;if(!confirm('حذف بند «'+item.name+'» من المقايسة؟'))return;boq=boq.filter(x=>String(x.id)!==String(id));persist();boqPage()}
+function exportBOQ(){let rows=[['رقم','وصف البند','الكمية','الوحدة','سعر الوحدة','الإجمالي'],...boq.map((x,i)=>[i+1,x.name,x.quantity,x.unit,Number(x.rate.toFixed(2)),Number(x.total.toFixed(2))]),['','','','','الإجمالي الكلي',Number(boq.reduce((s,x)=>s+x.total,0).toFixed(2))]];downloadCSV('KREVORA_BOQ_Client.csv',rows)}
+function exportBOQInternal(){let rows=[['رقم','وصف البند','الكمية','الوحدة','سعر الوحدة','الإجمالي','خامات','مصنعية','تكلفة مباشرة','مصاريف غير مباشرة','احتياطي','ربح','ضريبة','أسعار مفقودة'],...boq.map((x,i)=>{const b=x.breakdown||{};return[i+1,x.name,x.quantity,x.unit,Number(x.rate.toFixed(2)),Number(x.total.toFixed(2)),b.materials??'',b.labor??'',b.direct??'',b.overhead??'',b.contingency??'',b.profit??'',b.tax??'',(x.missingPrices||[]).join('، ')]})];downloadCSV('KREVORA_BOQ_Internal.csv',rows)}
+function csvCell(x){let s=String(x??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+function downloadCSV(name,rows){let csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeLoad(key,fallback){try{const raw=localStorage.getItem(key);if(raw===null)return structuredClone(fallback);const val=JSON.parse(raw);return val??structuredClone(fallback)}catch(e){console.warn('KREVORA: بيانات محفوظة تالفة في',key,e);return structuredClone(fallback)}}
+function sanitizeState(){
+ if(!project||typeof project!=='object'||Array.isArray(project))project={};
+ if(!prices||typeof prices!=='object'||Array.isArray(prices))prices={};
+ if(!Array.isArray(boq))boq=[];
+ if(!pricing||typeof pricing!=='object'||Array.isArray(pricing))pricing={};
+ ['overhead','contingency','profit','tax'].forEach(k=>{pricing[k]=Math.min(1000,Math.max(0,Number(pricing[k])||0))});
+ boq=boq.filter(x=>x&&typeof x==='object').map((x,i)=>({...x,id:String(x.id??('old-'+i)),name:String(x.name||'بند بدون اسم'),quantity:Number(x.quantity)||0,unit:String(x.unit||''),rate:Number(x.rate)||0,total:Number(x.total)||0}));
+ Object.keys(prices).forEach(k=>{if(!k.startsWith('_')){const n=Number(prices[k]);prices[k]=Number.isFinite(n)&&n>0?n:0}});
+}
+function persist(){try{localStorage.setItem('kr10_project',JSON.stringify(project));localStorage.setItem('kr10_prices',JSON.stringify(prices));localStorage.setItem('kr10_boq',JSON.stringify(boq));localStorage.setItem('kr11_pricing',JSON.stringify(pricing));return true}catch(e){alert('تعذر الحفظ على الجهاز: '+e.message+'\nصدّر نسخة احتياطية من صفحة بيانات المشروع.');return false}}
+let resultStale=false;
+document.addEventListener('input',e=>{if(currentResult&&e.target.closest&&e.target.closest('#content')){if(!resultStale){resultStale=true;const r=$('calcResult');if(r)r.insertAdjacentHTML('beforeend','<div class="notice warn">⚠ تغيّرت المدخلات بعد الحساب. اضغط «احسب» مرة أخرى قبل الإضافة للمقايسة.</div>')}}});
+function lineFor(key,label,qty,unit){qty=Math.max(0,Number(qty)||0);const price=Math.max(0,Number(prices[key])||0);const pack=Math.max(0,Number(prices['_pack_'+key])||0);let purchase=qty,packs=null,surplus=0;if(pack>0&&qty>0){packs=Math.ceil(qty/pack-1e-9);purchase=packs*pack;surplus=purchase-qty}return{key,label,qty,unit,price,pack,packs,purchase,surplus,cost:purchase*price,missing:qty>0&&price<=0,isLabor:/Labor$/.test(key)||key==='kitchenExtraLabor'}}
+function finishCalc(pageKey,name,quantity,unit,q,lines,extraLaborLine){
+ if(extraLaborLine)lines.push(extraLaborLine);
+ const cost={};lines.forEach(l=>{cost[l.key]=(cost[l.key]||0)+l.cost});
+ const materialsTotal=lines.filter(l=>!l.isLabor).reduce((s,l)=>s+l.cost,0);
+ const laborTotal=lines.filter(l=>l.isLabor).reduce((s,l)=>s+l.cost,0);
+ const directTotal=materialsTotal+laborTotal;
+ const overheadValue=directTotal*(pricing.overhead||0)/100;
+ const contingencyValue=directTotal*(pricing.contingency||0)/100;
+ const costBeforeProfit=directTotal+overheadValue+contingencyValue;
+ const profitValue=costBeforeProfit*(pricing.profit||0)/100;
+ const subtotalBeforeTax=costBeforeProfit+profitValue;
+ const taxValue=subtotalBeforeTax*(pricing.tax||0)/100;
+ const total=subtotalBeforeTax+taxValue;
+ const rate=quantity>0?total/quantity:0;
+ const missing=lines.filter(l=>l.missing).map(l=>l.label);
+ const stalePrices=lines.filter(l=>l.qty>0&&priceAgeDays(l.key)>180).map(l=>l.label);
+ currentResult={page:pageKey,name,qty:q,cost,lines,total,directTotal,materialsTotal,laborTotal,overheadValue,contingencyValue,profitValue,taxValue,costBeforeProfit,quantity,unit,rate,missingPrices:missing,stalePrices,pricingSnapshot:{...pricing},calculatedAt:new Date().toISOString()};
+ resultStale=false;
+ return currentResult;
+}
+function priceAgeDays(key){const d=prices['_d_'+key];if(!d)return null;const t=Date.parse(d);if(!Number.isFinite(t))return null;return Math.floor((Date.now()-t)/86400000)}
+function calcWarningsHTML(r){
+ let h='';
+ if(r.missingPrices.length)h+=`<div class="notice warn">⚠ أسعار مفقودة محسوبة بصفر، والإجمالي غير مكتمل: ${esc(r.missingPrices.join('، '))}. أدخلها في مكتبة الأسعار ثم أعد الحساب.</div>`;
+ if(r.stalePrices.length)h+=`<div class="notice warn">⚠ أسعار أقدم من 180 يومًا وتحتاج تحديثًا: ${esc(r.stalePrices.join('، '))}.</div>`;
+ return h;
+}
+function resultStatsHTML(r,quantityLabel){
+ return `<div class="stats" style="margin-top:16px"><div class="stat"><small>${quantityLabel}</small><strong>${num(r.quantity)} ${esc(r.unit)}</strong></div><div class="stat"><small>التكلفة المباشرة</small><strong>${money(r.directTotal)}</strong></div><div class="stat"><small>سعر الوحدة النهائي</small><strong>${money(r.rate)}</strong></div><div class="stat"><small>الإجمالي النهائي</small><strong>${money(r.total)}</strong></div></div>${calcWarningsHTML(r)}<div class="notice">النسب المطبقة وقت الحساب: مصاريف غير مباشرة ${num(r.pricingSnapshot.overhead)}%، احتياطي ${num(r.pricingSnapshot.contingency)}%، ربح على التكلفة ${num(r.pricingSnapshot.profit)}%، ضريبة ${num(r.pricingSnapshot.tax||0)}%. تغيير النسب لاحقًا لا يغيّر البنود المضافة سابقًا.</div>`;
+}
+function linesTableHTML(r){
+ const rows=r.lines.map(l=>`<tr><td>${esc(l.label)}${l.missing?' <span class="pill warn-pill">سعر مفقود</span>':''}</td><td>${num(l.qty)}</td><td>${l.pack>0?num(l.purchase)+' ('+num(l.packs)+' عبوة)':'—'}</td><td>${l.pack>0?num(l.surplus):'—'}</td><td>${esc(l.unit)}</td><td>${money(l.price)}</td><td>${money(l.cost)}</td></tr>`).join('');
+ return `<div class="table-wrap"><table><thead><tr><th>العنصر</th><th>الكمية المطلوبة</th><th>كمية الشراء</th><th>الفائض</th><th>الوحدة</th><th>سعر الوحدة</th><th>التكلفة</th></tr></thead><tbody>${rows}
+ <tr><th colspan="6">إجمالي الخامات</th><th>${money(r.materialsTotal)}</th></tr>
+ <tr><th colspan="6">إجمالي المصنعية</th><th>${money(r.laborTotal)}</th></tr>
+ <tr><th colspan="6">التكلفة المباشرة</th><th>${money(r.directTotal)}</th></tr>
+ <tr><td colspan="6">المصاريف غير المباشرة</td><td>${money(r.overheadValue)}</td></tr>
+ <tr><td colspan="6">الاحتياطي / المخاطر</td><td>${money(r.contingencyValue)}</td></tr>
+ <tr><td colspan="6">التكلفة قبل الربح</td><td>${money(r.costBeforeProfit)}</td></tr>
+ <tr><td colspan="6">الربح</td><td>${money(r.profitValue)}</td></tr>
+ <tr><td colspan="6">الضريبة</td><td>${money(r.taxValue)}</td></tr>
+ <tr><th colspan="6">الإجمالي النهائي</th><th>${money(r.total)}</th></tr></tbody></table></div>`;
+}
+function validateNonNegative(ids){for(const id of ids){const el=$(id);if(el&&Number(el.value)<0){alert('لا يمكن إدخال قيمة سالبة في: '+(el.closest('.field')?.querySelector('label')?.textContent||id));el.focus();return false}}return true}
+function downloadJSON(name,obj){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function exportBackup(){downloadJSON('KREVORA_Backup_'+new Date().toISOString().slice(0,10)+'.json',{app:'KREVORA',version:14,exportedAt:new Date().toISOString(),project,prices,boq,pricing})}
+function importBackup(input){const file=input.files&&input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||data.app!=='KREVORA'||typeof data.prices!=='object'||!Array.isArray(data.boq))throw new Error('الملف ليس نسخة احتياطية صالحة من KREVORA');if(!confirm('سيتم استبدال بيانات المشروع والمكتبة والمقايسة الحالية ببيانات النسخة الاحتياطية. متابعة؟'))return;project=data.project||{};prices=data.prices||{};boq=data.boq||[];pricing=data.pricing||{};sanitizeState();persist();alert('تم استيراد النسخة الاحتياطية بنجاح.');go('home')}catch(e){alert('تعذر الاستيراد: '+e.message)}finally{input.value=''}};reader.readAsText(file)}
+function newProject(){if(!confirm('بدء مشروع جديد؟ سيتم مسح بيانات المشروع والمقايسة الحالية، وستبقى مكتبة الأسعار كما هي. صدّر نسخة احتياطية أولًا إن احتجت البيانات الحالية.'))return;project={};boq=[];currentResult=null;persist();go('project')}
+function clearBOQ(){if(!boq.length)return;if(!confirm('حذف كل بنود المقايسة الحالية؟'))return;boq=[];persist();boqPage()}
+
+sanitizeState();
+window.KREVORA={version:'14'};
+render();
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(e=>console.warn("SW",e)))}</script></body></html>
