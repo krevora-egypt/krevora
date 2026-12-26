@@ -1,7 +1,7 @@
 {
   "name": "KREVORA | كريفورا",
   "short_name": "KREVORA",
-  "description": "حصر كميات وتكلفة التشطيبات والمقايسة الموحدة",
+  "description": "KREVORA V15 — حصر كميات وتكلفة التشطيبات والمقايسة الموحدة",
   "lang": "ar",
   "dir": "rtl",
   "start_url": ".",
@@ -22,5 +22,6 @@
       "type": "image/svg+xml",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "."
 }
