@@ -17,7 +17,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .nav .ico{width:23px;text-align:center;font-size:16px}
 .side-foot{margin-top:20px;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:11px;line-height:1.7}
 main{min-width:0}.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#101216;position:sticky;top:0;z-index:5}
-.topbar .crumb{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:8px;align-items:center}
+.topbar{gap:8px}.topbar>div:first-child{display:flex;align-items:center;gap:6px;min-width:0}.topbar .crumb{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top-actions{flex:none}.top-actions .btn,.top-actions .pill{white-space:nowrap}.btn{min-height:44px}.row-actions .btn{min-height:44px;padding:7px 12px}body{overflow-wrap:anywhere}td,th{overflow-wrap:anywhere}.stat strong{overflow-wrap:anywhere}.top-actions{display:flex;gap:8px;align-items:center}
 .content{max-width:1350px;margin:auto;padding:25px}
 .page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}
 h2{font-size:23px;margin:0 0 7px}h3{font-size:16px;margin:0 0 13px;color:var(--gold2)}
@@ -52,7 +52,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 9px;
 @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;right:-270px;width:250px;transition:right .2s}.sidebar.open{right:0}.mobile-menu{display:inline-block}.content{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 14px}}
 @media(max-width:520px){.grid,.grid2{grid-template-columns:1fr}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.content{padding:12px}.panel{padding:13px}.stat{padding:12px}.module{padding:13px 11px;min-height:104px}.module b{font-size:14px}.module span{font-size:11px}.page-head{display:block}.page-head .btn{margin-top:10px;width:100%}.stat strong{font-size:18px}.mobile-brand{display:block;margin-bottom:14px}.mobile-brand h1{margin:0;color:var(--gold);letter-spacing:3px;font-size:30px}.mobile-brand p{margin:5px 0 0;color:var(--muted);font-size:12px}}
 .banner{border:1px solid #6b5a33;background:#2b2517;border-radius:12px;padding:14px;margin-bottom:16px;line-height:1.8}
-.banner .actions{margin-top:10px}
+.banner .actions{margin-top:10px}#updateBanner{position:fixed;bottom:14px;inset-inline:14px;z-index:60;box-shadow:0 8px 30px rgba(0,0,0,.5);margin:0}
 .modal-wrap{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal{background:var(--panel);border:1px solid var(--gold);border-radius:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:20px;line-height:1.9}
 .lib-tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:12px}
@@ -61,8 +61,8 @@ td input{width:100%;background:#101318;border:1px solid #3b414b;color:var(--txt)
 .row-actions{display:flex;gap:6px;flex-wrap:wrap}.row-actions .btn{padding:7px 10px;font-size:12px}
 .net-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-left:6px}
 .net-dot.off{background:var(--red)}
-@media(max-width:640px){.lib-tools{grid-template-columns:1fr}.top-actions .pill{font-size:10px;padding:3px 7px}.topbar{padding:0 10px}.crumb{font-size:11px}th,td{padding:9px 7px;font-size:12px}td:first-child,th:first-child{position:sticky;right:0;background:#191c22;z-index:1;min-width:130px}}
-@media print{.sub,.small{color:#333}.sidebar,.topbar,.no-print{display:none!important}.app{display:block}body{background:white;color:black}.content{max-width:none;padding:0}.panel,.stat{background:white;color:black;border:1px solid #bbb}th{background:#eee;color:#222}td{color:#222}}
+@media(max-width:640px){.lib-tools{grid-template-columns:1fr}.top-actions .pill{font-size:10px;padding:3px 7px}.top-actions .btn{padding:8px 10px;font-size:12px}.topbar{padding:0 10px;height:auto;min-height:56px}.crumb{font-size:11px;max-width:26vw}.version-pill{display:none}input,select,textarea{font-size:16px}th,td{padding:9px 7px;font-size:12px}td:first-child,th:first-child{position:sticky;right:0;background:#191c22;z-index:1;min-width:130px}}
+@media print{table{font-size:11px}tr{break-inside:avoid}thead{display:table-header-group}.table-wrap{overflow:visible;border:0}.sub,.small{color:#333}.sidebar,.topbar,.no-print{display:none!important}.app{display:block}body{background:white;color:black}.content{max-width:none;padding:0}.panel,.stat{background:white;color:black;border:1px solid #bbb}th{background:#eee;color:#222}td{color:#222}}
 </style></head>
 <body>
 <div class="app">
@@ -91,16 +91,38 @@ td input{width:100%;background:#101318;border:1px solid #3b414b;color:var(--txt)
  <div class="side-foot">نسخة محلية V15<br>البيانات محفوظة على هذا الجهاز والمتصفح فقط.<br><span id="sideBackup"></span></div>
 </aside>
 <main>
- <div class="topbar"><div><button class="btn ghost mobile-menu" onclick="toggleMenu()">☰</button> <span class="crumb" id="crumb">الرئيسية / لوحة التحكم</span></div><div class="top-actions"><span class="pill" id="netStatus"><span class="net-dot" id="netDot"></span><span id="netText">متصل</span></span><button class="btn ghost" id="updateBtn" onclick="checkForUpdate()">فحص التحديث</button><span class="pill">KREVORA V15</span></div></div>
+ <div class="topbar"><div><button class="btn ghost mobile-menu" onclick="toggleMenu()">☰</button> <span class="crumb" id="crumb">الرئيسية / لوحة التحكم</span></div><div class="top-actions"><span class="pill" id="netStatus"><span class="net-dot" id="netDot"></span><span id="netText">متصل</span></span><button class="btn ghost" id="updateBtn" onclick="checkForUpdate()">فحص التحديث</button><span class="pill version-pill">KREVORA V15</span></div></div>
  <div class="content" id="content"></div>
 </main>
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const money=x=>(Number(x)||0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
-const num=x=>(Number(x)||0).toLocaleString('ar-EG',{maximumFractionDigits:3});
-const read=(id)=>Number($(id)?.value||0);
-const get=(id,def=0)=>Number($(id)?.value??def)||0;
+const MAXNUM=1e9;
+function parseNum(v){
+ if(typeof v==='number')return Number.isFinite(v)?v:NaN;
+ let s=String(v??'').trim();
+ if(!s)return NaN;
+ s=s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+ s=s.replace(/٫/g,'.').replace(/٬/g,',').replace(/[٪%]/g,' ').replace(/−/g,'-');
+ // strip currency/unit words around a single number; reject ambiguous multi-number text (10x20, شيكارة 50 كجم)
+ const tokens=s.match(/[+-]?\d[\d\s.,']*(?:[eE][+-]?\d+)?/g);
+ if(!tokens||tokens.length!==1)return NaN;
+ const before=s.slice(0,s.indexOf(tokens[0])).trim(),after=s.slice(s.indexOf(tokens[0])+tokens[0].length).trim();
+ if(/\d/.test(before)||/\d/.test(after))return NaN;
+ if(before&&!/^(ج\.?م\.?|جنيه|egp)$/i.test(before))return NaN;
+ let t=tokens[0].trim().replace(/'/g,'');
+ // space thousands only in strict 3-digit groups
+ if(/\s/.test(t)){if(!/^[+-]?\d{1,3}(\s\d{3})+([.,]\d+)?$/.test(t))return NaN;t=t.replace(/\s/g,'')}
+ const hasDot=t.includes('.'),hasComma=t.includes(',');
+ if(hasDot&&hasComma){const dec=t.lastIndexOf('.')>t.lastIndexOf(',')?'.':',';const thou=dec==='.'?',':'.';t=t.split(thou).join('').replace(dec,'.')}
+ else if(hasComma){const parts=t.split(',');const thou=parts.length>2?parts.slice(1).every(g=>g.length===3):(parts[1].length===3&&Number(parts[0])!==0);t=thou?parts.join(''):t.replace(',','.')}
+ const n=Number(t);
+ return Number.isFinite(n)?n:NaN;
+}
+function cleanText(v){return String(v??'').replace(/\s+/g,' ').trim()}
+const money=x=>{const n=parseNum(x);return (Number.isFinite(n)?n:0).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م'};
+const num=x=>{const n=parseNum(x);return (Number.isFinite(n)?n:0).toLocaleString('ar-EG',{maximumFractionDigits:3})};
+const readVal=id=>{const el=$(id);if(!el||String(el.value).trim()==='')return 0;const n=parseNum(el.value);return Number.isFinite(n)?n:NaN};
 let page='home', currentResult=null, pendingImport=null, lastDeleted=null, editingBOQId=null;
 let meta=safeLoad('kr15_meta',{});
 let project=safeLoad('kr10_project',{});
@@ -131,12 +153,12 @@ function fmtDate(iso){if(!iso)return 'غير مسجل';const d=new Date(iso);ret
 function backupBannerHTML(){if(!backupReminderDue(meta,hasUserData()))return '';return `<div class="banner no-print"><b>⚠ تذكير بالنسخة الاحتياطية</b><br>آخر تصدير: ${esc(fmtDate(meta.lastExportAt))}. بياناتك محفوظة على هذا الجهاز فقط، فصدّر نسخة JSON واحفظها خارج الهاتف حتى لا تضيع لو تغيّر الجهاز أو مُسحت بيانات المتصفح.<div class="actions"><button class="btn primary" onclick="exportBackup()">تصدير نسخة احتياطية الآن</button><button class="btn ghost" onclick="snoozeBackup()">ذكّرني بعد 3 أيام</button></div></div>`}
 function snoozeBackup(){meta.snoozeUntil=Date.now()+3*86400000;saveMeta();render()}
 function updateNetStatus(){const on=typeof navigator==='undefined'||navigator.onLine!==false;const t=$('netText'),d=$('netDot');if(t)t.textContent=on?'متصل':'دون إنترنت';if(d)d.className='net-dot'+(on?'':' off');const sb=$('sideBackup');if(sb)sb.textContent='آخر نسخة احتياطية: '+fmtDate(meta.lastExportAt)}
-async function checkForUpdate(){try{if(!('serviceWorker' in navigator)){alert('فحص التحديث متاح في النسخة المثبتة/المنشورة فقط.');return}const reg=await navigator.serviceWorker.getRegistration();if(!reg){alert('لا يوجد تحديث مسجل بعد. افتح التطبيق من الرابط الرسمي مرة واحدة ثم أعد المحاولة.');return}await reg.update();if(reg.waiting){showUpdateBanner(reg)}else alert('أنت على أحدث نسخة متاحة حاليًا (V15).')}catch(e){alert('تعذر فحص التحديث الآن. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.')}}
+async function checkForUpdate(){try{if(typeof navigator!=='undefined'&&navigator.onLine===false){alert('أنت دون إنترنت الآن. التحديث يحتاج اتصالًا؛ بياناتك وتطبيقك الحالي يعملان دون إنترنت.');return}if(!('serviceWorker' in navigator)){alert('فحص التحديث متاح في النسخة المثبتة/المنشورة فقط.');return}const reg=await navigator.serviceWorker.getRegistration();if(!reg){alert('لا يوجد تحديث مسجل بعد. افتح التطبيق من الرابط الرسمي مرة واحدة ثم أعد المحاولة.');return}await reg.update();if(reg.waiting){showUpdateBanner(reg)}else if(reg.installing){alert('جارٍ تنزيل تحديث جديد الآن. انتظر ثوانٍ وستظهر رسالة «يوجد تحديث جديد».')}else alert('أنت على أحدث نسخة متاحة حاليًا (V15).')}catch(e){alert('تعذر فحص التحديث الآن. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.')}}
 function showUpdateBanner(reg){if(document.getElementById('updateBanner'))return;const div=document.createElement('div');div.id='updateBanner';div.className='banner no-print';div.innerHTML='<b>يوجد تحديث جديد لـ KREVORA</b><br>لن تضيع بياناتك المحلية عند التحديث.<div class="actions"><button class="btn primary" id="applyUpdateBtn">تحديث الآن</button><button class="btn ghost" onclick="this.closest(\'.banner\').remove()">لاحقًا</button></div>';const c=$('content');if(c)c.prepend(div);const b=document.getElementById('applyUpdateBtn');if(b)b.onclick=()=>{if(reg&&reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});setTimeout(()=>location.reload(),600)}}
 function toggleMenu(){$('sidebar').classList.toggle('open')}
 function go(p){page=p;currentResult=null;resultStale=false;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('crumb').textContent='KREVORA / '+pageNames[p];$('sidebar').classList.remove('open');render()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-function field(id,label,val,unit='',type='number'){return `<div class="field"><label>${label}${unit?' ('+unit+')':''}</label><input id="${id}" type="${type}" ${type==='number'?'min="0" step="any"':''} value="${esc(val??'')}"></div>`}
+function field(id,label,val,unit='',type='number'){const num=type==='number';return `<div class="field"><label>${label}${unit?' ('+unit+')':''}</label><input id="${id}" type="${num?'text':type}" ${num?'inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right"':''} value="${esc(val??'')}"></div>`}
 function selectField(id,label,opts){return `<div class="field"><label>${label}</label><select id="${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`}
 function panel(title,body){return `<section class="panel"><h3>${title}</h3>${body}</section>`}
 function render(){if(page==='home')home();else if(page==='project')projectPage();else if(page==='library')libraryPage();else if(page==='boq')boqPage();else if(page==='kitchen')kitchenPage();else calcPage(page)}
@@ -149,33 +171,42 @@ ${panel('المقايسة الموحدة',`<div class="sub">كل بند تضيف
 <div class="notice">تنبيه: KREVORA V15 نسخة محلية للاستخدام والاختبار، وليست منصة سحابية. الحفظ على هذا الجهاز والمتصفح فقط، فصدّر نسخة احتياطية بانتظام. الأسعار ومعدلات الاستهلاك مسؤولية المستخدم وتحتاج تحققًا من المورد والرسومات قبل اعتماد أي سعر.</div>`;
 }
 function projectPage(){
-$('content').innerHTML=`<div class="page-head"><div><h2>بيانات المشروع</h2><div class="sub">بيانات رأس المقايسة التي ستظهر في الطباعة للعميل.</div></div></div><section class="panel"><div class="grid">${field('prjName','اسم المشروع',project.name||'','','text')}${field('client','اسم العميل',project.client||'','','text')}${field('location','الموقع',project.location||'','','text')}${field('date','تاريخ المقايسة',project.date||new Date().toISOString().slice(0,10),'','date')}${field('engineer','إعداد / مسؤول التسعير',project.engineer||'','','text')}${field('notes','ملاحظات عامة',project.notes||'','','text')}</div><h3 style="margin-top:22px">إعدادات التسعير العامة</h3><div class="sub">تُطبق على البنود عند حسابها فقط، ولا تغيّر بنودًا أُضيفت سابقًا. الربح نسبة على التكلفة قبل الربح، والضريبة تُحسب بعد الربح.</div><div class="grid">${field('overhead','مصاريف غير مباشرة',pricing.overhead,'%')}${field('contingency','احتياطي / مخاطر',pricing.contingency,'%')}${field('profit','الربح على التكلفة',pricing.profit,'%')}${field('tax','الضريبة',pricing.tax||0,'%')}</div><div class="actions"><button class="btn primary" onclick="saveProject()">حفظ بيانات المشروع</button><button class="btn" onclick="go('boq')">عرض المقايسة</button><button class="btn danger" onclick="newProject()">بدء مشروع جديد</button></div></section>
+$('content').innerHTML=`<div class="page-head"><div><h2>بيانات المشروع</h2><div class="sub">بيانات رأس المقايسة التي ستظهر في الطباعة للعميل.</div></div></div><section class="panel"><div class="grid">${field('prjName','اسم المشروع',project.name||'','','text')}${field('client','اسم العميل',project.client||'','','text')}${field('location','الموقع',project.location||'','','text')}${field('date','تاريخ المقايسة',project.date||new Date().toISOString().slice(0,10),'','date')}${field('engineer','إعداد / مسؤول التسعير',project.engineer||'','','text')}${field('notes','ملاحظات عامة',project.notes||'','','text')}</div><h3 style="margin-top:22px">إعدادات التسعير العامة</h3><div class="sub">تُطبق على البنود عند حسابها فقط، ولا تغيّر بنودًا أُضيفت سابقًا. الربح نسبة على التكلفة قبل الربح، والضريبة تُحسب بعد الربح. اكتب النسبة كما هي: 20 تعني 20٪.</div><div class="grid">${field('overhead','مصاريف غير مباشرة',pricing.overhead,'%')}${field('contingency','احتياطي / مخاطر',pricing.contingency,'%')}${field('profit','الربح على التكلفة',pricing.profit,'%')}${field('tax','الضريبة',pricing.tax||0,'%')}</div><div class="actions"><button class="btn primary" onclick="saveProject()">حفظ بيانات المشروع</button><button class="btn" onclick="go('boq')">عرض المقايسة</button><button class="btn danger" onclick="newProject()">بدء مشروع جديد</button></div></section>
 ${backupBannerHTML()}<section class="panel"><h3>النسخ الاحتياطي</h3><div class="sub">الحفظ الحالي على هذا الجهاز والمتصفح فقط. صدّر نسخة احتياطية بانتظام، خصوصًا قبل تغيير الهاتف أو مسح بيانات المتصفح.<br><b>آخر تصدير:</b> ${esc(fmtDate(meta.lastExportAt))}</div><div class="sub">عند الاستيراد ستظهر معاينة لملخص النسخة أولًا، ولن تُستبدل بياناتك الحالية إلا بعد تأكيدك.</div><div class="actions"><button class="btn primary" onclick="exportBackup()">تصدير نسخة احتياطية JSON</button><label class="btn" style="display:inline-block">استيراد نسخة احتياطية<input type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)"></label></div></section>`;
 }
 function saveProject(){
-if(!validateNonNegative(['overhead','contingency','profit','tax']))return;
-project={name:$('prjName').value.trim(),client:$('client').value.trim(),location:$('location').value.trim(),date:$('date').value,engineer:$('engineer').value.trim(),notes:$('notes').value.trim()};
-pricing={overhead:Math.max(0,Number($('overhead').value)||0),contingency:Math.max(0,Number($('contingency').value)||0),profit:Math.max(0,Number($('profit').value)||0),tax:Math.max(0,Number($('tax').value)||0)};
-if(persist())alert('تم حفظ بيانات المشروع وإعدادات التسعير على هذا الجهاز.');
+if(!validateNumbers(['overhead','contingency','profit','tax'],{percent:true}))return;
+const oldProject=project,oldPricing=pricing;
+project={name:cleanText($('prjName').value),client:cleanText($('client').value),location:cleanText($('location').value),date:$('date').value,engineer:cleanText($('engineer').value),notes:cleanText($('notes').value)};
+pricing={overhead:readVal('overhead'),contingency:readVal('contingency'),profit:readVal('profit'),tax:readVal('tax')};
+if(persist())alert('تم حفظ بيانات المشروع وإعدادات التسعير على هذا الجهاز.');else{project=oldProject;pricing=oldPricing}
 }
 
 const libGroups={masonry:['brick','cement','sand','masonryLabor'],plaster:['plasterCement','plasterSand','plasterLabor'],plumbing:['coldPipe','hotPipe','drainPipe','plumbFitting','valve','sanitary','plumbLabor'],electric:['conduit','wire','box','socket','switch','light','panel','electricLabor'],insulation:['membrane','primer','mesh','insulationLabor'],flooring:['tile','adhesive','grout','floorExtra','floorLabor'],painting:['putty','paintPrimer','topcoat','sandpaper','paintLabor'],carpentry:['woodBoard','hinge','handle','carpLabor'],kitchen:['kitchenBoard','kitchenAccessory','kitchenLabor','kitchenDoorBoard','kitchenBackBoard','kitchenEdge','kitchenHinge','kitchenRunner','kitchenHandle','kitchenLeg','kitchenSkirting','kitchenShelfBoard','kitchenWorktop','kitchenBacksplash','kitchenSink','kitchenTap'],aluminum:['alumProfile','glass','alumAccessory','alumLabor'],decor:['decorMaterial','decorLabor']};
 const libGroupNames={masonry:'المباني',plaster:'المحارة',plumbing:'السباكة',electric:'الكهرباء',insulation:'العزل',flooring:'الأرضيات',painting:'الدهانات',carpentry:'النجارة',kitchen:'المطابخ',aluminum:'الألوميتال',decor:'الديكور'};
 function libGroupOf(k){for(const[g,ks]of Object.entries(libGroups))if(ks.includes(k))return g;return 'other'}
-function normAr(s){return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0670]/g,'').replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim()}
-function libraryMatches(k,query,filter,group){const name=normAr(priceMeta[k][0]+' '+priceMeta[k][1]+' '+(prices['_s_'+k]||'')+' '+(prices['_q_'+k]||''));if(query&&!name.includes(normAr(query)))return false;if(group&&group!=='all'&&libGroupOf(k)!==group)return false;if(filter==='priced'&&!(prices[k]>0))return false;if(filter==='unpriced'&&prices[k]>0)return false;if(filter==='stale'&&!(priceAgeDays(k)>180))return false;return true}
+function normAr(s){return String(s||'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[إأآٱا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim()}
+function libraryMatches(k,query,filter,group){const name=normAr(priceMeta[k][0]+' '+priceMeta[k][1]+' '+(prices['_s_'+k]||'')+' '+(prices['_q_'+k]||''));if(query&&!normAr(query).split(' ').every(w=>name.includes(w)))return false;if(group&&group!=='all'&&libGroupOf(k)!==group)return false;if(filter==='priced'&&!(prices[k]>0))return false;if(filter==='unpriced'&&prices[k]>0)return false;if(filter==='stale'&&!(priceAgeDays(k)>180))return false;return true}
 function filterLibrary(){const q=$('libSearch')?.value||'',f=$('libFilter')?.value||'all',g=$('libGroup')?.value||'all';let shown=0;document.querySelectorAll('.lib-row').forEach(row=>{const ok=libraryMatches(row.dataset.key,q,f,g);row.style.display=ok?'':'none';if(ok)shown++});const c=$('libCount');if(c)c.textContent='المعروض: '+shown+' من '+Object.keys(priceMeta).length+' بندًا'}
 function libraryPage(){
 let rows=Object.entries(priceMeta);
 $('content').innerHTML=`<div class="page-head"><div><h2>مكتبة الخامات والأسعار</h2><div class="sub">مكتبة واحدة مشتركة لكل الأقسام. السعر بالجنيه لكل وحدة بيع موضحة.</div></div><button class="btn primary" onclick="saveLibrary()">حفظ المكتبة</button></div>
 <div class="notice">لا توجد أسعار افتراضية حتى لا نعرض سعرًا غير موثق على أنه سعر سوق. <b>حجم عبوة الشراء</b> اختياري: إذا كان سعر الدهان للتر والعبوة 10 لتر اكتب 10، فيقرّب التطبيق الشراء لأعلى ويظهر الفائض. اتركه صفرًا إذا اشتريت بالوحدة نفسها.</div>
-<section class="panel"><div class="lib-tools"><input id="libSearch" type="search" placeholder="ابحث بالاسم أو الوحدة أو المورد…" oninput="filterLibrary()"><select id="libGroup" onchange="filterLibrary()"><option value="all">كل الأقسام</option>${Object.entries(libGroupNames).map(([g,n])=>`<option value="${g}">${n}</option>`).join('')}</select><select id="libFilter" onchange="filterLibrary()"><option value="all">كل الأسعار</option><option value="priced">لها سعر</option><option value="unpriced">بدون سعر</option><option value="stale">سعر قديم +180 يوم</option></select></div><div class="sub" id="libCount">المعروض: ${rows.length} من ${rows.length} بندًا</div><div class="table-wrap"><table><thead><tr><th>الخامة / الخدمة</th><th>وحدة البيع</th><th>السعر (ج.م)</th><th>حجم عبوة الشراء</th><th>المورد</th><th>الجودة / المواصفة</th><th>مصدر السعر</th><th>تاريخ التحديث</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr class="lib-row" data-key="${k}"><td>${esc(v[0])}${prices[k]>0?'':' <span class="pill warn-pill">بدون سعر</span>'}${priceAgeDays(k)>180?' <span class="pill warn-pill">سعر قديم</span>':''}</td><td>${esc(v[1])}</td><td style="min-width:120px"><input id="price_${k}" type="number" min="0" step="0.01" value="${prices[k]||''}" placeholder="السعر"></td><td style="min-width:110px"><input id="pack_${k}" type="number" min="0" step="any" value="${prices['_pack_'+k]||''}" placeholder="اختياري"></td><td style="min-width:140px"><input id="supplier_${k}" value="${esc(prices['_s_'+k]||'')}" placeholder="اسم المورد"></td><td style="min-width:130px"><input id="quality_${k}" value="${esc(prices['_q_'+k]||'')}" placeholder="الجودة"></td><td style="min-width:130px"><input id="source_${k}" value="${esc(prices['_src_'+k]||'')}" placeholder="عرض سعر / فاتورة"></td><td style="min-width:140px"><input id="date_${k}" type="date" value="${esc(prices['_d_'+k]||'')}"></td></tr>`).join('')}</tbody></table></div><div class="actions"><button class="btn primary" onclick="saveLibrary()">حفظ جميع الأسعار</button><button class="btn ghost" onclick="exportLibrary()">تصدير المكتبة CSV</button></div></section>`;
+<section class="panel"><div class="lib-tools"><input id="libSearch" type="search" placeholder="ابحث بالاسم أو الوحدة أو المورد…" oninput="filterLibrary()"><select id="libGroup" onchange="filterLibrary()"><option value="all">كل الأقسام</option>${Object.entries(libGroupNames).map(([g,n])=>`<option value="${g}">${n}</option>`).join('')}</select><select id="libFilter" onchange="filterLibrary()"><option value="all">كل الأسعار</option><option value="priced">لها سعر</option><option value="unpriced">بدون سعر</option><option value="stale">سعر قديم +180 يوم</option></select></div><div class="sub" id="libCount">المعروض: ${rows.length} من ${rows.length} بندًا</div><div class="table-wrap"><table><thead><tr><th>الخامة / الخدمة</th><th>وحدة البيع</th><th>السعر (ج.م)</th><th>حجم عبوة الشراء</th><th>المورد</th><th>الجودة / المواصفة</th><th>مصدر السعر</th><th>تاريخ التحديث</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr class="lib-row" data-key="${k}"><td>${esc(v[0])}${prices[k]>0?'':' <span class="pill warn-pill">بدون سعر</span>'}${priceAgeDays(k)>180?' <span class="pill warn-pill">سعر قديم</span>':''}${priceDateIssue(k)?' <span class="pill warn-pill">'+esc(priceDateIssue(k))+'</span>':''}</td><td>${esc(v[1])}</td><td style="min-width:120px"><input id="price_${k}" type="text" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" value="${prices[k]||''}" placeholder="السعر"></td><td style="min-width:110px"><input id="pack_${k}" type="text" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" value="${prices['_pack_'+k]||''}" placeholder="اختياري"></td><td style="min-width:140px"><input id="supplier_${k}" value="${esc(prices['_s_'+k]||'')}" placeholder="اسم المورد"></td><td style="min-width:130px"><input id="quality_${k}" value="${esc(prices['_q_'+k]||'')}" placeholder="الجودة"></td><td style="min-width:130px"><input id="source_${k}" value="${esc(prices['_src_'+k]||'')}" placeholder="عرض سعر / فاتورة"></td><td style="min-width:140px"><input id="date_${k}" type="date" value="${esc(prices['_d_'+k]||'')}"></td></tr>`).join('')}</tbody></table></div><div class="actions"><button class="btn primary" onclick="saveLibrary()">حفظ جميع الأسعار</button><button class="btn ghost" onclick="exportLibrary()">تصدير المكتبة CSV</button></div></section>`;
 }
 function saveLibrary(){
-for(const k of Object.keys(priceMeta)){if(Number($('price_'+k).value)<0||Number($('pack_'+k).value)<0){alert('لا يمكن إدخال سعر أو حجم عبوة سالب: '+priceMeta[k][0]);return}}
-Object.keys(priceMeta).forEach(k=>{prices[k]=Math.max(0,Number($('price_'+k).value)||0);prices['_pack_'+k]=Math.max(0,Number($('pack_'+k).value)||0);prices['_s_'+k]=$('supplier_'+k).value.trim();prices['_q_'+k]=$('quality_'+k).value.trim();prices['_src_'+k]=$('source_'+k).value.trim();prices['_d_'+k]=$('date_'+k).value});
-currentResult=null;resultStale=false;
-if(persist())alert('تم حفظ مكتبة الأسعار. أعد حساب أي بند قبل إضافته حتى يستخدم الأسعار الجديدة.');
+for(const k of Object.keys(priceMeta)){
+ const pv=$('price_'+k).value.trim(),kv=$('pack_'+k).value.trim();
+ const bad=(pv!==''&&!(parseNum(pv)>=0&&parseNum(pv)<=MAXNUM))||(kv!==''&&!(parseNum(kv)>=0&&parseNum(kv)<=MAXNUM));
+ const dv=$('date_'+k).value;const future=dv&&Date.parse(dv)>Date.now()+86400000;
+ if(bad||future){const s=$('libSearch');if(s)s.value='';const f=$('libFilter');if(f)f.value='all';const g=$('libGroup');if(g)g.value='all';filterLibrary();
+  alert(future?'تاريخ سعر مستقبلي غير مقبول: '+priceMeta[k][0]+'. راجع التاريخ.':'سعر أو حجم عبوة غير صحيح: '+priceMeta[k][0]+'. اكتب رقمًا موجبًا (تقبل الأرقام العربية والفاصلة العشرية).');
+  const el=$(bad?'price_'+k:'date_'+k);if(el){el.scrollIntoView({block:'center'});el.focus()}return}
+}
+const oldPrices=prices;const next={...prices};
+Object.keys(priceMeta).forEach(k=>{next[k]=readVal('price_'+k);next['_pack_'+k]=readVal('pack_'+k);next['_s_'+k]=cleanText($('supplier_'+k).value);next['_q_'+k]=cleanText($('quality_'+k).value);next['_src_'+k]=cleanText($('source_'+k).value);next['_d_'+k]=$('date_'+k).value});
+prices=next;currentResult=null;resultStale=false;
+if(persist())alert('تم حفظ مكتبة الأسعار. أعد حساب أي بند قبل إضافته حتى يستخدم الأسعار الجديدة.');else prices=oldPrices;
 }
 function exportLibrary(){let rows=[['الخامة','الوحدة','السعر','حجم عبوة الشراء','المورد','الجودة','مصدر السعر','تاريخ التحديث'],...Object.entries(priceMeta).map(([k,v])=>[v[0],v[1],prices[k]||0,prices['_pack_'+k]||'',prices['_s_'+k]||'',prices['_q_'+k]||'',prices['_src_'+k]||'',prices['_d_'+k]||''])];downloadCSV('KREVORA_Materials.csv',rows)}
 const moduleConfig={
@@ -214,13 +245,16 @@ ${field('kSinkQty','عدد الأحواض',1,'قطعة')}${field('kTapQty','عد
 }
 function calculateKitchen(){
 const ids=['kuLength','kuHeight','kuDepth','klLength','klHeight','klDepth','kBay','kSheetArea','kWaste','kDoors','kDrawers','kShelvesCount','kShelfWidth','kShelfDepth','kDoorCoverage','kBackCoverage','kEdgeFactor','kHingePerDoor','kHandlePerFront','kLegPerM','kAccessorySets','kWorktopLength','kWorktopDepth','kWorktopWaste','kBacksplashLength','kBacksplashHeight','kBacksplashWaste','kSinkQty','kTapQty','kExtraLabor'];
-if(!validateNonNegative(ids))return;
-const v=id=>Math.max(0,Number($(id)?.value)||0);
+if(!validateNumbers(ids,{integers:['kDoors','kDrawers','kShelvesCount','kSinkQty','kTapQty','kAccessorySets']}))return;
+const v=id=>readVal(id);
 const upL=v('kuLength'),upH=v('kuHeight'),upD=v('kuDepth'),loL=v('klLength'),loH=v('klHeight'),loD=v('klDepth'),bay=v('kBay');
 if(upL+loL<=0){alert('أدخل طول الوحدات العلوية أو السفلية على الأقل');return}
 if((upL>0&&(upH<=0||upD<=0))||(loL>0&&(loH<=0||loD<=0))){alert('أدخل ارتفاع وعمق كل وحدة لها طول أكبر من صفر');return}
 if(bay<=0||v('kSheetArea')<=0){alert('راجع عرض التقسيمة ومساحة اللوح التجاري');return}
 if(v('kDoorCoverage')>100||v('kBackCoverage')>100){alert('نسب التغطية لا يمكن أن تتجاوز 100%');return}
+if(v('kWaste')>1000||v('kWorktopWaste')>1000||v('kBacksplashWaste')>1000||v('kExtraLabor')>1000){alert('نسبة هالك/مصنعية ضخمة غير واقعية (الحد الأقصى 1000٪)');return}
+if((v('kWorktopLength')||loL)>0&&v('kWorktopDepth')<=0){alert('أدخل عمق سطح العمل/الرخامة');return}
+if((v('kBacksplashLength')||loL)>0&&v('kBacksplashHeight')<=0){alert('أدخل ارتفاع الوزرة الخلفية، أو اجعل طولها صفرًا إن لم توجد');return}
 const waste=1+v('kWaste')/100,doorFactor=v('kDoorCoverage')/100,backFactor=v('kBackCoverage')/100;
 function calcRun(L,H,D){if(L<=0)return{dividers:0,sides:0,topBottom:0,carcass:0,doors:0,back:0};const dividers=Math.ceil(L/bay)+1;const sides=dividers*H*D;const topBottom=2*L*D;return{dividers,sides,topBottom,carcass:sides+topBottom,doors:L*H*doorFactor,back:L*H*backFactor}}
 const U=calcRun(upL,upH,upD),B=calcRun(loL,loH,loD);
@@ -260,7 +294,7 @@ const extra=directBeforeExtra*v('kExtraLabor')/100;
 const extraLine={key:'kitchenExtraLabor',label:'مصنعية إضافية',qty:v('kExtraLabor'),unit:'%',price:0,pack:0,packs:null,purchase:v('kExtraLabor'),surplus:0,cost:extra,missing:false,isLabor:true};
 const sheet=v('kSheetArea');
 const q={'طول الوحدات العلوية':num(upL)+' م','طول الوحدات السفلية':num(loL)+' م','عدد تقسيمات العلوي':U.dividers,'عدد تقسيمات السفلي':B.dividers,'عدد الأبواب':doorCount,'عدد الأدراج':drawerCount,'عدد الأرفف':shelfCount,'مساحة جسم الوحدات بعد الهالك':num(carcassArea)+' م²','مساحة الواجهات بعد الهالك':num(doorArea)+' م²','مساحة الظهر بعد الهالك':num(backArea)+' م²','مساحة الأرفف بعد الهالك':num(shelfAreaW)+' م²','ألواح جسم للشراء (تقريب لأعلى)':Math.ceil(carcassArea/sheet)+' لوح','ألواح واجهات للشراء (تقريب لأعلى)':Math.ceil(doorArea/sheet)+' لوح','ألواح ظهر للشراء (تقريب لأعلى)':Math.ceil(backArea/sheet)+' لوح','ألواح أرفف للشراء (تقريب لأعلى)':Math.ceil(shelfAreaW/sheet)+' لوح','مساحة سطح العمل مع الهالك':num(worktopArea)+' م²','مساحة الوزرة الخلفية مع الهالك':num(backsplashArea)+' م²'};
-const r=finishCalc('kitchen','تصنيع وتركيب مطبخ تفصيلي',base,'م طولي',q,lines,extraLine);
+const r=finishCalc('kitchen','تصنيع وتركيب مطبخ تفصيلي',base,'م طولي',q,lines,extraLine);if(!r)return;
 $('calcResult').innerHTML=resultStatsHTML(r,'إجمالي طول العلوي + السفلي')+(estimated.length?`<div class="notice warn">⚠ قيم تقديرية لأنك لم تدخل العدد الفعلي: ${esc(estimated.join('، '))}. راجعها على الرسمة قبل الاعتماد.</div>`:'');
 $('calcDetails').innerHTML=`<div class="table-wrap"><table><thead><tr><th>بند الحصر</th><th>الكمية</th></tr></thead><tbody>${Object.entries(q).map(([k,val])=>`<tr><td>${esc(k)}</td><td>${esc(val)}</td></tr>`).join('')}</tbody></table></div><h3 style="margin-top:18px">تفصيل تكلفة الخامات والمصنعية</h3>${linesTableHTML(r)}<p class="small">تنبيه: عدد الألواح للشراء تقريب مساحي لأعلى فقط، ولا يغني عن خطة تقطيع تراعي مقاسات القطع واتجاه العروق. سعر مصنعية المتر الطولي مطبق على مجموع العلوي والسفلي كما هو موضح في وحدة البند.</p>`;
 }
@@ -273,8 +307,10 @@ $('content').innerHTML=`<div class="page-head"><div><h2>${c.title}</h2><div clas
 function calculateModule(p){
 let c=moduleConfig[p];
 const ids=c.fields.map(f=>f[0]);
-if(!validateNonNegative(ids))return;
-let v=k=>Math.max(0,Number($(k)?.value)||0),q={},lines=[],baseArea=0,unit='م²';
+const intFields={plumbing:['coldPts','hotPts','drainPts','valves','sanitary'],electric:['lights','sockets','switches','panels'],insulation:['coats'],painting:['puttyCoats','primerCoats','paintCoats'],carpentry:['qty','hingeQty','handleQty']}[p]||[];
+if(!validateNumbers(ids,{integers:intFields}))return;
+let v=k=>readVal(k),q={},lines=[],baseArea=0,unit='م²';
+if(ids.includes('waste')&&v('waste')>1000){alert('نسبة الهالك ضخمة غير واقعية (الحد الأقصى 1000٪)');return}
 const L=(key,label,qty,u)=>lines.push(lineFor(key,label,qty,u));
 if(p==='masonry'){
 let area=v('L')*v('H')-v('O'),wall=v('wall'),bw=v('bw')/100,bh=v('bh')/100,bd=v('bd')/100,j=v('joint')/100,w=v('waste')/100,mc=v('mixC'),ms=v('mixS');
@@ -331,7 +367,7 @@ L('woodBoard','ألواح الخشب',boards,'لوح');L('hinge','المفصلا
 }else if(p==='aluminum'){
 let qty=v('area'),w=1+v('waste')/100;
 if(qty<=0){alert('أدخل مساحة شغل الألوميتال');return}
-if(v('glassRatio')>1){alert('نسبة مساحة الزجاج يجب أن تكون بين 0 و1');return}
+if(v('glassRatio')>1){alert('نسبة مساحة الزجاج معامل بين 0 و1: اكتب 0.85 لتعني 85٪، وليس 85');return}
 let profileWeight=qty*v('profileKg')*w,glassArea=qty*v('glassRatio')*w,sets=Math.ceil(qty*v('setsRate'));
 q={'مساحة الشغل':num(qty)+' م²','وزن القطاعات بعد الهالك':num(profileWeight)+' كجم','مساحة الزجاج بعد الهالك':num(glassArea)+' م²','أطقم الإكسسوارات':sets+' طقم'};
 L('alumProfile','قطاعات الألومنيوم',profileWeight,'كجم');L('glass','الزجاج',glassArea,'م²');L('alumAccessory','إكسسوارات الألوميتال',sets,'طقم');L('alumLabor','مصنعية الألوميتال',qty,'م²');baseArea=qty;
@@ -342,7 +378,7 @@ let qArea=qty*(1+v('waste')/100);
 q={'مساحة التنفيذ':num(qty)+' م²','الخامة مع الهالك':num(qArea)+' م²'};
 L('decorMaterial','خامة الديكور/التجليد',qArea,'م²');L('decorLabor','مصنعية الديكور',qty,'م²');baseArea=qty;
 }else{alert('قسم غير معروف');return}
-const r=finishCalc(p,c.title,baseArea,unit,q,lines);
+const r=finishCalc(p,c.title,baseArea,unit,q,lines);if(!r)return;
 $('calcResult').innerHTML=resultStatsHTML(r,'الكمية الأساسية');
 $('calcDetails').innerHTML=`<div class="table-wrap"><table><thead><tr><th>بند الحصر</th><th>الكمية</th></tr></thead><tbody>${Object.entries(q).map(([k,val])=>`<tr><td>${esc(k)}</td><td>${esc(val)}</td></tr>`).join('')}</tbody></table></div><h3 style="margin-top:18px">تفصيل الكميات والتكلفة</h3>${linesTableHTML(r)}<p class="small">معدلات الاستهلاك الظاهرة في المدخلات تقديرية وتحتاج تحققًا مهنيًا حسب المواصفة والمورد وطريقة التنفيذ. إذا أدخلت حجم عبوة الشراء في المكتبة، تُقرّب كمية الشراء لأعلى ويظهر الفائض.</p>`;
 }
@@ -353,9 +389,9 @@ if(resultStale){alert('تغيّرت المدخلات بعد الحساب. اضغ
 if(currentResult.quantity<=0||currentResult.total<0){alert('لا يمكن إضافة بند بكمية صفر أو إجمالي سالب');return}
 if(currentResult.missingPrices.length&&!confirm('تنبيه: توجد أسعار مفقودة محسوبة بصفر ('+currentResult.missingPrices.join('، ')+')، والإجمالي غير مكتمل. إضافة البند رغم ذلك؟'))return;
 const fingerprint=[currentResult.page,currentResult.name,currentResult.quantity.toFixed(6),currentResult.total.toFixed(2),JSON.stringify(currentResult.qty)].join('|');
-if(boq.some(x=>x.fingerprint===fingerprint)&&!confirm('يوجد بند مطابق بالفعل في المقايسة. هل تريد إضافته مرة أخرى؟'))return;
+if(boq.some(x=>x.fingerprint===fingerprint||(normAr(x.name)===normAr(currentResult.name)&&Math.abs((parseNum(x.quantity)||0)-currentResult.quantity)<1e-9&&Math.abs((parseNum(x.total)||0)-currentResult.total)<0.01))&&!confirm('يوجد بند مطابق بالفعل في المقايسة. هل تريد إضافته مرة أخرى؟'))return;
 boq.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),fingerprint,sourcePage:currentResult.page,name:currentResult.name,quantity:currentResult.quantity,unit:currentResult.unit,rate:currentResult.rate,total:currentResult.total,details:currentResult.qty,lines:currentResult.lines,breakdown:{materials:currentResult.materialsTotal,labor:currentResult.laborTotal,direct:currentResult.directTotal,overhead:currentResult.overheadValue,contingency:currentResult.contingencyValue,profit:currentResult.profitValue,tax:currentResult.taxValue},pricingSnapshot:currentResult.pricingSnapshot,missingPrices:currentResult.missingPrices,stalePrices:currentResult.stalePrices,createdAt:new Date().toISOString()});
-if(persist()){alert('تمت إضافة البند إلى المقايسة الموحدة.');currentResult=null;resultStale=false;go('boq')}
+if(persist()){alert('تمت إضافة البند إلى المقايسة الموحدة.');currentResult=null;resultStale=false;go('boq')}else boq.pop()
 }
 function boqIssues(){
 const issues=[];const seen=new Map();
@@ -366,24 +402,26 @@ boq.forEach((x,i)=>{
  if(Math.abs(x.quantity*x.rate-x.total)>Math.max(0.05,x.total*0.001))issues.push(`البند ${i+1} (${x.name}): الإجمالي لا يساوي الكمية × سعر الوحدة`);
  if(x.missingPrices&&x.missingPrices.length)issues.push(`البند ${i+1} (${x.name}): أُضيف بأسعار مفقودة: ${x.missingPrices.join('، ')}`);
  if(x.stalePrices&&x.stalePrices.length)issues.push(`البند ${i+1} (${x.name}): أسعار قديمة وقت الحساب: ${x.stalePrices.join('، ')}`);
- const key=x.fingerprint||[x.name,x.quantity,x.rate].join('|');
+ const key=[normAr(x.name),normAr(x.unit),Number(x.quantity).toFixed(6),Number(x.rate).toFixed(2)].join('|');
  if(seen.has(key))issues.push(`البند ${i+1} (${x.name}): مكرر محتمل للبند ${seen.get(key)+1}`);else seen.set(key,i);
 });
+if(project.date&&!Number.isFinite(Date.parse(project.date)))issues.push('تاريخ المقايسة غير صالح');
+if(project.date&&Date.parse(project.date)>Date.now()+86400000)issues.push('تاريخ المقايسة في المستقبل');
 if(!project.name)issues.push('اسم المشروع غير مسجل');
 if(!project.client)issues.push('اسم العميل غير مسجل');
 return issues;
 }
 
 function newBOQId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-function makeManualItem(name,quantity,unit,rate){name=String(name||'').trim();quantity=Number(quantity);rate=Number(rate);if(!name||!(quantity>0)||!(rate>=0))return null;return{id:newBOQId(),fingerprint:'manual-'+newBOQId(),sourcePage:'manual',name,quantity,unit:String(unit||'وحدة').trim()||'وحدة',rate,total:quantity*rate,details:{},lines:[],breakdown:null,missingPrices:[],stalePrices:[],manual:true,createdAt:new Date().toISOString()}}
+function makeManualItem(name,quantity,unit,rate){name=cleanText(name);quantity=parseNum(quantity);rate=parseNum(rate);if(!name||!(quantity>0)||quantity>MAXNUM||!(rate>=0)||rate>MAXNUM||!Number.isFinite(quantity*rate)||quantity*rate>1e12)return null;return{id:newBOQId(),fingerprint:'manual-'+newBOQId(),sourcePage:'manual',name,quantity,unit:cleanText(unit)||'وحدة',rate,total:quantity*rate,details:{},lines:[],breakdown:null,missingPrices:[],stalePrices:[],manual:true,createdAt:new Date().toISOString()}}
 function duplicateBOQItem(item){if(!item)return null;const copy=JSON.parse(JSON.stringify(item));copy.id=newBOQId();copy.name=String(item.name||'بند')+' (نسخة)';copy.fingerprint='copy-'+copy.id;copy.createdAt=new Date().toISOString();return copy}
-function updateBOQItem(item,name,quantity,unit,rate){name=String(name||'').trim();quantity=Number(quantity);rate=Number(rate);if(!item||!name||!(quantity>0)||!(rate>=0))return null;item.name=name;item.quantity=quantity;item.unit=String(unit||'وحدة').trim()||'وحدة';item.rate=rate;item.total=quantity*rate;item.fingerprint='edited-'+item.id+'-'+Date.now().toString(36);item.breakdown=null;item.editedAt=new Date().toISOString();return item}
-function addManualBOQ(){const item=makeManualItem($('manualName')?.value,$('manualQty')?.value,$('manualUnit')?.value,$('manualRate')?.value);if(!item){alert('أدخل اسم البند وكمية أكبر من صفر وسعر وحدة صفرًا أو أكبر.');return}boq.push(item);if(persist())boqPage()}
-function copyBOQ(id){const item=boq.find(x=>String(x.id)===String(id));const copy=duplicateBOQItem(item);if(!copy)return;boq.splice(boq.indexOf(item)+1,0,copy);if(persist())boqPage()}
+function updateBOQItem(item,name,quantity,unit,rate){name=cleanText(name);quantity=parseNum(quantity);rate=parseNum(rate);if(!item||!name||!(quantity>0)||quantity>MAXNUM||!(rate>=0)||rate>MAXNUM||!Number.isFinite(quantity*rate)||quantity*rate>1e12)return null;item.name=name;item.quantity=quantity;item.unit=cleanText(unit)||'وحدة';item.rate=rate;item.total=quantity*rate;item.fingerprint='edited-'+item.id+'-'+Date.now().toString(36);item.breakdown=null;item.editedAt=new Date().toISOString();return item}
+function addManualBOQ(){const item=makeManualItem($('manualName')?.value,$('manualQty')?.value,$('manualUnit')?.value,$('manualRate')?.value);if(!item){alert('أدخل اسم البند وكمية أكبر من صفر وسعر وحدة صفرًا أو أكبر (تقبل الأرقام العربية والفاصلة العشرية).');return}if(boq.some(x=>normAr(x.name)===normAr(item.name)&&normAr(x.unit)===normAr(item.unit)&&x.quantity===item.quantity&&x.rate===item.rate)&&!confirm('يوجد بند مطابق بالفعل (حتى مع اختلاف الهمزات/الإملاء). هل تريد إضافته مرة أخرى؟'))return;boq.push(item);if(persist())boqPage();else boq.pop()}
+function copyBOQ(id){const item=boq.find(x=>String(x.id)===String(id));const copy=duplicateBOQItem(item);if(!copy)return;const idx=boq.indexOf(item)+1;boq.splice(idx,0,copy);if(persist())boqPage();else boq.splice(idx,1)}
 function editBOQ(id){editingBOQId=String(id);boqPage();const el=$('editName');if(el)el.focus()}
 function cancelEditBOQ(){editingBOQId=null;boqPage()}
-function saveEditBOQ(id){const item=boq.find(x=>String(x.id)===String(id));if(!updateBOQItem(item,$('editName')?.value,$('editQty')?.value,$('editUnit')?.value,$('editRate')?.value)){alert('راجع اسم البند والكمية وسعر الوحدة.');return}editingBOQId=null;if(persist())boqPage()}
-function undoDeleteBOQ(){if(!lastDeleted)return;const items=Array.isArray(lastDeleted.items)?lastDeleted.items:[lastDeleted.item];items.forEach((item,i)=>boq.splice(Math.min(lastDeleted.index+i,boq.length),0,item));lastDeleted=null;if(persist())boqPage()}
+function saveEditBOQ(id){const item=boq.find(x=>String(x.id)===String(id));const before=item?JSON.parse(JSON.stringify(item)):null;if(!updateBOQItem(item,$('editName')?.value,$('editQty')?.value,$('editUnit')?.value,$('editRate')?.value)){alert('راجع اسم البند والكمية وسعر الوحدة.');return}editingBOQId=null;if(persist())boqPage();else Object.assign(item,before)}
+function undoDeleteBOQ(){if(!lastDeleted)return;const saved=lastDeleted;const items=Array.isArray(saved.items)?saved.items:[saved.item];items.forEach((item,i)=>boq.splice(Math.min(saved.index+i,boq.length),0,item));lastDeleted=null;if(persist())boqPage();else{items.forEach(item=>{const i=boq.indexOf(item);if(i>=0)boq.splice(i,1)});lastDeleted=saved}}
 function undoBannerHTML(){if(!lastDeleted)return '';const n=Array.isArray(lastDeleted.items)?lastDeleted.items.length:1;return `<div class="banner no-print">تم حذف ${n===1?'بند واحد':n+' بنود'} من المقايسة.<div class="actions"><button class="btn primary" onclick="undoDeleteBOQ()">↩ تراجع عن الحذف</button><button class="btn ghost" onclick="lastDeleted=null;boqPage()">تجاهل</button></div></div>`}
 function manualBOQHTML(){return `<section class="panel no-print"><h3>إضافة بند يدوي حر</h3><div class="sub">لبند غير موجود في محركات الأقسام. سيظهر في المقايسة والطباعة والتصدير مثل أي بند.</div><div class="grid">${field('manualName','وصف البند','','','text')}${field('manualQty','الكمية',1)}${field('manualUnit','الوحدة','وحدة','','text')}${field('manualRate','سعر الوحدة',0,'ج.م')}</div><div class="actions"><button class="btn primary" onclick="addManualBOQ()">＋ إضافة البند اليدوي</button></div></section>`}
 function editBOQHTML(){const item=boq.find(x=>String(x.id)===String(editingBOQId));if(!item)return '';return `<section class="panel no-print"><h3>تعديل بند المقايسة</h3><div class="sub">سيُعاد حساب الإجمالي = الكمية × سعر الوحدة. التعديل اليدوي يلغي التفصيل الداخلي القديم لهذا البند حتى لا يعرض أرقامًا غير مطابقة.</div><div class="grid">${field('editName','وصف البند',item.name,'','text')}${field('editQty','الكمية',item.quantity)}${field('editUnit','الوحدة',item.unit,'','text')}${field('editRate','سعر الوحدة',item.rate,'ج.م')}</div><div class="actions"><button class="btn primary" data-id="${esc(item.id)}" onclick="saveEditBOQ(this.dataset.id)">حفظ التعديل</button><button class="btn ghost" onclick="cancelEditBOQ()">إلغاء</button></div></section>`}
@@ -391,7 +429,7 @@ function boqPage(){
 let total=boq.reduce((s,x)=>s+x.total,0);
 let issues=boqIssues();
 let internal=boq.filter(x=>x.breakdown);
-let sum=k=>internal.reduce((s,x)=>s+(Number(x.breakdown[k])||0),0);
+let sum=k=>internal.reduce((s,x)=>{const n=parseNum(x.breakdown[k]);return s+(Number.isFinite(n)?n:0)},0);
 $('content').innerHTML=`<div class="page-head"><div><h2>المقايسة الموحدة</h2><div class="sub">${esc(project.name||'مشروع بدون اسم')}${project.client?' — العميل: '+esc(project.client):''}</div></div><div class="actions no-print"><button class="btn primary" onclick="window.print()">طباعة للعميل</button><button class="btn" onclick="exportBOQ()">تصدير للعميل CSV</button><button class="btn" onclick="exportBOQInternal()">تصدير داخلي CSV</button></div></div>
 ${issues.length?`<div class="notice warn no-print"><b>مراجعة قبل الاعتماد (${issues.length}):</b><br>${issues.map(esc).join('<br>')}</div>`:'<div class="notice no-print">✓ لم تظهر مشاكل آلية في البنود أو بيانات المشروع. المراجعة الهندسية والأسعار ما زالت مسؤوليتك.</div>'}
 ${undoBannerHTML()}${editBOQHTML()}${manualBOQHTML()}<section class="panel"><div class="grid"><div class="field"><label>اسم المشروع</label><input value="${esc(project.name||'—')}" readonly></div><div class="field"><label>العميل</label><input value="${esc(project.client||'—')}" readonly></div><div class="field"><label>الموقع</label><input value="${esc(project.location||'—')}" readonly></div><div class="field"><label>التاريخ</label><input value="${esc(project.date||'—')}" readonly></div></div></section>
@@ -400,27 +438,41 @@ ${undoBannerHTML()}${editBOQHTML()}${manualBOQHTML()}<section class="panel"><div
 <div class="actions"><button class="btn" onclick="exportBackup()">نسخة احتياطية JSON</button><button class="btn danger" onclick="clearBOQ()">حذف كل البنود</button></div></section>
 <section class="panel"><h3>ملاحظات واعتماد</h3><p class="sub">${esc(project.notes||'لا توجد ملاحظات مسجلة.')}</p><div class="grid2"><div class="sub">إعداد: ${esc(project.engineer||'________________')}</div><div class="sub">اعتماد العميل: __________________</div></div></section>`;
 }
-function removeBOQ(id){const index=boq.findIndex(x=>String(x.id)===String(id));if(index<0)return;const item=boq[index];if(!confirm('حذف بند «'+item.name+'» من المقايسة؟ يمكنك التراجع بعد الحذف.'))return;boq.splice(index,1);lastDeleted={item,index};persist();boqPage()}
-function exportBOQ(){let rows=[['رقم','وصف البند','الكمية','الوحدة','سعر الوحدة','الإجمالي'],...boq.map((x,i)=>[i+1,x.name,x.quantity,x.unit,Number(x.rate.toFixed(2)),Number(x.total.toFixed(2))]),['','','','','الإجمالي الكلي',Number(boq.reduce((s,x)=>s+x.total,0).toFixed(2))]];downloadCSV('KREVORA_BOQ_Client.csv',rows)}
-function exportBOQInternal(){let rows=[['رقم','وصف البند','الكمية','الوحدة','سعر الوحدة','الإجمالي','خامات','مصنعية','تكلفة مباشرة','مصاريف غير مباشرة','احتياطي','ربح','ضريبة','أسعار مفقودة'],...boq.map((x,i)=>{const b=x.breakdown||{};return[i+1,x.name,x.quantity,x.unit,Number(x.rate.toFixed(2)),Number(x.total.toFixed(2)),b.materials??'',b.labor??'',b.direct??'',b.overhead??'',b.contingency??'',b.profit??'',b.tax??'',(x.missingPrices||[]).join('، ')]})];downloadCSV('KREVORA_BOQ_Internal.csv',rows)}
-function csvCell(x){let s=String(x??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+function removeBOQ(id){const index=boq.findIndex(x=>String(x.id)===String(id));if(index<0)return;const item=boq[index];if(!confirm('حذف بند «'+item.name+'» من المقايسة؟ يمكنك التراجع بعد الحذف.'))return;boq.splice(index,1);lastDeleted={item,index};if(persist())boqPage();else{boq.splice(index,0,item);lastDeleted=null;boqPage()}}
+const r2=v=>{const n=parseNum(v);return Number.isFinite(n)?Number(n.toFixed(2)):0};
+function exportBOQ(){let rows=[['رقم','وصف البند','الكمية','الوحدة','سعر الوحدة','الإجمالي'],...boq.map((x,i)=>[i+1,x.name,parseNum(x.quantity)||0,x.unit,r2(x.rate),r2(x.total)]),['','','','','الإجمالي الكلي',r2(boq.reduce((s,x)=>s+(parseNum(x.total)||0),0))]];downloadCSV('KREVORA_BOQ_Client.csv',rows)}
+function exportBOQInternal(){let rows=[['رقم','وصف البند','الكمية','الوحدة','سعر الوحدة','الإجمالي','خامات','مصنعية','تكلفة مباشرة','مصاريف غير مباشرة','احتياطي','ربح','ضريبة','أسعار مفقودة'],...boq.map((x,i)=>{const b=(x.breakdown&&typeof x.breakdown==='object')?x.breakdown:{};const mp=Array.isArray(x.missingPrices)?x.missingPrices:[x.missingPrices].filter(Boolean);return[i+1,x.name,parseNum(x.quantity)||0,x.unit,r2(x.rate),r2(x.total),b.materials??'',b.labor??'',b.direct??'',b.overhead??'',b.contingency??'',b.profit??'',b.tax??'',mp.join('، ')]})];downloadCSV('KREVORA_BOQ_Internal.csv',rows)}
+function csvCell(x){if(typeof x==='number')return '"'+(Number.isFinite(x)?x:0)+'"';let s=String(x??'');if(/^\s*[=+\-@|%]/.test(s)||/^[\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
 function downloadCSV(name,rows){let csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function safeLoad(key,fallback){try{const raw=localStorage.getItem(key);if(raw===null)return structuredClone(fallback);const val=JSON.parse(raw);return val??structuredClone(fallback)}catch(e){console.warn('KREVORA: بيانات محفوظة تالفة في',key,e);return structuredClone(fallback)}}
 function sanitizeState(){
  if(!project||typeof project!=='object'||Array.isArray(project))project={};
+ ['name','client','location','date','engineer','notes'].forEach(k=>{project[k]=typeof project[k]==='string'?cleanText(project[k]):''});
  if(!prices||typeof prices!=='object'||Array.isArray(prices))prices={};
  if(!Array.isArray(boq))boq=[];
  if(!pricing||typeof pricing!=='object'||Array.isArray(pricing))pricing={};
- ['overhead','contingency','profit','tax'].forEach(k=>{pricing[k]=Math.min(1000,Math.max(0,Number(pricing[k])||0))});
- boq=boq.filter(x=>x&&typeof x==='object').map((x,i)=>({...x,id:String(x.id??('old-'+i)),name:String(x.name||'بند بدون اسم'),quantity:Number(x.quantity)||0,unit:String(x.unit||''),rate:Number(x.rate)||0,total:Number(x.total)||0}));
- Object.keys(prices).forEach(k=>{if(!k.startsWith('_')){const n=Number(prices[k]);prices[k]=Number.isFinite(n)&&n>0?n:0}});
+ ['overhead','contingency','profit','tax'].forEach(k=>{const n=parseNum(pricing[k]);pricing[k]=Number.isFinite(n)?Math.min(1000,Math.max(0,n)):0});
+ const seenIds=new Set();
+ boq=boq.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).map((x,i)=>{
+  let id=String(x.id??('old-'+i));if(seenIds.has(id))id=id+'-'+i+'-'+Math.random().toString(36).slice(2,6);seenIds.add(id);
+  const q=parseNum(x.quantity),r=parseNum(x.rate),t=parseNum(x.total);
+  const arr=v=>Array.isArray(v)?v.map(String):(v?[String(v)]:[]);
+  let breakdown=null;
+  if(x.breakdown&&typeof x.breakdown==='object'&&!Array.isArray(x.breakdown)){breakdown={};['materials','labor','direct','overhead','contingency','profit','tax'].forEach(k=>{const n=parseNum(x.breakdown[k]);breakdown[k]=Number.isFinite(n)?n:0})}
+  return {...x,id,name:cleanText(x.name)||'بند بدون اسم',quantity:Number.isFinite(q)?q:0,unit:cleanText(x.unit),rate:Number.isFinite(r)?r:0,total:Number.isFinite(t)?t:0,missingPrices:arr(x.missingPrices),stalePrices:arr(x.stalePrices),breakdown,details:(x.details&&typeof x.details==='object'&&!Array.isArray(x.details))?x.details:{},lines:Array.isArray(x.lines)?x.lines:[]};
+ });
+ Object.keys(prices).forEach(k=>{
+  if(k.startsWith('_pack_')){const n=parseNum(prices[k]);prices[k]=Number.isFinite(n)&&n>0?Math.min(MAXNUM,n):0}
+  else if(k.startsWith('_')){prices[k]=typeof prices[k]==='string'?cleanText(prices[k]):''}
+  else{const n=parseNum(prices[k]);prices[k]=Number.isFinite(n)&&n>0?Math.min(MAXNUM,n):0}
+ });
 }
-function persist(){try{meta.lastModifiedAt=new Date().toISOString();localStorage.setItem('kr15_meta',JSON.stringify(meta));localStorage.setItem('kr10_project',JSON.stringify(project));localStorage.setItem('kr10_prices',JSON.stringify(prices));localStorage.setItem('kr10_boq',JSON.stringify(boq));localStorage.setItem('kr11_pricing',JSON.stringify(pricing));return true}catch(e){alert('تعذر الحفظ على الجهاز: '+e.message+'\nصدّر نسخة احتياطية من صفحة بيانات المشروع.');return false}}
+function persist(){try{localStorage.setItem('kr10_project',JSON.stringify(project));localStorage.setItem('kr10_prices',JSON.stringify(prices));localStorage.setItem('kr10_boq',JSON.stringify(boq));localStorage.setItem('kr11_pricing',JSON.stringify(pricing));meta.lastModifiedAt=new Date().toISOString();localStorage.setItem('kr15_meta',JSON.stringify(meta));return true}catch(e){alert('تعذر الحفظ على الجهاز (قد تكون مساحة التخزين ممتلئة أو المتصفح يمنع الحفظ). لم تُحفظ هذه الخطوة؛ صدّر نسخة احتياطية فورًا من صفحة بيانات المشروع.');return false}}
 let resultStale=false;
-document.addEventListener('input',e=>{if(currentResult&&e.target.closest&&e.target.closest('#content')){if(!resultStale){resultStale=true;const r=$('calcResult');if(r)r.insertAdjacentHTML('beforeend','<div class="notice warn">⚠ تغيّرت المدخلات بعد الحساب. اضغط «احسب» مرة أخرى قبل الإضافة للمقايسة.</div>')}}});
-function lineFor(key,label,qty,unit){qty=Math.max(0,Number(qty)||0);const price=Math.max(0,Number(prices[key])||0);const pack=Math.max(0,Number(prices['_pack_'+key])||0);let purchase=qty,packs=null,surplus=0;if(pack>0&&qty>0){packs=Math.ceil(qty/pack-1e-9);purchase=packs*pack;surplus=purchase-qty}return{key,label,qty,unit,price,pack,packs,purchase,surplus,cost:purchase*price,missing:qty>0&&price<=0,isLabor:/Labor$/.test(key)||key==='kitchenExtraLabor'}}
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{if(currentResult&&e.target.closest&&e.target.closest('#content')){if(!resultStale){resultStale=true;const r=$('calcResult');if(r)r.insertAdjacentHTML('beforeend','<div class="notice warn">⚠ تغيّرت المدخلات بعد الحساب. اضغط «احسب» مرة أخرى قبل الإضافة للمقايسة.</div>')}}}));
+function lineFor(key,label,qty,unit){qty=parseNum(qty);qty=Number.isFinite(qty)?Math.max(0,qty):0;let price=parseNum(prices[key]);price=Number.isFinite(price)?Math.min(MAXNUM,Math.max(0,price)):0;let pack=parseNum(prices['_pack_'+key]);pack=Number.isFinite(pack)?Math.max(0,pack):0;let purchase=qty,packs=null,surplus=0;if(pack>0&&qty>0){packs=Math.ceil(qty/pack-1e-9);purchase=packs*pack;surplus=purchase-qty}const cost=purchase*price;return{key,label,qty,unit,price,pack,packs,purchase,surplus,cost,missing:qty>0&&price<=0,isLabor:/Labor$/.test(key)||key==='kitchenExtraLabor'}}
 function finishCalc(pageKey,name,quantity,unit,q,lines,extraLaborLine){
  if(extraLaborLine)lines.push(extraLaborLine);
  const cost={};lines.forEach(l=>{cost[l.key]=(cost[l.key]||0)+l.cost});
@@ -436,12 +488,14 @@ function finishCalc(pageKey,name,quantity,unit,q,lines,extraLaborLine){
  const total=subtotalBeforeTax+taxValue;
  const rate=quantity>0?total/quantity:0;
  const missing=lines.filter(l=>l.missing).map(l=>l.label);
- const stalePrices=lines.filter(l=>l.qty>0&&priceAgeDays(l.key)>180).map(l=>l.label);
+ const stalePrices=lines.filter(l=>l.qty>0&&(priceAgeDays(l.key)>180||priceDateIssue(l.key))).map(l=>l.label+(priceDateIssue(l.key)?' ('+priceDateIssue(l.key)+')':''));
+ if(!Number.isFinite(quantity)||quantity<0||quantity>MAXNUM||!Number.isFinite(total)||total<0||total>1e12||lines.some(l=>!Number.isFinite(l.qty)||!Number.isFinite(l.cost)||l.qty>MAXNUM)){alert('النتيجة ضخمة أو غير صالحة حسابيًا. راجع الأبعاد والوحدات والأسعار قبل الاعتماد.');currentResult=null;return null}
  currentResult={page:pageKey,name,qty:q,cost,lines,total,directTotal,materialsTotal,laborTotal,overheadValue,contingencyValue,profitValue,taxValue,costBeforeProfit,quantity,unit,rate,missingPrices:missing,stalePrices,pricingSnapshot:{...pricing},calculatedAt:new Date().toISOString()};
  resultStale=false;
  return currentResult;
 }
 function priceAgeDays(key){const d=prices['_d_'+key];if(!d)return null;const t=Date.parse(d);if(!Number.isFinite(t))return null;return Math.floor((Date.now()-t)/86400000)}
+function priceDateIssue(key){const d=prices['_d_'+key];if(!d)return null;const t=Date.parse(d);if(!Number.isFinite(t))return 'تاريخ سعر غير صالح';if(t>Date.now()+86400000)return 'تاريخ سعر مستقبلي';return null}
 function calcWarningsHTML(r){
  let h='';
  if(r.missingPrices.length)h+=`<div class="notice warn">⚠ أسعار مفقودة محسوبة بصفر، والإجمالي غير مكتمل: ${esc(r.missingPrices.join('، '))}. أدخلها في مكتبة الأسعار ثم أعد الحساب.</div>`;
@@ -464,21 +518,43 @@ function linesTableHTML(r){
  <tr><td colspan="6">الضريبة</td><td>${money(r.taxValue)}</td></tr>
  <tr><th colspan="6">الإجمالي النهائي</th><th>${money(r.total)}</th></tr></tbody></table></div>`;
 }
-function validateNonNegative(ids){for(const id of ids){const el=$(id);if(el&&Number(el.value)<0){alert('لا يمكن إدخال قيمة سالبة في: '+(el.closest('.field')?.querySelector('label')?.textContent||id));el.focus();return false}}return true}
+function fieldLabel(el,id){return el.closest&&el.closest('.field')?.querySelector('label')?.textContent||id}
+function validateNumbers(ids,opts={}){for(const id of ids){const el=$(id);if(!el)continue;const raw=String(el.value).trim();if(raw==='')continue;const n=parseNum(raw);const label=fieldLabel(el,id);
+ if(!Number.isFinite(n)){alert('قيمة غير مفهومة في: '+label+'. اكتب رقمًا فقط (تقبل الأرقام العربية ٠١٢٣ والفاصلة العشرية).');el.focus();return false}
+ if(n<0){alert('لا يمكن إدخال قيمة سالبة في: '+label);el.focus();return false}
+ if(n>MAXNUM){alert('قيمة ضخمة غير واقعية في: '+label+'. راجع الرقم والوحدة.');el.focus();return false}
+ if(opts.percent&&n>1000){alert('نسبة ضخمة غير واقعية في: '+label+' (الحد الأقصى 1000٪). اكتب 20 لتعني 20٪.');el.focus();return false}
+ if(opts.integers&&opts.integers.includes(id)&&!Number.isInteger(n)){alert('يجب أن يكون عددًا صحيحًا في: '+label);el.focus();return false}
+}return true}
+const validateNonNegative=validateNumbers;
 function downloadJSON(name,obj){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function exportBackup(){const exportedAt=new Date().toISOString();downloadJSON('KREVORA_Backup_'+exportedAt.slice(0,10)+'.json',{app:'KREVORA',version:15,exportedAt,project,prices,boq,pricing});meta.lastExportAt=exportedAt;meta.snoozeUntil=0;saveMeta();updateNetStatus();if(page==='home'||page==='project')render()}
 
-function backupSummary(data){if(!data||data.app!=='KREVORA'||typeof data.prices!=='object'||data.prices===null||Array.isArray(data.prices)||!Array.isArray(data.boq))throw new Error('الملف ليس نسخة احتياطية صالحة من KREVORA');const priced=Object.keys(priceMeta).filter(k=>Number(data.prices[k])>0).length;const total=data.boq.reduce((s,x)=>s+(Number(x&&x.total)||0),0);return{version:data.version??'غير معروف',exportedAt:data.exportedAt||null,projectName:(data.project&&data.project.name)||'بدون اسم',client:(data.project&&data.project.client)||'غير مسجل',boqCount:data.boq.length,boqTotal:total,pricedCount:priced,pricing:data.pricing||{}}}
-function parseImportText(text){const data=JSON.parse(text);const summary=backupSummary(data);pendingImport={data,summary};return summary}
-function showImportPreview(){if(!pendingImport)return;const s=pendingImport.summary;const old=document.getElementById('importPreview');if(old)old.remove();const div=document.createElement('div');div.id='importPreview';div.className='modal-wrap';div.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><h3>معاينة النسخة الاحتياطية قبل الاستيراد</h3><div class="notice warn"><b>تحذير:</b> التأكيد سيستبدل بيانات المشروع والمكتبة والمقايسة الحالية بالكامل. الإلغاء آمن ولن يغيّر شيئًا.</div><table><tbody><tr><td>إصدار النسخة</td><td>${esc(s.version)}</td></tr><tr><td>تاريخ التصدير</td><td>${esc(fmtDate(s.exportedAt))}</td></tr><tr><td>المشروع</td><td>${esc(s.projectName)}</td></tr><tr><td>العميل</td><td>${esc(s.client)}</td></tr><tr><td>بنود المقايسة</td><td>${num(s.boqCount)} بند — ${money(s.boqTotal)}</td></tr><tr><td>خامات لها سعر</td><td>${num(s.pricedCount)} من ${Object.keys(priceMeta).length}</td></tr><tr><td>نسب التسعير</td><td>غير مباشرة ${num(s.pricing.overhead||0)}%، احتياطي ${num(s.pricing.contingency||0)}%، ربح ${num(s.pricing.profit||0)}%، ضريبة ${num(s.pricing.tax||0)}%</td></tr></tbody></table><div class="actions"><button class="btn primary" onclick="confirmImport()">تأكيد الاستبدال والاستيراد</button><button class="btn ghost" onclick="cancelImport()">إلغاء دون تغيير</button></div></div>`;document.body.appendChild(div)}
+function backupSummary(data){
+ if(!data||typeof data!=='object'||data.app!=='KREVORA'||typeof data.prices!=='object'||data.prices===null||Array.isArray(data.prices)||!Array.isArray(data.boq))throw new Error('الملف ليس نسخة احتياطية صالحة من KREVORA');
+ const warnings=[];
+ const ver=parseNum(data.version);
+ if(Number.isFinite(ver)&&ver>15)warnings.push('النسخة من إصدار أحدث (V'+data.version+') من تطبيقك الحالي V15؛ قد لا تُقرأ كل بياناتها. حدّث التطبيق أولًا إن أمكن.');
+ if(data.exportedAt){const t=Date.parse(data.exportedAt);if(!Number.isFinite(t))warnings.push('تاريخ تصدير النسخة غير صالح.');else if(t>Date.now()+86400000)warnings.push('تاريخ تصدير النسخة في المستقبل؛ راجع ساعة الجهاز الذي صدّرها.')}
+ if(!data.project||typeof data.project!=='object'||Array.isArray(data.project))warnings.push('لا توجد بيانات مشروع في النسخة؛ سيُستبدل مشروعك الحالي بمشروع فارغ.');
+ const badItems=data.boq.filter(x=>!x||typeof x!=='object'||!Number.isFinite(parseNum(x.quantity))||!Number.isFinite(parseNum(x.rate))||!Number.isFinite(parseNum(x.total))).length;
+ if(badItems)warnings.push('يوجد '+badItems+' بند بأرقام ناقصة أو غير صالحة؛ ستظهر قيمها صفرًا وتحتاج مراجعة.');
+ const pr=data.pricing||{};
+ ['overhead','contingency','profit','tax'].forEach(k=>{const n=parseNum(pr[k]);if(pr[k]!==undefined&&(!Number.isFinite(n)||n<0||n>1000))warnings.push('نسبة تسعير غير صالحة ('+k+') وستُضبط داخل حدود آمنة عند الاستيراد.')});
+ const priced=Object.keys(priceMeta).filter(k=>parseNum(data.prices[k])>0).length;
+ const total=data.boq.reduce((sum,x)=>sum+(Number.isFinite(parseNum(x&&x.total))?parseNum(x.total):0),0);
+ return{version:data.version??'غير معروف',exportedAt:data.exportedAt||null,projectName:(data.project&&data.project.name)||'بدون اسم',client:(data.project&&data.project.client)||'غير مسجل',boqCount:data.boq.length,boqTotal:total,pricedCount:priced,pricing:pr,warnings};
+}
+function parseImportText(text){let data;try{data=JSON.parse(text)}catch(e){throw new Error('الملف ليس JSON صالحًا أو تالف. اختر ملف النسخة الاحتياطية الأصلي من KREVORA دون تعديل.')}const summary=backupSummary(data);pendingImport={data,summary};return summary}
+function showImportPreview(){if(!pendingImport)return;const s=pendingImport.summary;const old=document.getElementById('importPreview');if(old)old.remove();const div=document.createElement('div');div.id='importPreview';div.className='modal-wrap';div.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><h3>معاينة النسخة الاحتياطية قبل الاستيراد</h3><div class="notice warn"><b>تحذير:</b> التأكيد سيستبدل بيانات المشروع والمكتبة والمقايسة الحالية بالكامل. الإلغاء آمن ولن يغيّر شيئًا.${s.warnings&&s.warnings.length?'<br><b>ملاحظات على هذه النسخة:</b><br>'+s.warnings.map(esc).join('<br>'):''}</div><table><tbody><tr><td>إصدار النسخة</td><td>${esc(s.version)}</td></tr><tr><td>تاريخ التصدير</td><td>${esc(fmtDate(s.exportedAt))}</td></tr><tr><td>المشروع</td><td>${esc(s.projectName)}</td></tr><tr><td>العميل</td><td>${esc(s.client)}</td></tr><tr><td>بنود المقايسة</td><td>${num(s.boqCount)} بند — ${money(s.boqTotal)}</td></tr><tr><td>خامات لها سعر</td><td>${num(s.pricedCount)} من ${Object.keys(priceMeta).length}</td></tr><tr><td>نسب التسعير</td><td>غير مباشرة ${num(s.pricing.overhead||0)}%، احتياطي ${num(s.pricing.contingency||0)}%، ربح ${num(s.pricing.profit||0)}%، ضريبة ${num(s.pricing.tax||0)}%</td></tr></tbody></table><div class="actions"><button class="btn primary" onclick="confirmImport()">تأكيد الاستبدال والاستيراد</button><button class="btn ghost" onclick="cancelImport()">إلغاء دون تغيير</button></div></div>`;document.body.appendChild(div)}
 function cancelImport(){pendingImport=null;const el=document.getElementById('importPreview');if(el)el.remove()}
-function confirmImport(){if(!pendingImport)return;const data=pendingImport.data;project=data.project||{};prices=data.prices||{};boq=data.boq||[];pricing=data.pricing||{};sanitizeState();pendingImport=null;const el=document.getElementById('importPreview');if(el)el.remove();meta.lastImportAt=new Date().toISOString();saveMeta();if(persist()){alert('تم استيراد النسخة الاحتياطية بنجاح.');go('home')}}
-function importBackup(input){const file=input.files&&input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{parseImportText(reader.result);showImportPreview()}catch(e){pendingImport=null;alert('تعذر الاستيراد: '+e.message)}finally{input.value=''}};reader.readAsText(file)}
-function newProject(){if(!confirm('بدء مشروع جديد؟ سيتم مسح بيانات المشروع والمقايسة الحالية، وستبقى مكتبة الأسعار كما هي. صدّر نسخة احتياطية أولًا إن احتجت البيانات الحالية.'))return;project={};boq=[];currentResult=null;persist();go('project')}
-function clearBOQ(){if(!boq.length)return;if(!confirm('حذف كل بنود المقايسة الحالية؟ يمكنك التراجع بعد الحذف.'))return;lastDeleted={items:boq.slice(),index:0};boq=[];persist();boqPage()}
+function confirmImport(){if(!pendingImport)return;const data=pendingImport.data;const before={project,prices,boq,pricing};project=data.project||{};prices=data.prices||{};boq=data.boq||[];pricing=data.pricing||{};sanitizeState();pendingImport=null;lastDeleted=null;editingBOQId=null;currentResult=null;const el=document.getElementById('importPreview');if(el)el.remove();meta.lastImportAt=new Date().toISOString();saveMeta();if(persist()){alert('تم استيراد النسخة الاحتياطية بنجاح.');go('home')}else{project=before.project;prices=before.prices;boq=before.boq;pricing=before.pricing;go('home')}}
+function importBackup(input){const file=input.files&&input.files[0];if(!file)return;if(file.size>5*1024*1024){alert('ملف النسخة الاحتياطية أكبر من 5 ميجابايت، وهذا غير معتاد لنسخة KREVORA. اختر الملف الصحيح.');input.value='';return}const reader=new FileReader();reader.onload=()=>{try{parseImportText(reader.result);showImportPreview()}catch(e){pendingImport=null;alert('تعذر الاستيراد: '+e.message)}finally{input.value=''}};reader.onerror=()=>{alert('تعذر قراءة الملف من الجهاز. جرّب اختيار الملف مرة أخرى.');input.value=''};reader.readAsText(file)}
+function newProject(){if(!confirm('بدء مشروع جديد؟ سيتم مسح بيانات المشروع والمقايسة الحالية، وستبقى مكتبة الأسعار كما هي. صدّر نسخة احتياطية أولًا إن احتجت البيانات الحالية.'))return;project={};boq=[];currentResult=null;lastDeleted=null;editingBOQId=null;persist();go('project')}
+function clearBOQ(){if(!boq.length)return;if(!confirm('حذف كل بنود المقايسة الحالية؟ يمكنك التراجع بعد الحذف.'))return;const old=boq;lastDeleted={items:boq.slice(),index:0};boq=[];if(persist())boqPage();else{boq=old;lastDeleted=null;boqPage()}}
 
 sanitizeState();
-if(!meta||typeof meta!=='object'||Array.isArray(meta))meta={};
+if(!meta||typeof meta!=='object'||Array.isArray(meta))meta={};['lastExportAt','lastModifiedAt','lastImportAt'].forEach(k=>{if(meta[k]&&!Number.isFinite(Date.parse(meta[k])))delete meta[k]});if(meta.snoozeUntil&&!Number.isFinite(Number(meta.snoozeUntil)))delete meta.snoozeUntil;
 window.KREVORA={version:'15'};
 if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('online',updateNetStatus);window.addEventListener('offline',updateNetStatus)}
 render();updateNetStatus();
