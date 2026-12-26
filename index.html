@@ -225,9 +225,12 @@ function exportLibrary(){let rows=[['الخامة','الوحدة','السعر','
 // Masonry presets: dimensions only (cm: length,height,depth), nominal wall (m), suggested joint (cm). Never touch library prices.
 const brickPresets={red24:{label:'طوب أحمر 24×11×6',bw:24,bh:6,bd:11,wall:'0.12',joint:1},redDouble:{label:'طوب أحمر دوبل 24×11×12',bw:24,bh:12,bd:11,wall:'0.12',joint:1},red25:{label:'طوب أحمر 25×12×6',bw:25,bh:6,bd:12,wall:'0.12',joint:1},cementSolid:{label:'طوب أسمنتي مصمت 25×12×6',bw:25,bh:6,bd:12,wall:'0.12',joint:1},block10:{label:'بلوك مفرغ 40×20×10',bw:40,bh:20,bd:10,wall:'0.10',joint:1},block15:{label:'بلوك مفرغ 40×20×15',bw:40,bh:20,bd:15,wall:'0.15',joint:1},block20:{label:'بلوك مفرغ 40×20×20',bw:40,bh:20,bd:20,wall:'0.20',joint:1},aac20:{label:'بلوك خفيف AAC 60×25×20',bw:60,bh:25,bd:20,wall:'0.20',joint:0.3},custom:{label:'مقاس مخصص (يدوي)'}};
 function applyBrickPreset(){const sel=$('brickType');if(!sel)return;const pr=brickPresets[sel.value];if(!pr||sel.value==='custom')return;$('bw').value=pr.bw;$('bh').value=pr.bh;$('bd').value=pr.bd;$('wall').value=pr.wall;$('joint').value=pr.joint}
+// Plaster presets: mix + thickness only. Never touch library prices. Tartasha rate: 2.5kg cement + 0.005m3 sand per m2 (richer 1:3 layer).
+const plasterPresets={ordinary:{label:'محارة عادية 1:4 — سمك 20 مم',thick:20,mixC:1,mixS:4},boaj:{label:'بؤج وأوتار 1:4 — سمك 25 مم',thick:25,mixC:1,mixS:4},facade:{label:'واجهات وأماكن رطبة 1:3 — سمك 20 مم',thick:20,mixC:1,mixS:3},internal:{label:'داخلية منتظمة 1:6 — سمك 15 مم',thick:15,mixC:1,mixS:6},custom:{label:'مخصص (يدوي)'}};
+function applyPlasterPreset(){const sel=$('plasterType');if(!sel)return;const pr=plasterPresets[sel.value];if(!pr||sel.value==='custom')return;$('thick').value=pr.thick;$('mixC').value=pr.mixC;$('mixS').value=pr.mixS}
 const moduleConfig={
 masonry:{title:'المباني والطوب',fields:[['L','طول الحائط',4,'م'],['H','ارتفاع الحائط',3,'م'],['O','مساحة الفتحات المخصومة',0,'م²'],['brickType','نوع الطوب / البلوك (يملأ المقاسات، ويمكن تعديلها يدويًا)',Object.entries(brickPresets).map(([k,v])=>[k,v.label]),null],['wall','سمك الحائط',[['0.12','12 سم (نصف طوبة)'],['0.25','25 سم (طوبة كاملة)'],['0.10','10 سم'],['0.15','15 سم'],['0.20','20 سم'],['0.30','30 سم']],null],['bw','طول الطوبة',24,'سم'],['bh','ارتفاع الطوبة',6,'سم'],['bd','عرض/سمك الطوبة',11,'سم'],['joint','سمك اللحام',1,'سم'],['waste','هالك الطوب والمونة',5,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'masonry'},
-plaster:{title:'المحارة الأسمنتية',fields:[['area','المساحة الصافية',20,'م²'],['thick','متوسط السمك',20,'مم'],['waste','هالك المونة',10,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'plaster'},
+plaster:{title:'المحارة الأسمنتية',fields:[['plasterType','نوع المحارة (يملأ الخلطة والسمك، ويمكن تعديلهما يدويًا)',Object.entries(plasterPresets).map(([k,v])=>[k,v.label]),null],['area','المساحة الكلية قبل خصم الفتحات',100,'م²'],['openings','مساحة الفتحات المخصومة (أبواب وشبابيك)',0,'م²'],['tartasha','الطرطشة المسمارية قبل المحارة',[['1','نعم — تشمل الطرطشة'],['0','لا — بدون طرطشة']],null],['thick','متوسط السمك',20,'مم'],['waste','هالك المونة',5,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'plaster'},
 plumbing:{title:'السباكة',fields:[['coldPts','نقاط التغذية الباردة',6,'نقطة'],['hotPts','نقاط التغذية الساخنة',3,'نقطة'],['drainPts','نقاط الصرف',4,'نقطة'],['coldLen','طول مواسير البارد',24,'م'],['hotLen','طول مواسير الساخن',12,'م'],['drainLen','طول مواسير الصرف',18,'م'],['fitPer','وصلات لكل نقطة',3,'قطعة'],['valves','عدد المحابس',6,'قطعة'],['sanitary','عدد الأجهزة الصحية',4,'قطعة'],['waste','هالك المواسير والوصلات',7,'%']],kind:'plumbing'},
 electric:{title:'الكهرباء',fields:[['lights','نقاط الإنارة',12,'نقطة'],['sockets','مخارج القوى',10,'نقطة'],['switches','المفاتيح',8,'نقطة'],['conPer','متوسط مواسير لكل نقطة',5,'م/نقطة'],['wireRuns','مسارات الأسلاك داخل الماسورة',3,'مسار'],['wirePer','متوسط طول السلك لكل نقطة',5,'م/نقطة'],['boxPer','علب لكل نقطة',1,'علبة/نقطة'],['panels','لوحات التوزيع',1,'لوحة'],['waste','هالك',10,'%']],kind:'electric'},
 insulation:{title:'العزل',fields:[['area','المساحة',50,'م²'],['coats','عدد الأوجه',2,'وجه'],['rate','استهلاك المادة لكل وجه',1.5,'كجم/م²'],['primerRate','استهلاك البرايمر',1,'كجم/م²'],['waste','هالك',5,'%']],kind:'insulation'},
@@ -316,15 +319,16 @@ $('calcDetails').innerHTML=`<div class="table-wrap"><table class="kv-table"><the
 }
 function calcPage(p){
 let c=moduleConfig[p];
-let fhtml=c.fields.map(([k,label,val,unit])=>Array.isArray(val)?selectField(k,label,val,k==='brickType'?'applyBrickPreset()':null):field(k,label,val,unit)).join('');
+let fhtml=c.fields.map(([k,label,val,unit])=>Array.isArray(val)?selectField(k,label,val,k==='brickType'?'applyBrickPreset()':k==='plasterType'?'applyPlasterPreset()':null):field(k,label,val,unit)).join('');
 let note=c.kind==='assembly'?'المحرك يحسب استهلاك الخامات تلقائيًا من الأبعاد ومعاملات الاستهلاك الظاهرة. المعاملات تقديرية وقابلة للتعديل حسب التصميم ونظام التصنيع والمورد.':'راجع معدلات الاستهلاك حسب المواصفات الفعلية، ولا تعتمد الناتج قبل المراجعة الهندسية.';
 $('content').innerHTML=`<div class="page-head"><div><h2>${c.title}</h2><div class="sub">احسب استهلاك الخامات والتكلفة ثم أضف الناتج إلى المقايسة الموحدة.</div></div><span class="pill">محرك موحد</span></div><div class="notice">${note}</div><section class="panel"><h3>بيانات الحصر</h3><div class="grid">${fhtml}</div><div class="actions"><button class="btn primary" onclick="calculateModule('${p}')">احسب التكلفة</button><button class="btn" onclick="resetCalc('${p}')">إعادة ضبط</button></div><div id="calcResult"></div></section><section class="panel"><h3>تفصيل الكميات والتكلفة</h3><div id="calcDetails" class="sub">بعد الحساب سيظهر تفصيل الخامات والتكلفة.</div><div class="actions"><button class="btn primary" onclick="addCurrentToBOQ()">＋ إضافة للمقايسة الموحدة</button><button class="btn ghost" onclick="go('boq')">فتح المقايسة</button></div></section>`;
-if(p==='masonry')wireMasonryPreset();
+if(p==='masonry')wireMasonryPreset();if(p==='plaster')wirePlasterPreset();
 }
 function wireMasonryPreset(){['bw','bh','bd'].forEach(id=>{const el=$(id);if(el&&el.addEventListener)el.addEventListener('input',()=>{const sel=$('brickType');if(sel)sel.value='custom'})})}
+function wirePlasterPreset(){['thick','mixC','mixS'].forEach(id=>{const el=$(id);if(el&&el.addEventListener)el.addEventListener('input',()=>{const sel=$('plasterType');if(sel)sel.value='custom'})})}
 function calculateModule(p){
 let c=moduleConfig[p];
-const ids=c.fields.map(f=>f[0]).filter(k=>k!=='brickType');
+const ids=c.fields.map(f=>f[0]).filter(k=>!['brickType','plasterType','tartasha'].includes(k));
 const intFields={plumbing:['coldPts','hotPts','drainPts','valves','sanitary'],electric:['lights','sockets','switches','panels'],insulation:['coats'],painting:['puttyCoats','primerCoats','paintCoats'],carpentry:['qty','hingeQty','handleQty']}[p]||[];
 if(!validateNumbers(ids,{integers:intFields}))return;
 let v=k=>readVal(k),q={},lines=[],baseArea=0,unit='م²';
@@ -342,11 +346,18 @@ q={'مساحة المباني الصافية':num(area)+' م²','حجم الحا
 if(Math.abs(wall-layers*bd)>0.03)q['⚠ تنبيه سمك الحائط']='سمك الحائط لا يطابق عددًا صحيحًا من طبقات الطوبة؛ راجع السمك أو عرض الطوبة قبل الاعتماد';
 L('brick','الطوب',bricksBuy,'طوبة');L('cement','الأسمنت',bags,'شيكارة 50 كجم');L('sand','الرمل',sand,'م³');L('masonryLabor','مصنعية المباني',area,'م²');baseArea=area;
 }else if(p==='plaster'){
-let area=v('area'),wet=area*v('thick')/1000,dry=wet*1.33*(1+v('waste')/100),mc=v('mixC'),ms=v('mixS');
-if(area<=0||v('thick')<=0||mc+ms<=0){alert('راجع المساحة والسمك ونسب الخلطة');return}
+let gross=v('area'),openings=v('openings'),area=gross-openings,mc=v('mixC'),ms=v('mixS');
+if(gross<=0||openings<0||openings>=gross){alert('راجع المساحة والفتحات: الفتحات المخصومة يجب أن تكون أقل من المساحة الكلية');return}
+if(v('thick')<=0||mc<=0||ms<=0){alert('راجع السمك ونسب الخلطة');return}
+let wet=area*v('thick')/1000,dry=wet*1.30*(1+v('waste')/100);
 let bags=(dry*mc/(mc+ms))/.035,sand=dry*ms/(mc+ms);
-q={'المساحة الصافية':num(area)+' م²','المونة الرطبة قبل الهالك':num(wet)+' م³','المونة الجافة بعد الهالك':num(dry)+' م³','الأسمنت':num(bags)+' شيكارة','الرمل':num(sand)+' م³'};
-L('plasterCement','أسمنت المحارة',bags,'شيكارة 50 كجم');L('plasterSand','رمل المحارة',sand,'م³');L('plasterLabor','مصنعية المحارة',area,'م²');baseArea=area;
+let tart=$('tartasha')&&String($('tartasha').value)==='1';
+let tartBags=tart?area*2.5/50:0,tartSand=tart?area*0.005:0;
+q={'المساحة الكلية':num(gross)+' م²','الفتحات المخصومة':num(openings)+' م²','المساحة الصافية للمحارة':num(area)+' م²','المونة الرطبة قبل الهالك':num(wet)+' م³','المونة الجافة بعد الهالك':num(dry)+' م³','أسمنت المحارة':num(bags)+' شيكارة','رمل المحارة':num(sand)+' م³'};
+if(tart){q['أسمنت الطرطشة (2.5 كجم/م²)']=num(tartBags)+' شيكارة';q['رمل الطرطشة (0.005 م³/م²)']=num(tartSand)+' م³'}
+q['إجمالي الأسمنت للشراء']=num(bags+tartBags)+' شيكارة';q['إجمالي الرمل للشراء']=num(sand+tartSand)+' م³';
+q['معدل الأسمنت لكل م²']=num((bags+tartBags)*50/area)+' كجم/م²';q['معدل الرمل لكل م²']=num((sand+tartSand)/area)+' م³/م²';
+L('plasterCement','أسمنت المحارة'+(tart?' والطرطشة':''),bags+tartBags,'شيكارة 50 كجم');L('plasterSand','رمل المحارة'+(tart?' والطرطشة':''),sand+tartSand,'م³');L('plasterLabor','مصنعية المحارة',area,'م²');baseArea=area;
 }else if(p==='plumbing'){
 let cp=v('coldPts'),hp=v('hotPts'),dp=v('drainPts'),w=v('waste')/100,pts=cp+hp+dp;
 if(pts<=0){alert('أدخل عدد نقاط السباكة');return}
