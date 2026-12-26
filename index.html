@@ -201,11 +201,76 @@ function libGroupOf(k){for(const[g,ks]of Object.entries(libGroups))if(ks.include
 function normAr(s){return String(s||'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[إأآٱا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim()}
 function libraryMatches(k,query,filter,group){const name=normAr(priceMeta[k][0]+' '+priceMeta[k][1]+' '+(prices['_brand_'+k]||'')+' '+(prices['_s_'+k]||'')+' '+(prices['_q_'+k]||''));if(query&&!normAr(query).split(' ').every(w=>name.includes(w)))return false;if(group&&group!=='all'&&libGroupOf(k)!==group)return false;if(filter==='priced'&&!(prices[k]>0))return false;if(filter==='unpriced'&&prices[k]>0)return false;if(filter==='stale'&&!(priceAgeDays(k)>180))return false;return true}
 function filterLibrary(){const q=$('libSearch')?.value||'',f=$('libFilter')?.value||'all',g=$('libGroup')?.value||'all';let shown=0;document.querySelectorAll('.lib-row').forEach(row=>{const ok=libraryMatches(row.dataset.key,q,f,g);row.style.display=ok?'':'none';if(ok)shown++});const c=$('libCount');if(c)c.textContent='المعروض: '+shown+' من '+Object.keys(priceMeta).length+' بندًا'}
+// Brand/type CHOICES per material (Egyptian market). User picks; 'أخرى' = write his own.
+// Labor items have no brand select. Stored brand text not in the list is preserved as custom.
+const brandOptions={
+brick:['طوب طفلي أحمر — مصنع حسب المنطقة','العمار مصر','طوب أسمنتي مصمت','بلوك أسمنتي مفرغ','بلوك خفيف AAC'],
+cement:['السويس 42.5','حلوان 42.5','العسكري 42.5','المخصوص 42.5','مصر بني سويف 42.5','المصريين 42.5','الفهد 42.5','مقاوم للكبريتات','أبيض الفيروز 52.5'],
+sand:['رمل حرش','رمل ناعم مغسول'],
+plasterCement:['التعمير 32.5','أسيوط تشطيبات','لافارج تشطيبات','السويس 42.5','حلوان 42.5'],
+plasterSand:['رمل حرش','رمل ناعم مغسول'],
+coldPipe:['بي آر BR','الشريف','باننجر','أكواثيرم','الأهرام'],
+hotPipe:['بي آر BR','الشريف','باننجر','أكواثيرم','الأهرام'],
+drainPipe:['الشريف','سمارت هوم'],
+drainPipe110:['الشريف','سمارت هوم'],
+plumbFitting:['بي آر BR','الشريف','باننجر'],
+valve:['بي آر BR','الشريف','إيديال ستاندرد'],
+sanitary:['إيديال ستاندرد','ديورافيت','ليسيكو'],
+floorDrain:['الشريف','سمارت هوم','ستانلس محلي'],
+conduit:['الشريف','الأهرام'],
+wire:['السويدي','الجيزة','المتحدة'],
+box:['سانشي','شنايدر'],
+socket:['شنايدر','ليجراند','سانشي'],
+switch:['شنايدر','ليجراند','سانشي'],
+light:['فيليبس','إليوس','محلي'],
+panel:['شنايدر','ABB','سانشي'],
+membrane:['سيكا','مابي','بيتومين معدل','أسمنتي بوليمري'],
+primer:['سيكا','مابي','برايمر بيتوميني','برايمر أكريليك'],
+mesh:['شبك فيبر جلاس مقاوم للقلويات'],
+tile:['كليوباترا','الجوهرة','ليسيكو','رويال','آرت'],
+adhesive:['سيكا','مابي','كيماويات البناء الحديثة','سافيتو'],
+grout:['مابي','سيكا','أسمنت أبيض'],
+floorExtra:['فواصل تمدد وصلبان'],
+putty:['جوتن','سكيب','سايبس','GLC','كابسي'],
+paintPrimer:['جوتن','سكيب','سايبس','GLC','كابسي'],
+topcoat:['جوتن','سكيب','سايبس','GLC','كابسي'],
+sandpaper:['صنفرة عادية','صنفرة مائية'],
+woodBoard:['كونتر','كونتر بلاي','MDF'],
+hinge:['ستانلس','نحاس'],
+handle:['ستانلس','ألومنيوم'],
+kitchenBoard:['كونتر بلاي','MDF','كونتر ميلامين'],
+kitchenAccessory:['بلوم','هيتيش','محلي'],
+kitchenDoorBoard:['HPL','أكريليك','UV','لامي جلوس'],
+kitchenBackBoard:['كونتر رفيع','MDF رفيع'],
+kitchenEdge:['PVC نفس لون اللوح'],
+kitchenHinge:['بلوم','هيتيش','صيني'],
+kitchenRunner:['بلوم','هيتيش','صيني'],
+kitchenHandle:['ألومنيوم','ستانلس'],
+kitchenLeg:['بلاستيك قابل للضبط'],
+kitchenSkirting:['PVC','ألومنيوم'],
+kitchenShelfBoard:['كونتر بلاي','MDF','كونتر ميلامين'],
+kitchenWorktop:['جرانيت','كوارتز','رخام'],
+kitchenBacksplash:['جرانيت','سيراميك','زجاج'],
+kitchenSink:['إيديال ستاندرد','ستانلس محلي'],
+kitchenTap:['جروهي','إيديال ستاندرد'],
+alumProfile:['PS صغير','PS كبير','تانجو','جامبو'],
+glass:['زجاج 6 مم عادي','زجاج سيكوريت','زجاج مزدوج'],
+alumAccessory:['عجل ومقابض وأقفال'],
+decorMaterial:['WPC','بديل رخام PVC','تجليد خشب']};
+function brandCellHTML(k,label){
+const opts=brandOptions[k];const stored=prices['_brand_'+k]||'';
+if(!opts)return `<input aria-label="ماركة أو مصنع ${esc(label)}" id="brand_${k}" value="${esc(stored)}" placeholder="الماركة / المصنع">`;
+const isCustom=!!stored&&!opts.includes(stored);
+const sel=isCustom?'__custom':stored;
+return `<select aria-label="اختر ماركة أو نوع ${esc(label)}" id="brandSel_${k}" onchange="brandChoice('${k}')"><option value=""${sel===''?' selected':''}>اختر الماركة / النوع</option>${opts.map(o=>`<option value="${esc(o)}"${sel===o?' selected':''}>${esc(o)}</option>`).join('')}<option value="__custom"${isCustom?' selected':''}>أخرى (اكتب بنفسك)</option></select><input aria-label="ماركة مخصصة ${esc(label)}" id="brand_${k}" value="${esc(isCustom?stored:'')}" placeholder="اكتب الماركة / المصنع"${isCustom?'':' style="display:none"'}>`;
+}
+function brandChoice(k){const sel=$('brandSel_'+k),inp=$('brand_'+k);if(!sel||!inp)return;const custom=sel.value==='__custom';inp.style.display=custom?'':'none';if(custom)inp.focus()}
+function brandValue(k){const sel=$('brandSel_'+k);if(!sel)return cleanText(($('brand_'+k)||{}).value||'');if(sel.value==='__custom')return cleanText(($('brand_'+k)||{}).value||'');return cleanText(sel.value)}
 function libraryPage(){
 let rows=Object.entries(priceMeta);
 $('content').innerHTML=`<div class="page-head"><div><h2>مكتبة الخامات والأسعار</h2><div class="sub">مكتبة واحدة مشتركة لكل الأقسام. السعر بالجنيه لكل وحدة بيع موضحة.</div></div><button class="btn primary" onclick="saveLibrary()">حفظ المكتبة</button></div>
-<div class="notice">الأسعار لا تُعبأ تلقائيًا. يمكنك تعبئة البنود الفارغة فقط بأسعار استرشادية من السوق المصري (ديسمبر 2026) بزر «تعبئة أسعار استرشادية» — وتعبئ أيضًا حقل «الماركة / المصنع» الفارغ بأمثلة ماركات مصرية معروفة (مثل أسمنت السويس 42.5 أو طوب مصنع حسب المنطقة) لتعدّلها حسب موردك. لن يتغير أي سعر أو ماركة أدخلتهما بنفسك، ويجب التحقق من الأسعار الاسترشادية من موردك قبل التسعير. <b>حجم عبوة الشراء</b> اختياري: إذا كان سعر الدهان للتر والعبوة 10 لتر اكتب 10، فيقرّب التطبيق الشراء لأعلى ويظهر الفائض. اتركه صفرًا إذا اشتريت بالوحدة نفسها.</div>
-<section class="panel"><div class="lib-tools"><input id="libSearch" type="search" aria-label="بحث في مكتبة الخامات" placeholder="ابحث بالاسم أو الماركة/المصنع أو الوحدة أو المورد…" oninput="filterLibrary()"><select id="libGroup" aria-label="تصفية حسب القسم" onchange="filterLibrary()"><option value="all">كل الأقسام</option>${Object.entries(libGroupNames).map(([g,n])=>`<option value="${g}">${n}</option>`).join('')}</select><select id="libFilter" aria-label="تصفية حسب حالة السعر" onchange="filterLibrary()"><option value="all">كل الأسعار</option><option value="priced">لها سعر</option><option value="unpriced">بدون سعر</option><option value="stale">سعر قديم +180 يوم</option></select></div><div class="sub" id="libCount">المعروض: ${rows.length} من ${rows.length} بندًا</div><div class="sub">بنود بدون سعر حتى الآن: <b>${rows.filter(([k])=>!(prices[k]>0)).length}</b> من ${rows.length}</div><div class="actions"><button class="btn" onclick="seedIndicativePrices()">تعبئة أسعار استرشادية (للبنود الفارغة فقط)</button></div><div class="table-wrap"><table class="rtable"><thead><tr><th>الخامة / الخدمة</th><th>الماركة / المصنع</th><th>وحدة البيع</th><th>السعر (ج.م)</th><th>حجم عبوة الشراء</th><th>المورد</th><th>الجودة / المواصفة</th><th>مصدر السعر</th><th>تاريخ التحديث</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr class="lib-row" data-key="${k}"><td class="cell-main" data-label="الخامة / الخدمة">${esc(v[0])}${prices[k]>0?'':' <span class="pill warn-pill">بدون سعر</span>'}${priceAgeDays(k)>180?' <span class="pill warn-pill">سعر قديم</span>':''}${priceDateIssue(k)?' <span class="pill warn-pill">'+esc(priceDateIssue(k))+'</span>':''}</td><td data-label="الماركة / المصنع"><input aria-label="ماركة أو مصنع ${esc(v[0])}" id="brand_${k}" value="${esc(prices['_brand_'+k]||'')}" placeholder="الماركة / المصنع"></td><td data-label="وحدة البيع">${esc(v[1])}</td><td data-label="السعر (ج.م)"><input aria-label="سعر ${esc(v[0])}" id="price_${k}" type="text" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" value="${prices[k]||''}" placeholder="السعر"></td><td data-label="حجم عبوة الشراء"><input aria-label="حجم عبوة شراء ${esc(v[0])}" id="pack_${k}" type="text" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" value="${prices['_pack_'+k]||''}" placeholder="اختياري"></td><td data-label="المورد"><input aria-label="مورد ${esc(v[0])}" id="supplier_${k}" value="${esc(prices['_s_'+k]||'')}" placeholder="اسم المورد"></td><td data-label="الجودة / المواصفة"><input aria-label="جودة ${esc(v[0])}" id="quality_${k}" value="${esc(prices['_q_'+k]||'')}" placeholder="الجودة"></td><td data-label="مصدر السعر"><input aria-label="مصدر سعر ${esc(v[0])}" id="source_${k}" value="${esc(prices['_src_'+k]||'')}" placeholder="عرض سعر / فاتورة"></td><td data-label="تاريخ التحديث"><input aria-label="تاريخ تحديث سعر ${esc(v[0])}" id="date_${k}" type="date" value="${esc(prices['_d_'+k]||'')}"></td></tr>`).join('')}</tbody></table></div><div class="actions"><button class="btn primary" onclick="saveLibrary()">حفظ جميع الأسعار</button><button class="btn ghost" onclick="exportLibrary()">تصدير المكتبة CSV</button></div></section>`;
+<div class="notice">الأسعار لا تُعبأ تلقائيًا. يمكنك تعبئة البنود الفارغة فقط بأسعار استرشادية من السوق المصري (ديسمبر 2026) بزر «تعبئة أسعار استرشادية» — أما «الماركة / المصنع» فتختارها أنت من قائمة الأنواع المعروفة لكل خامة (أو «أخرى» وتكتب بنفسك). لن يتغير أي سعر أو ماركة أدخلتهما بنفسك، ويجب التحقق من الأسعار الاسترشادية من موردك قبل التسعير. <b>حجم عبوة الشراء</b> اختياري: إذا كان سعر الدهان للتر والعبوة 10 لتر اكتب 10، فيقرّب التطبيق الشراء لأعلى ويظهر الفائض. اتركه صفرًا إذا اشتريت بالوحدة نفسها.</div>
+<section class="panel"><div class="lib-tools"><input id="libSearch" type="search" aria-label="بحث في مكتبة الخامات" placeholder="ابحث بالاسم أو الماركة/المصنع أو الوحدة أو المورد…" oninput="filterLibrary()"><select id="libGroup" aria-label="تصفية حسب القسم" onchange="filterLibrary()"><option value="all">كل الأقسام</option>${Object.entries(libGroupNames).map(([g,n])=>`<option value="${g}">${n}</option>`).join('')}</select><select id="libFilter" aria-label="تصفية حسب حالة السعر" onchange="filterLibrary()"><option value="all">كل الأسعار</option><option value="priced">لها سعر</option><option value="unpriced">بدون سعر</option><option value="stale">سعر قديم +180 يوم</option></select></div><div class="sub" id="libCount">المعروض: ${rows.length} من ${rows.length} بندًا</div><div class="sub">بنود بدون سعر حتى الآن: <b>${rows.filter(([k])=>!(prices[k]>0)).length}</b> من ${rows.length}</div><div class="actions"><button class="btn" onclick="seedIndicativePrices()">تعبئة أسعار استرشادية (للبنود الفارغة فقط)</button></div><div class="table-wrap"><table class="rtable"><thead><tr><th>الخامة / الخدمة</th><th>الماركة / المصنع</th><th>وحدة البيع</th><th>السعر (ج.م)</th><th>حجم عبوة الشراء</th><th>المورد</th><th>الجودة / المواصفة</th><th>مصدر السعر</th><th>تاريخ التحديث</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr class="lib-row" data-key="${k}"><td class="cell-main" data-label="الخامة / الخدمة">${esc(v[0])}${prices[k]>0?'':' <span class="pill warn-pill">بدون سعر</span>'}${priceAgeDays(k)>180?' <span class="pill warn-pill">سعر قديم</span>':''}${priceDateIssue(k)?' <span class="pill warn-pill">'+esc(priceDateIssue(k))+'</span>':''}</td><td data-label="الماركة / المصنع">${brandCellHTML(k,v[0])}</td><td data-label="وحدة البيع">${esc(v[1])}</td><td data-label="السعر (ج.م)"><input aria-label="سعر ${esc(v[0])}" id="price_${k}" type="text" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" value="${prices[k]||''}" placeholder="السعر"></td><td data-label="حجم عبوة الشراء"><input aria-label="حجم عبوة شراء ${esc(v[0])}" id="pack_${k}" type="text" inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right" value="${prices['_pack_'+k]||''}" placeholder="اختياري"></td><td data-label="المورد"><input aria-label="مورد ${esc(v[0])}" id="supplier_${k}" value="${esc(prices['_s_'+k]||'')}" placeholder="اسم المورد"></td><td data-label="الجودة / المواصفة"><input aria-label="جودة ${esc(v[0])}" id="quality_${k}" value="${esc(prices['_q_'+k]||'')}" placeholder="الجودة"></td><td data-label="مصدر السعر"><input aria-label="مصدر سعر ${esc(v[0])}" id="source_${k}" value="${esc(prices['_src_'+k]||'')}" placeholder="عرض سعر / فاتورة"></td><td data-label="تاريخ التحديث"><input aria-label="تاريخ تحديث سعر ${esc(v[0])}" id="date_${k}" type="date" value="${esc(prices['_d_'+k]||'')}"></td></tr>`).join('')}</tbody></table></div><div class="actions"><button class="btn primary" onclick="saveLibrary()">حفظ جميع الأسعار</button><button class="btn ghost" onclick="exportLibrary()">تصدير المكتبة CSV</button></div></section>`;
 }
 function saveLibrary(){
 for(const k of Object.keys(priceMeta)){
@@ -217,7 +282,7 @@ for(const k of Object.keys(priceMeta)){
   const el=$(bad?'price_'+k:'date_'+k);if(el){el.scrollIntoView({block:'center'});el.focus()}return}
 }
 const oldPrices=prices;const next={...prices};
-Object.keys(priceMeta).forEach(k=>{next[k]=readVal('price_'+k);next['_pack_'+k]=readVal('pack_'+k);next['_brand_'+k]=cleanText($('brand_'+k).value);next['_s_'+k]=cleanText($('supplier_'+k).value);next['_q_'+k]=cleanText($('quality_'+k).value);next['_src_'+k]=cleanText($('source_'+k).value);next['_d_'+k]=$('date_'+k).value});
+Object.keys(priceMeta).forEach(k=>{next[k]=readVal('price_'+k);next['_pack_'+k]=readVal('pack_'+k);next['_brand_'+k]=brandValue(k);next['_s_'+k]=cleanText($('supplier_'+k).value);next['_q_'+k]=cleanText($('quality_'+k).value);next['_src_'+k]=cleanText($('source_'+k).value);next['_d_'+k]=$('date_'+k).value});
 prices=next;currentResult=null;resultStale=false;
 if(persist())alert('تم حفظ مكتبة الأسعار. أعد حساب أي بند قبل إضافته حتى يستخدم الأسعار الجديدة.');else prices=oldPrices;
 }
@@ -290,15 +355,13 @@ alumAccessory:'إكسسوارات ألوميتال — عجل ومقابض وأ�
 decorMaterial:'WPC / بديل رخام PVC — ماركة حسب المورد'};
 function seedIndicativePrices(){
 const empty=Object.keys(indicativePrices).filter(k=>!(prices[k]>0));
-const emptyBrands=Object.keys(indicativeBrands).filter(k=>!prices['_brand_'+k]);
 const skipped=Object.keys(priceMeta).filter(k=>prices[k]>0).length;
-if(!empty.length&&!emptyBrands.length){alert('كل البنود ذات السعر والماركة الاسترشاديين ممتلئة بالفعل. لن يتم تغيير أي سعر أو ماركة.');return}
-if(!confirm('سيتم تعبئة '+empty.length+' بندًا فارغًا بأسعار استرشادية و'+emptyBrands.length+' حقل ماركة/مصنع فارغًا بأمثلة ماركات مصرية (ديسمبر 2026).\nلن يتم تغيير أي سعر أو ماركة أدخلتهما بنفسك.\nالأسعار والماركات للاسترشاد فقط: عدّل الماركة لاسم مصنعك/موردك الفعلي وتحقق من السعر قبل اعتماد أي عرض سعر.\n\nمتابعة؟'))return;
+if(!empty.length){alert('كل البنود ذات السعر الاسترشادي ممتلئة بالفعل. لن يتم تغيير أي سعر، واختر الماركة/النوع بنفسك من قائمة كل خامة.');return}
+if(!confirm('سيتم تعبئة '+empty.length+' بندًا فارغًا بأسعار استرشادية (ديسمبر 2026).\nلن يتم تغيير أي سعر أو ماركة أدخلتهما بنفسك، والماركة/النوع تختاره أنت من قائمة كل خامة.\nالأسعار للاسترشاد فقط: تحقق منها من موردك قبل اعتماد أي عرض سعر.\n\nمتابعة؟'))return;
 const oldPrices=prices;const next={...prices};const today=new Date().toISOString().slice(0,10);
-emptyBrands.forEach(k=>{next['_brand_'+k]=indicativeBrands[k]});
 empty.forEach(k=>{next[k]=indicativePrices[k];next['_src_'+k]='سعر استرشادي سوق مصري ديسمبر 2026';next['_d_'+k]=today;if(!next['_q_'+k])next['_q_'+k]='استرشادي — تحقق من المورد'});
 prices=next;currentResult=null;resultStale=false;
-if(persist()){render();alert('تمت تعبئة '+empty.length+' بندًا بأسعار استرشادية و'+emptyBrands.length+' ماركة/مصنع. ما أدخلته بنفسك لم يتغير. راجع الأسعار والماركات وعدّلها حسب موردك قبل التسعير.')}
+if(persist()){render();alert('تمت تعبئة '+empty.length+' بندًا بأسعار استرشادية. ما أدخلته بنفسك لم يتغير. الآن اختر الماركة/النوع لكل خامة من قائمتها، وراجع الأسعار حسب موردك قبل التسعير.')}
 else prices=oldPrices;
 }
 function exportLibrary(){let rows=[['الخامة','الماركة / المصنع','الوحدة','السعر','حجم عبوة الشراء','المورد','الجودة','مصدر السعر','تاريخ التحديث'],...Object.entries(priceMeta).map(([k,v])=>[v[0],prices['_brand_'+k]||'',v[1],prices[k]||0,prices['_pack_'+k]||'',prices['_s_'+k]||'',prices['_q_'+k]||'',prices['_src_'+k]||'',prices['_d_'+k]||''])];downloadCSV('KREVORA_Materials.csv',rows)}
