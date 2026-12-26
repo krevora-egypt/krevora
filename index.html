@@ -172,7 +172,7 @@ function toggleMenu(){$('sidebar').classList.toggle('open')}document.addEventLis
 const drafts={};function captureDraft(){document.querySelectorAll('#content input,#content select,#content textarea').forEach(el=>{if(el.id&&el.type!=='file')drafts[page+':'+el.id]=el.value})}function restoreDraft(){document.querySelectorAll('#content input,#content select,#content textarea').forEach(el=>{const k=page+':'+el.id;if(el.id&&k in drafts&&el.type!=='file')el.value=drafts[k]})}function go(p){captureDraft();page=p;currentResult=null;resultStale=false;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('crumb').textContent='KREVORA / '+pageNames[p];$('sidebar').classList.remove('open');render();restoreDraft();typeof window!=='undefined'&&window.scrollTo&&window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function field(id,label,val,unit='',type='number'){const num=type==='number';const lab=`<label for="${id}">${label}${unit?' ('+unit+')':''}</label>`;if(type==='textarea')return `<div class="field">${lab}<textarea id="${id}" rows="3">${esc(val??'')}</textarea></div>`;return `<div class="field">${lab}<input id="${id}" type="${num?'text':type}" ${num?'inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right"':''} value="${esc(val??'')}"></div>`}
-function selectField(id,label,opts){return `<div class="field"><label for="${id}">${label}</label><select id="${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`}
+function selectField(id,label,opts,onchange){return `<div class="field"><label for="${id}">${label}</label><select id="${id}"${onchange?` onchange="${onchange}"`:''}>${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`}
 function panel(title,body){return `<section class="panel"><h3>${title}</h3>${body}</section>`}
 function render(){if(page==='home')home();else if(page==='project')projectPage();else if(page==='library')libraryPage();else if(page==='boq')boqPage();else if(page==='kitchen')kitchenPage();else calcPage(page)}
 function home(){
@@ -222,8 +222,11 @@ prices=next;currentResult=null;resultStale=false;
 if(persist())alert('تم حفظ مكتبة الأسعار. أعد حساب أي بند قبل إضافته حتى يستخدم الأسعار الجديدة.');else prices=oldPrices;
 }
 function exportLibrary(){let rows=[['الخامة','الوحدة','السعر','حجم عبوة الشراء','المورد','الجودة','مصدر السعر','تاريخ التحديث'],...Object.entries(priceMeta).map(([k,v])=>[v[0],v[1],prices[k]||0,prices['_pack_'+k]||'',prices['_s_'+k]||'',prices['_q_'+k]||'',prices['_src_'+k]||'',prices['_d_'+k]||''])];downloadCSV('KREVORA_Materials.csv',rows)}
+// Masonry presets: dimensions only (cm: length,height,depth), nominal wall (m), suggested joint (cm). Never touch library prices.
+const brickPresets={red24:{label:'طوب أحمر 24×11×6',bw:24,bh:6,bd:11,wall:'0.12',joint:1},redDouble:{label:'طوب أحمر دوبل 24×11×12',bw:24,bh:12,bd:11,wall:'0.12',joint:1},red25:{label:'طوب أحمر 25×12×6',bw:25,bh:6,bd:12,wall:'0.12',joint:1},cementSolid:{label:'طوب أسمنتي مصمت 25×12×6',bw:25,bh:6,bd:12,wall:'0.12',joint:1},block10:{label:'بلوك مفرغ 40×20×10',bw:40,bh:20,bd:10,wall:'0.10',joint:1},block15:{label:'بلوك مفرغ 40×20×15',bw:40,bh:20,bd:15,wall:'0.15',joint:1},block20:{label:'بلوك مفرغ 40×20×20',bw:40,bh:20,bd:20,wall:'0.20',joint:1},aac20:{label:'بلوك خفيف AAC 60×25×20',bw:60,bh:25,bd:20,wall:'0.20',joint:0.3},custom:{label:'مقاس مخصص (يدوي)'}};
+function applyBrickPreset(){const sel=$('brickType');if(!sel)return;const pr=brickPresets[sel.value];if(!pr||sel.value==='custom')return;$('bw').value=pr.bw;$('bh').value=pr.bh;$('bd').value=pr.bd;$('wall').value=pr.wall;$('joint').value=pr.joint}
 const moduleConfig={
-masonry:{title:'المباني والطوب',fields:[['L','طول الحائط',4,'م'],['H','ارتفاع الحائط',3,'م'],['O','مساحة الفتحات المخصومة',0,'م²'],['wall','سمك الحائط',[['0.12','12 سم'],['0.25','25 سم']],null],['bw','طول الطوبة',25,'سم'],['bh','ارتفاع الطوبة',6,'سم'],['bd','عرض/سمك الطوبة',12,'سم'],['joint','سمك اللحام',1,'سم'],['waste','هالك الطوب والمونة',5,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'masonry'},
+masonry:{title:'المباني والطوب',fields:[['L','طول الحائط',4,'م'],['H','ارتفاع الحائط',3,'م'],['O','مساحة الفتحات المخصومة',0,'م²'],['brickType','نوع الطوب / البلوك (يملأ المقاسات، ويمكن تعديلها يدويًا)',Object.entries(brickPresets).map(([k,v])=>[k,v.label]),null],['wall','سمك الحائط',[['0.12','12 سم (نصف طوبة)'],['0.25','25 سم (طوبة كاملة)'],['0.10','10 سم'],['0.15','15 سم'],['0.20','20 سم'],['0.30','30 سم']],null],['bw','طول الطوبة',24,'سم'],['bh','ارتفاع الطوبة',6,'سم'],['bd','عرض/سمك الطوبة',11,'سم'],['joint','سمك اللحام',1,'سم'],['waste','هالك الطوب والمونة',5,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'masonry'},
 plaster:{title:'المحارة الأسمنتية',fields:[['area','المساحة الصافية',20,'م²'],['thick','متوسط السمك',20,'مم'],['waste','هالك المونة',10,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'plaster'},
 plumbing:{title:'السباكة',fields:[['coldPts','نقاط التغذية الباردة',6,'نقطة'],['hotPts','نقاط التغذية الساخنة',3,'نقطة'],['drainPts','نقاط الصرف',4,'نقطة'],['coldLen','طول مواسير البارد',24,'م'],['hotLen','طول مواسير الساخن',12,'م'],['drainLen','طول مواسير الصرف',18,'م'],['fitPer','وصلات لكل نقطة',3,'قطعة'],['valves','عدد المحابس',6,'قطعة'],['sanitary','عدد الأجهزة الصحية',4,'قطعة'],['waste','هالك المواسير والوصلات',7,'%']],kind:'plumbing'},
 electric:{title:'الكهرباء',fields:[['lights','نقاط الإنارة',12,'نقطة'],['sockets','مخارج القوى',10,'نقطة'],['switches','المفاتيح',8,'نقطة'],['conPer','متوسط مواسير لكل نقطة',5,'م/نقطة'],['wireRuns','مسارات الأسلاك داخل الماسورة',3,'مسار'],['wirePer','متوسط طول السلك لكل نقطة',5,'م/نقطة'],['boxPer','علب لكل نقطة',1,'علبة/نقطة'],['panels','لوحات التوزيع',1,'لوحة'],['waste','هالك',10,'%']],kind:'electric'},
@@ -313,13 +316,15 @@ $('calcDetails').innerHTML=`<div class="table-wrap"><table class="kv-table"><the
 }
 function calcPage(p){
 let c=moduleConfig[p];
-let fhtml=c.fields.map(([k,label,val,unit])=>Array.isArray(val)?selectField(k,label,val):field(k,label,val,unit)).join('');
+let fhtml=c.fields.map(([k,label,val,unit])=>Array.isArray(val)?selectField(k,label,val,k==='brickType'?'applyBrickPreset()':null):field(k,label,val,unit)).join('');
 let note=c.kind==='assembly'?'المحرك يحسب استهلاك الخامات تلقائيًا من الأبعاد ومعاملات الاستهلاك الظاهرة. المعاملات تقديرية وقابلة للتعديل حسب التصميم ونظام التصنيع والمورد.':'راجع معدلات الاستهلاك حسب المواصفات الفعلية، ولا تعتمد الناتج قبل المراجعة الهندسية.';
 $('content').innerHTML=`<div class="page-head"><div><h2>${c.title}</h2><div class="sub">احسب استهلاك الخامات والتكلفة ثم أضف الناتج إلى المقايسة الموحدة.</div></div><span class="pill">محرك موحد</span></div><div class="notice">${note}</div><section class="panel"><h3>بيانات الحصر</h3><div class="grid">${fhtml}</div><div class="actions"><button class="btn primary" onclick="calculateModule('${p}')">احسب التكلفة</button><button class="btn" onclick="resetCalc('${p}')">إعادة ضبط</button></div><div id="calcResult"></div></section><section class="panel"><h3>تفصيل الكميات والتكلفة</h3><div id="calcDetails" class="sub">بعد الحساب سيظهر تفصيل الخامات والتكلفة.</div><div class="actions"><button class="btn primary" onclick="addCurrentToBOQ()">＋ إضافة للمقايسة الموحدة</button><button class="btn ghost" onclick="go('boq')">فتح المقايسة</button></div></section>`;
+if(p==='masonry')wireMasonryPreset();
 }
+function wireMasonryPreset(){['bw','bh','bd'].forEach(id=>{const el=$(id);if(el&&el.addEventListener)el.addEventListener('input',()=>{const sel=$('brickType');if(sel)sel.value='custom'})})}
 function calculateModule(p){
 let c=moduleConfig[p];
-const ids=c.fields.map(f=>f[0]);
+const ids=c.fields.map(f=>f[0]).filter(k=>k!=='brickType');
 const intFields={plumbing:['coldPts','hotPts','drainPts','valves','sanitary'],electric:['lights','sockets','switches','panels'],insulation:['coats'],painting:['puttyCoats','primerCoats','paintCoats'],carpentry:['qty','hingeQty','handleQty']}[p]||[];
 if(!validateNumbers(ids,{integers:intFields}))return;
 let v=k=>readVal(k),q={},lines=[],baseArea=0,unit='م²';
@@ -329,11 +334,12 @@ if(p==='masonry'){
 let area=v('L')*v('H')-v('O'),wall=v('wall'),bw=v('bw')/100,bh=v('bh')/100,bd=v('bd')/100,j=v('joint')/100,w=v('waste')/100,mc=v('mixC'),ms=v('mixS');
 if(area<=0||wall<=0||bw<=0||bh<=0||bd<=0||mc+ms<=0){alert('راجع الأبعاد والفتحات وأبعاد الطوبة ونسب الخلطة');return}
 let wallVol=area*wall;
-let bricksNet=wallVol/((bw+j)*(bh+j)*(bd+j));
+let perLayer=1/((bw+j)*(bh+j)),layers=Math.max(1,Math.round(wall/bd));let bricksNet=area*perLayer*layers;
 let bricksBuy=Math.ceil(bricksNet*(1+w));
 let brickVol=bricksNet*bw*bh*bd;
 let wet=Math.max(0,wallVol-brickVol),dry=wet*1.33*(1+w),bags=(dry*mc/(mc+ms))/.035,sand=dry*ms/(mc+ms);
-q={'مساحة المباني الصافية':num(area)+' م²','حجم الحائط':num(wallVol)+' م³','عدد الطوب الصافي قبل الهالك':num(bricksNet)+' طوبة','عدد الطوب للشراء بعد الهالك (تقريب لأعلى)':bricksBuy+' طوبة','المونة الرطبة':num(wet)+' م³','المونة الجافة بعد الهالك':num(dry)+' م³','الأسمنت':num(bags)+' شيكارة','الرمل':num(sand)+' م³'};
+q={'مساحة المباني الصافية':num(area)+' م²','حجم الحائط':num(wallVol)+' م³','عدد الطوب لكل م² صافي قبل الهالك':num(bricksNet/area)+' طوبة/م²','عدد طبقات الطوب عبر سمك الحائط':layers,'عدد الطوب الصافي قبل الهالك':num(bricksNet)+' طوبة','عدد الطوب للشراء بعد الهالك (تقريب لأعلى)':bricksBuy+' طوبة','المونة الرطبة':num(wet)+' م³','المونة الجافة بعد الهالك':num(dry)+' م³','الأسمنت':num(bags)+' شيكارة','الرمل':num(sand)+' م³'};
+if(Math.abs(wall-layers*bd)>0.03)q['⚠ تنبيه سمك الحائط']='سمك الحائط لا يطابق عددًا صحيحًا من طبقات الطوبة؛ راجع السمك أو عرض الطوبة قبل الاعتماد';
 L('brick','الطوب',bricksBuy,'طوبة');L('cement','الأسمنت',bags,'شيكارة 50 كجم');L('sand','الرمل',sand,'م³');L('masonryLabor','مصنعية المباني',area,'م²');baseArea=area;
 }else if(p==='plaster'){
 let area=v('area'),wet=area*v('thick')/1000,dry=wet*1.33*(1+v('waste')/100),mc=v('mixC'),ms=v('mixS');
