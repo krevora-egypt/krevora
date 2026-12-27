@@ -223,8 +223,8 @@ function render(){if(page==='home')home();else if(page==='projects')projectsPage
 function home(){
 let total=boq.reduce((s,x)=>s+x.total,0),count=boq.length;
 $('content').innerHTML=`${backupBannerHTML()}<div class="mobile-brand"><h1>KREVORA</h1><p>نظام الحصر والتسعير وإدارة المقايسات</p></div><div class="page-head"><div><h2>أهلاً بك في KREVORA</h2><div class="sub">كل أدوات الحصر والتسعير والمقايسات في مكان واحد.</div></div><button class="btn primary" onclick="go('project')">بيانات المشروع</button></div>
-<div class="stats"><div class="stat"><small>عدد بنود المقايسة</small><strong>${num(count)}</strong></div><div class="stat"><small>إجمالي المشروع الحالي</small><strong>${money(total)}</strong></div><div class="stat"><small>الخامات المسجلة</small><strong>${Object.keys(priceMeta).filter(k=>prices[k]>0).length}</strong></div><div class="stat"><small>المشروع الحالي</small><strong style="font-size:16px">${esc(project.name||currentProjectEntry()?.name||'المشروع الحالي')}</strong></div></div>
-${panel('مشروعك الحالي',`<div class="sub"><b>${esc(project.name||currentProjectEntry()?.name||'المشروع الحالي')}</b>${project.client?' — العميل: '+esc(project.client):''}<br>إجمالي المقايسة: <b>${money(total)}</b> في ${num(count)} بند. كل مشروع محفوظ لوحده، والمشروع الجديد بيبدأ بصفر من غير ما يمسح القديم، ومكتبة الأسعار والماركات مشتركة بين كل المشاريع.</div><div class="actions"><button class="btn primary" onclick="newProject()">+ مشروع جديد يبدأ بصفر</button><button class="btn" onclick="go('projects')">مشاريعي والبحث بالاسم</button><button class="btn ghost" onclick="go('project')">بيانات المشروع الحالي</button></div>`)}
+<div class="stats"><div class="stat"><small>عدد بنود المقايسة</small><strong>${num(count)}</strong></div><div class="stat"><small>إجمالي المشروع الحالي</small><strong>${money(total)}</strong></div><div class="stat"><small>الخامات المسجلة</small><strong>${Object.keys(priceMeta).filter(k=>prices[k]>0).length}</strong></div><div class="stat"><small>المشروع الحالي</small><strong style="font-size:16px">${esc(currentIsDraft()?'بدون اسم (مسودة)':(project.name||currentProjectEntry()?.name||'المشروع الحالي'))}</strong></div></div>
+${panel(currentIsDraft()?'مشروعك الحالي — مسودة بدون اسم':'مشروعك الحالي',`<div class="sub"><b>${esc(currentIsDraft()?'بدون اسم (مسودة)':(project.name||currentProjectEntry()?.name||'المشروع الحالي'))}</b>${project.client?' — العميل: '+esc(project.client):''}<br>إجمالي المقايسة: <b>${money(total)}</b> في ${num(count)} بند.${currentIsDraft()?' دي مسودة محفوظة تلقائيًا على جهازك ومش هتضيع لو قفلت التطبيق. اشتغل وحط بياناتك وخاماتك، وفي الآخر دوس <b>💾 حفظ المشروع</b> وساعتها بس هيسألك: هتسمي المشروع إيه؟':' كل مشروع محفوظ لوحده، والمشروع الجديد بيتصفر على طول من غير سؤال عن الاسم، ومكتبة الأسعار والماركات مشتركة بين كل المشاريع.'}</div><div class="actions"><button class="btn primary" onclick="newProject()">+ مشروع جديد يبدأ بصفر</button><button class="btn primary" onclick="saveCurrentProject()">💾 حفظ المشروع</button><button class="btn" onclick="go('projects')">مشاريعي والبحث بالاسم</button><button class="btn ghost" onclick="go('project')">بيانات المشروع الحالي</button></div>`)}
 ${panel('ابدأ من القسم المطلوب',`<div class="module-grid">${[['masonry','▦','المباني والطوب','حساب الطوب والمونة والأسمنت والرمل'],['plaster','▤','المحارة','حساب المونة ومكونات المحارة'],['plumbing','♧','السباكة','المواسير والوصلات والمحابس والنقاط'],['electric','ϟ','الكهرباء','المواسير والأسلاك والعلب والنقاط'],['insulation','◈','العزل','مواد العزل والبرايمر والشبك'],['flooring','▧','الأرضيات','عدد البلاطات واللاصق والفواصل'],['painting','◩','الدهانات','المعجون والبطانة والدهان'],['carpentry','▣','النجارة والأبواب','تسعير الأبواب والنجارة'],['kitchen','▤','المطابخ والأخشاب','وحدات المطبخ والخامات والإكسسوارات'],['aluminum','▥','الألوميتال والزجاج','القطاعات والزجاج والإكسسوارات'],['decor','◇','الديكورات والتجليد','الخامات والمصنعية'],['design','✦','التصميم والستايلات','ستايلات وألوان بالمـاركات وتصور للمكان'],['library','▤','مكتبة الأسعار والموديلات','كل الأسعار والموديلات والماركات في مكان واحد']].map(x=>`<button class="module" onclick="go('${x[0]}')"><span>${x[1]}</span><b>${x[2]}</b><span>${x[3]}</span></button>`).join('')}</div>`)}
 ${panel('المقايسة الموحدة',`<div class="sub">كل بند تضيفه من أي قسم يظهر هنا في إجمالي واحد، ويمكنك طباعته للعميل أو تصديره أو مراجعة ملخصه الداخلي.</div><div class="actions"><button class="btn primary" onclick="go('boq')">فتح المقايسة (${count} بند)</button><button class="btn" onclick="go('library')">فتح مكتبة الأسعار والموديلات</button></div>`)}
 <div class="notice">تنبيه: KREVORA V15 نسخة محلية للاستخدام والاختبار، وليست منصة سحابية. الحفظ على هذا الجهاز والمتصفح فقط، فصدّر نسخة احتياطية بانتظام. الأسعار ومعدلات الاستهلاك مسؤولية المستخدم وتحتاج تحققًا من المورد والرسومات قبل اعتماد أي سعر.</div>`;
@@ -1110,7 +1110,7 @@ let total=boq.reduce((s,x)=>s+x.total,0);
 let issues=boqIssues();
 let internal=boq.filter(x=>x.breakdown);
 let sum=k=>internal.reduce((s,x)=>{const n=parseNum(x.breakdown[k]);return s+(Number.isFinite(n)?n:0)},0);
-$('content').innerHTML=`<div class="page-head"><div><h2>المقايسة الموحدة</h2><div class="sub">${esc(project.name||'مشروع بدون اسم')}${project.client?' — العميل: '+esc(project.client):''}</div></div><div class="actions no-print"><button class="btn primary" onclick="window.print()">طباعة للعميل</button><button class="btn" onclick="exportBOQ()">تصدير للعميل CSV</button><button class="btn" onclick="exportBOQInternal()">تصدير داخلي CSV</button></div></div>
+$('content').innerHTML=`<div class="page-head"><div><h2>المقايسة الموحدة</h2><div class="sub">${esc(currentIsDraft()?'بدون اسم (مسودة) — دوس 💾 حفظ المشروع في الآخر عشان تسميه':(project.name||'مشروع بدون اسم'))}${project.client?' — العميل: '+esc(project.client):''}</div></div><div class="actions no-print"><button class="btn primary" onclick="saveCurrentProject()">💾 حفظ المشروع</button><button class="btn primary" onclick="window.print()">طباعة للعميل</button><button class="btn" onclick="exportBOQ()">تصدير للعميل CSV</button><button class="btn" onclick="exportBOQInternal()">تصدير داخلي CSV</button></div></div>
 ${issues.length?`<div class="notice warn no-print"><b>مراجعة قبل الاعتماد (${issues.length}):</b><br>${issues.map(esc).join('<br>')}</div>`:'<div class="notice no-print">✓ لم تظهر مشاكل آلية في البنود أو بيانات المشروع. المراجعة الهندسية والأسعار ما زالت مسؤوليتك.</div>'}
 ${undoBannerHTML()}${editBOQHTML()}${manualBOQHTML()}<section class="panel"><div class="grid2">${[['اسم المشروع',project.name],['العميل',project.client],['الموقع',project.location],['التاريخ',project.date]].map(([l,v])=>`<div class="field"><label>${l}</label><div class="readonly-box">${esc(v||'—')}</div></div>`).join('')}</div></section>
 <section class="panel"><div class="table-wrap"><table class="rtable boq-table"><thead><tr><th>#</th><th>وصف البند</th><th>الكمية</th><th>الوحدة</th><th>سعر الوحدة</th><th>الإجمالي</th><th class="no-print">إجراء</th></tr></thead><tbody>${boq.length?boq.map((x,i)=>`<tr><td data-label="#">${i+1}</td><td class="cell-main" data-label="وصف البند">${esc(x.name)}${x.missingPrices&&x.missingPrices.length?' <span class="pill warn-pill no-print">سعر مفقود</span>':''}</td><td data-label="الكمية">${num(x.quantity)}</td><td data-label="الوحدة">${esc(x.unit)}</td><td data-label="سعر الوحدة">${money(x.rate)}</td><td data-label="الإجمالي">${money(x.total)}</td><td class="no-print" data-label="إجراء"><div class="row-actions"><button class="btn" data-id="${esc(x.id)}" onclick="editBOQ(this.dataset.id)">تعديل</button><button class="btn" data-id="${esc(x.id)}" onclick="copyBOQ(this.dataset.id)">نسخ</button><button class="btn danger" data-id="${esc(x.id)}" onclick="removeBOQ(this.dataset.id)">حذف</button></div></td></tr>`).join(''):'<tr><td colspan="7" class="empty">لم تتم إضافة بنود بعد. افتح أي قسم واضغط إضافة للمقايسة.</td></tr>'}</tbody></table></div><div style="display:flex;justify-content:flex-end;margin-top:18px"><div class="total">الإجمالي الكلي: ${money(total)}</div></div></section>
@@ -1132,6 +1132,10 @@ function safeLoad(key,fallback){try{const raw=localStorage.getItem(key);if(raw==
 // remain a working mirror of the CURRENT project for backup/import compatibility.
 // Library prices/brands (kr10_prices) are shared across all projects.
 function cloneJSON(v){try{return JSON.parse(JSON.stringify(v??null))}catch(e){return null}}
+const DRAFT_PROJECT_NAME='مشروع جديد بدون اسم';
+function isDraftProject(e){return !!(e&&e.draft)}
+function projectDisplayName(e){if(!e)return 'المشروع الحالي';return isDraftProject(e)?'بدون اسم (مسودة)':(cleanText(e.name||'')||'مشروع بدون اسم')}
+function currentIsDraft(){return isDraftProject(currentProjectEntry())}
 function newProjectId(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function boqTotalOf(items){return (Array.isArray(items)?items:[]).reduce((s,x)=>s+(Number.isFinite(parseNum(x&&x.total))?parseNum(x.total):0),0)}
 function sanitizeProjects(list){
@@ -1141,10 +1145,11 @@ function sanitizeProjects(list){
   if(!e||typeof e!=='object'||Array.isArray(e))continue;
   let id=String(e.id||'').replace(/[^A-Za-z0-9_-]/g,'');if(!id||seen.has(id))id=newProjectId();seen.add(id);
   const pr=(e.project&&typeof e.project==='object'&&!Array.isArray(e.project))?cloneJSON(e.project):{};
-  const name=cleanText(e.name||pr.name||'')||'مشروع بدون اسم';
+  const draft=e.draft===true&&!cleanText(pr.name||'');
+  const name=draft?DRAFT_PROJECT_NAME:(cleanText(e.name||pr.name||'')||'مشروع بدون اسم');
   const client=cleanText(e.client||pr.client||'');
-  pr.name=cleanText(pr.name||name);pr.client=cleanText(pr.client||client);
-  out.push({id,name,client,created:typeof e.created==='string'&&Number.isFinite(Date.parse(e.created))?e.created:new Date().toISOString(),
+  pr.name=draft?'':cleanText(pr.name||name);pr.client=cleanText(pr.client||client);
+  out.push({id,name,client,draft,created:typeof e.created==='string'&&Number.isFinite(Date.parse(e.created))?e.created:new Date().toISOString(),
    updated:typeof e.updated==='string'&&Number.isFinite(Date.parse(e.updated))?e.updated:new Date().toISOString(),
    project:pr,boq:Array.isArray(e.boq)?cloneJSON(e.boq):[],
    pricing:(e.pricing&&typeof e.pricing==='object'&&!Array.isArray(e.pricing))?cloneJSON(e.pricing):{overhead:0,contingency:0,profit:0,tax:0}});
@@ -1156,9 +1161,10 @@ function syncCurrentProjectEntry(){
  if(!Array.isArray(projects))projects=[];
  let entry=currentProjectEntry();
  if(!entry){entry={id:newProjectId(),created:new Date().toISOString()};projects.push(entry);currentProjectId=entry.id}
- entry.name=cleanText(project.name||entry.name||'')||'المشروع الحالي';
+ if(entry.draft&&cleanText(project.name||''))entry.draft=false; // naming via بيانات المشروع ends the draft
+ entry.name=entry.draft?DRAFT_PROJECT_NAME:(cleanText(project.name||entry.name||'')||'المشروع الحالي');
  entry.client=cleanText(project.client||entry.client||'');
- entry.project=cloneJSON(project)||{};entry.project.name=cleanText(entry.project.name||entry.name);entry.project.client=cleanText(entry.project.client||entry.client);
+ entry.project=cloneJSON(project)||{};entry.project.name=entry.draft?'':cleanText(entry.project.name||entry.name);entry.project.client=cleanText(entry.project.client||entry.client);
  entry.boq=cloneJSON(boq)||[];entry.pricing=cloneJSON(pricing)||{overhead:0,contingency:0,profit:0,tax:0};
  entry.updated=new Date().toISOString();if(!entry.created)entry.created=entry.updated;
  return entry;
@@ -1180,15 +1186,16 @@ function initProjects(){
 function searchProjects(query){
  const q=normAr(query||'');const list=Array.isArray(projects)?projects:[];
  if(!q)return list.slice();
- return list.filter(e=>{const hay=normAr([e.name,e.client,e.project&&e.project.name,e.project&&e.project.client,e.project&&e.project.location].filter(Boolean).join(' '));return q.split(' ').every(w=>hay.includes(w))});
+ return list.filter(e=>{const hay=normAr([e.name,projectDisplayName(e),e.client,e.project&&e.project.name,e.project&&e.project.client,e.project&&e.project.location].filter(Boolean).join(' '));return q.split(' ').every(w=>hay.includes(w))});
 }
 function createProject(name,client){
- name=cleanText(name||'')||'مشروع جديد';client=cleanText(client||'');
+ name=cleanText(name||'');client=cleanText(client||'');
+ const draft=!name; // no name yet: unnamed draft, named only at Save
  const before={projects:cloneJSON(projects),currentProjectId,project,boq,pricing};
- syncCurrentProjectEntry(); // keep the previous project exactly as it was
+ syncCurrentProjectEntry(); // keep the previous project exactly as it was (drafts included)
  const now=new Date().toISOString();
- const entry={id:newProjectId(),name,client,created:now,updated:now,
-  project:{name,client,location:'',date:now.slice(0,10),engineer:'',notes:''},boq:[],pricing:{overhead:0,contingency:0,profit:0,tax:0}};
+ const entry={id:newProjectId(),name:draft?DRAFT_PROJECT_NAME:name,client:draft?'':client,draft,created:now,updated:now,
+  project:{name:draft?'':name,client:draft?'':client,location:'',date:now.slice(0,10),engineer:'',notes:''},boq:[],pricing:{overhead:0,contingency:0,profit:0,tax:0}};
  projects.push(entry);currentProjectId=entry.id;
  project=cloneJSON(entry.project);boq=[];pricing=cloneJSON(entry.pricing);
  currentResult=null;lastDeleted=null;editingBOQId=null;
@@ -1209,7 +1216,7 @@ function duplicateProject(id){
  syncCurrentProjectEntry();
  const src=(projects||[]).find(e=>e.id===id);if(!src)return null;
  const before=cloneJSON(projects);const now=new Date().toISOString();
- const copy=cloneJSON(src);copy.id=newProjectId();copy.name=cleanText(src.name)+' — نسخة';copy.created=now;copy.updated=now;
+ const copy=cloneJSON(src);copy.id=newProjectId();copy.name=(isDraftProject(src)?DRAFT_PROJECT_NAME:cleanText(src.name))+' — نسخة';copy.draft=false;copy.created=now;copy.updated=now;
  if(copy.project)copy.project.name=copy.name;
  (copy.boq||[]).forEach((x,i)=>{x.id='item-'+copy.id+'-'+i});
  projects.push(copy);
@@ -1219,11 +1226,11 @@ function duplicateProject(id){
 }
 function renameProject(id,name,client){
  const entry=(projects||[]).find(e=>e.id===id);if(!entry)return false;
- if(name===undefined){if(typeof prompt==='undefined')return false;name=prompt('اسم المشروع:',entry.name);if(name===null)return false;
+ if(name===undefined){if(typeof prompt==='undefined')return false;name=prompt(isDraftProject(entry)?'هتسمي المشروع إيه؟':'اسم المشروع:',isDraftProject(entry)?'':entry.name);if(name===null)return false;
   client=prompt('اسم العميل (اختياري):',entry.client||'');if(client===null)client=entry.client}
  name=cleanText(name||'');if(!name){alert('اكتب اسمًا للمشروع.');return false}
  const before={projects:cloneJSON(projects),project:cloneJSON(project)};
- entry.name=name;entry.client=cleanText(client??entry.client??'');entry.updated=new Date().toISOString();
+ entry.name=name;entry.draft=false;entry.client=cleanText(client??entry.client??'');entry.updated=new Date().toISOString();
  if(entry.project){entry.project.name=name;entry.project.client=entry.client}
  if(id===currentProjectId){project.name=name;project.client=entry.client}
  if(!persist()){projects=before.projects;project=before.project;return false}
@@ -1239,7 +1246,7 @@ function deleteProject(id){
  if(wasCurrent){
   if(projects.length){const next=projects.slice().sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))[0];
    currentProjectId=next.id;project=cloneJSON(next.project)||{};boq=cloneJSON(next.boq)||[];pricing=cloneJSON(next.pricing)||{overhead:0,contingency:0,profit:0,tax:0};sanitizeState()}
-  else{const now=new Date().toISOString();const blank={id:newProjectId(),name:'مشروع جديد',client:'',created:now,updated:now,project:{name:'مشروع جديد',client:'',date:now.slice(0,10)},boq:[],pricing:{overhead:0,contingency:0,profit:0,tax:0}};
+  else{const now=new Date().toISOString();const blank={id:newProjectId(),name:DRAFT_PROJECT_NAME,client:'',draft:true,created:now,updated:now,project:{name:'',client:'',date:now.slice(0,10)},boq:[],pricing:{overhead:0,contingency:0,profit:0,tax:0}};
    projects=[blank];currentProjectId=blank.id;project=cloneJSON(blank.project);boq=[];pricing=cloneJSON(blank.pricing)}
   currentResult=null;lastDeleted=null;editingBOQId=null;
  }
@@ -1253,19 +1260,49 @@ function filterProjects(){
  const c=$('projectCount');if(c)c.textContent=q?('نتائج البحث: '+shown+' من '+(projects||[]).length+' مشروع'):(projects||[]).length+' مشروع محفوظ على هذا الجهاز';
  const none=$('projectNoResults');if(none)none.style.display=shown?'none':'block';
 }
-function createProjectFromForm(){
- const name=cleanText($('newProjectName')?.value||''),client=cleanText($('newProjectClient')?.value||'');
- if(!name){alert('اكتب اسم المشروع الجديد أولًا.');$('newProjectName')?.focus();return}
- if(createProject(name,client))go('project');
+function createProjectFromForm(){return newProject()}
+// Save is where naming happens: unnamed draft asks «هتسمي المشروع إيه؟» only now.
+function saveCurrentProject(name,client){
+ syncCurrentProjectEntry();
+ const entry=currentProjectEntry();if(!entry)return false;
+ if(isDraftProject(entry)||name!==undefined){
+  if(name===undefined){
+   if(typeof prompt==='undefined')return false;
+   name=prompt('هتسمي المشروع إيه؟');if(name===null)return false;
+   if(!cleanText(name)){alert('اكتب اسمًا للمشروع عشان يتحفظ باسمه. المسودة لسه محفوظة بدون اسم ومش هتضيع.');return false}
+   client=prompt('اسم العميل (اختياري):','');if(client===null)client='';
+  }
+  name=cleanText(name||'');if(!name){alert('اكتب اسمًا للمشروع عشان يتحفظ باسمه.');return false}
+  const before={projects:cloneJSON(projects),project:cloneJSON(project)};
+  entry.name=name;entry.draft=false;entry.client=cleanText(client??entry.client??'');entry.updated=new Date().toISOString();
+  project.name=name;project.client=entry.client;
+  if(entry.project){entry.project.name=name;entry.project.client=entry.client}
+  if(!persist()){projects=before.projects;project=before.project;return false}
+  alert('اتحفظ المشروع «'+name+'»'+(entry.client?' للعميل '+entry.client:'')+'. هتلاقيه في «مشاريعي» وتقدر تبحث عنه باسمه.');
+ }else{
+  if(!persist())return false;
+  alert('اتحفظ «'+entry.name+'».');
+ }
+ if(page==='projects')projectsPage();else if(page==='home')home();else if(page==='boq')boqPage();
+ return true;
+}
+function saveProjectById(id){
+ if(id===currentProjectId)return saveCurrentProject();
+ const entry=(projects||[]).find(e=>e.id===id);if(!entry)return false;
+ if(isDraftProject(entry))return renameProject(id); // asks «هتسمي المشروع إيه؟»
+ if(!persist())return false;
+ alert('اتحفظ «'+entry.name+'».');
+ if(page==='projects')projectsPage();
+ return true;
 }
 function projectsPage(){
  syncCurrentProjectEntry();
  const list=(projects||[]).slice().sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
- $('content').innerHTML=`<div class="page-head"><div><h2>مشاريعي</h2><div class="sub">كل مشروع محفوظ لوحده على هذا الجهاز. ابحث بالاسم أو اسم العميل، والمشروع الجديد بيبدأ بصفر من غير ما يمسح أي مشروع قديم. مكتبة الأسعار والماركات مشتركة بين الكل.</div></div><button class="btn primary" onclick="newProject()">+ مشروع جديد</button></div>
- <section class="panel"><h3>بدء مشروع جديد (يبدأ بصفر)</h3><div class="grid">${field('newProjectName','اسم المشروع الجديد','','','text')}${field('newProjectClient','اسم العميل (اختياري)','','','text')}</div><div class="actions"><button class="btn primary" onclick="createProjectFromForm()">بدء المشروع الجديد</button></div></section>
+ $('content').innerHTML=`<div class="page-head"><div><h2>مشاريعي</h2><div class="sub">كل مشروع محفوظ لوحده على هذا الجهاز. ابحث بالاسم أو اسم العميل. دوس «مشروع جديد» فكل حاجة تتصفر على طول من غير سؤال عن الاسم، اشتغل وحط بياناتك، وفي الآخر «💾 حفظ المشروع» هيسألك هتسميه إيه. مكتبة الأسعار والماركات مشتركة بين الكل.</div></div><button class="btn primary" onclick="newProject()">+ مشروع جديد</button></div>
+ <section class="panel"><h3>بدء مشروع جديد (يتصفر على طول)</h3><div class="sub">من غير اسم في الأول: مقايسة فاضية وإجمالي صفر وبيانات فاضية، ومشروعك السابق محفوظ زي ما هو. التسمية عند الحفظ في الآخر بس.</div><div class="actions"><button class="btn primary" onclick="newProject()">+ مشروع جديد يبدأ بصفر</button><button class="btn primary" onclick="saveCurrentProject()">💾 حفظ المشروع الحالي</button></div></section>
  <section class="panel"><h3>البحث في المشاريع</h3><input id="projectSearch" class="project-search" type="search" aria-label="بحث في المشاريع بالاسم أو العميل" placeholder="ابحث باسم المشروع أو العميل…" oninput="filterProjects()">
  <div class="sub" id="projectCount">${list.length} مشروع محفوظ على هذا الجهاز</div>
- <div class="project-grid" id="projectGrid">${list.map(e=>{const cur=e.id===currentProjectId;const items=Array.isArray(e.boq)?e.boq.length:0;return `<article class="project-card${cur?' current':''}" data-id="${esc(e.id)}">${cur?'<span class="current-badge">المشروع الحالي</span>':''}<h4>${esc(e.name)}</h4><div class="project-meta">${e.client?'العميل: '+esc(e.client)+'<br>':''}آخر تعديل: ${esc(fmtDate(e.updated))}<br>بنود المقايسة: ${num(items)} بند<br>الإجمالي: <b>${money(boqTotalOf(e.boq))}</b></div><div class="actions"><button class="btn ${cur?'ghost':'primary'}" onclick="openProject('${esc(e.id)}')">${cur?'فتح المشروع الحالي':'فتح المشروع'}</button><button class="btn ghost" onclick="renameProject('${esc(e.id)}')">إعادة تسمية</button><button class="btn ghost" onclick="duplicateProject('${esc(e.id)}')">نسخ</button><button class="btn danger" onclick="deleteProject('${esc(e.id)}')">حذف</button></div></article>`}).join('')}</div>
+ <div class="project-grid" id="projectGrid">${list.map(e=>{const cur=e.id===currentProjectId;const items=Array.isArray(e.boq)?e.boq.length:0;const draft=isDraftProject(e);return `<article class="project-card${cur?' current':''}" data-id="${esc(e.id)}">${cur?'<span class="current-badge">المشروع الحالي</span>':''}${draft?'<span class="current-badge">مسودة بدون اسم</span>':''}<h4>${esc(projectDisplayName(e))}</h4><div class="project-meta">${e.client?'العميل: '+esc(e.client)+'<br>':''}آخر تعديل: ${esc(fmtDate(e.updated))}<br>بنود المقايسة: ${num(items)} بند<br>الإجمالي: <b>${money(boqTotalOf(e.boq))}</b></div><div class="actions"><button class="btn ${cur?'ghost':'primary'}" onclick="openProject('${esc(e.id)}')">${cur?'فتح المشروع الحالي':'فتح المشروع'}</button>${draft?`<button class="btn primary" onclick="saveProjectById('${esc(e.id)}')">💾 حفظ وتسمية</button>`:`<button class="btn ghost" onclick="saveProjectById('${esc(e.id)}')">💾 حفظ المشروع</button><button class="btn ghost" onclick="renameProject('${esc(e.id)}')">إعادة تسمية</button>`}<button class="btn ghost" onclick="duplicateProject('${esc(e.id)}')">نسخ</button><button class="btn danger" onclick="deleteProject('${esc(e.id)}')">حذف</button></div></article>`}).join('')}</div>
  <div class="notice" id="projectNoResults" style="display:none">لا توجد مشاريع مطابقة لبحثك. جرّب كلمة أقصر أو امسح البحث.</div></section>`;
 }
 
@@ -1379,13 +1416,10 @@ function confirmImport(){if(!pendingImport)return;const data=pendingImport.data;
  pendingImport=null;lastDeleted=null;editingBOQId=null;currentResult=null;const el=document.getElementById('importPreview');if(el)el.remove();meta.lastImportAt=new Date().toISOString();saveMeta();if(persist()){alert('تم استيراد النسخة الاحتياطية بنجاح.');go('home')}else{project=before.project;prices=before.prices;boq=before.boq;pricing=before.pricing;projects=before.projects;currentProjectId=before.currentProjectId;go('home')}}
 function importBackup(input){const file=input.files&&input.files[0];if(!file)return;if(file.size>5*1024*1024){alert('ملف النسخة الاحتياطية أكبر من 5 ميجابايت، وهذا غير معتاد لنسخة KREVORA. اختر الملف الصحيح.');input.value='';return}const reader=new FileReader();reader.onload=()=>{try{parseImportText(reader.result);showImportPreview()}catch(e){pendingImport=null;alert('تعذر الاستيراد: '+e.message)}finally{input.value=''}};reader.onerror=()=>{alert('تعذر قراءة الملف من الجهاز. جرّب اختيار الملف مرة أخرى.');input.value=''};reader.readAsText(file)}
 function newProject(name,client){
- if(name===undefined){
-  if(typeof prompt!=='undefined'){name=prompt('اسم المشروع الجديد:');if(name===null)return null;if(!cleanText(name)){alert('اكتب اسمًا للمشروع الجديد.');return null}
-   client=prompt('اسم العميل (اختياري):');if(client===null)client=''}
-  else name='مشروع جديد';
- }
- const id=createProject(name,client||'');
- if(id){alert('بدأ مشروع «'+cleanText(name)+'» من الصفر: مقايسة فاضية وإجمالي صفر. مشروعك السابق محفوظ في «مشاريعي» ومكتبة الأسعار كما هي.');go('project')}
+ // Mohamed's flow: press «مشروع جديد» -> everything zeroes immediately, NO name
+ // question first. He enters his data, and naming happens only at 💾 حفظ المشروع.
+ const id=createProject(name||'',client||'');
+ if(id)go('home');
  return id;
 }
 function clearBOQ(){if(!boq.length)return;if(!confirm('حذف كل بنود المقايسة الحالية؟ يمكنك التراجع بعد الحذف.'))return;const old=boq;lastDeleted={items:boq.slice(),index:0};boq=[];if(persist())boqPage();else{boq=old;lastDeleted=null;boqPage()}}
