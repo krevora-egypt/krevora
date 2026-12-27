@@ -1,4 +1,4 @@
-const CACHE='krevora-v15-18';
+const CACHE='krevora-v15-19';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./design-images.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

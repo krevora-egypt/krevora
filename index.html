@@ -573,9 +573,50 @@ function designPreviewSVG(sty){
  <circle cx="200" cy="30" r="10" fill="${pop}"/><line x1="200" y1="0" x2="200" y2="20" stroke="${pop}" stroke-width="2"/>
  </svg>`;
 }
-let designImagesLoading=false;
-function applyDesignLiveImage(){try{const img=$('designLiveImg');if(!img)return false;const src=(typeof window!=='undefined'&&window.KREVORA_DESIGN_IMAGES)?window.KREVORA_DESIGN_IMAGES[designState.space]:null;if(src){img.src=src;const ph=$('designLivePlaceholder');if(ph)ph.style.display='none';img.style.display='block';return true}return false}catch(e){return false}}
-function ensureDesignImages(){if(applyDesignLiveImage())return;if(designImagesLoading)return;try{if(typeof document==='undefined'||!document.createElement||!document.head||!document.head.appendChild)return;designImagesLoading=true;const sc=document.createElement('script');sc.src='design-images.js';sc.async=true;sc.onload=function(){designImagesLoading=false;applyDesignLiveImage()};sc.onerror=function(){designImagesLoading=false;const ph=$('designLivePlaceholder');if(ph)ph.textContent='الصورة التوضيحية لم تُحمّل بعد — اتصل بالإنترنت مرة واحدة ثم افتح قسم التصميم من جديد.'};document.head.appendChild(sc)}catch(e){designImagesLoading=false}}
+let designImagesLoading={};
+function designImageFile(style){return style==='classic'?'design-images.js':'design-images-'+style+'.js'}
+function designImageSrc(space,style){
+ try{
+  if(typeof window==='undefined')return null;
+  if(style!=='classic'&&window.KREVORA_DESIGN_IMAGES_STYLE&&window.KREVORA_DESIGN_IMAGES_STYLE[style]&&window.KREVORA_DESIGN_IMAGES_STYLE[style][space])return{src:window.KREVORA_DESIGN_IMAGES_STYLE[style][space],fallback:false};
+  if(style==='classic'&&window.KREVORA_DESIGN_IMAGES&&window.KREVORA_DESIGN_IMAGES[space])return{src:window.KREVORA_DESIGN_IMAGES[space],fallback:false};
+  return null;
+ }catch(e){return null}
+}
+function applyDesignLiveImage(){
+ try{
+  const img=$('designLiveImg');if(!img)return false;
+  const style=designStyles[designState.style]?designState.style:'classic';
+  img.dataset.space=designState.space;img.dataset.style=style;
+  img.alt='صورة توضيحية حية — '+designSpaces[designState.space]+' بستايل '+designStyles[style].name;
+  const cap=$('designLiveCaption');
+  const hit=designImageSrc(designState.space,style);
+  if(hit){
+   img.src=hit.src;img.style.display='block';img.style.opacity='1';
+   const ph=$('designLivePlaceholder');if(ph)ph.style.display='none';
+   if(cap)cap.textContent='دي صورة حية توضيحية لشكل '+designSpaces[designState.space]+' بستايل '+designStyles[style].name+' — غيّر الستايل فوق والصورة نفسها هتتغير قدامك بألوانها وشكلها.';
+   return true;
+  }
+  // Style file not loaded yet (or missing): show loading placeholder, keep any previous image dimmed.
+  const ph=$('designLivePlaceholder');
+  if(ph){ph.style.display='block';ph.textContent='جاري تحميل صورة ستايل '+designStyles[style].name+'…'}
+  if(img.src)img.style.opacity='0.35';
+  return false;
+ }catch(e){return false}
+}
+function ensureDesignImages(){
+ if(applyDesignLiveImage())return;
+ const style=designStyles[designState.style]?designState.style:'classic';
+ if(designImagesLoading[style])return;
+ try{
+  if(typeof document==='undefined'||!document.createElement||!document.head||!document.head.appendChild)return;
+  designImagesLoading[style]=true;
+  const sc=document.createElement('script');sc.src=designImageFile(style);sc.async=true;
+  sc.onload=function(){designImagesLoading[style]=false;applyDesignLiveImage()};
+  sc.onerror=function(){designImagesLoading[style]=false;const ph=$('designLivePlaceholder');if(ph){ph.style.display='block';ph.textContent='صورة الستايل ده لم تُحمّل بعد — اتصل بالإنترنت مرة واحدة ثم اختر الستايل من جديد.'}};
+  document.head.appendChild(sc);
+ }catch(e){designImagesLoading[style]=false}
+}
 function designPage(){
  if(designState.space==='bedroom')designState.space='master';
  if(!designSpaceInfo[designState.space])designState.space='reception';
@@ -590,12 +631,11 @@ function designPage(){
  <input type="hidden" id="designSpace" value="${st.space}">
  ${designSpaceCardsHTML(st.space)}
  <div class="notice">المكان المختار دلوقتي: <b>${esc(designSpaces[st.space])}</b> <span dir="ltr">(${esc(designSpaceInfo[st.space].en)})</span> — ${esc(designSpaceInfo[st.space].desc)}</div>
- <h3>٢) صورة توضيحية حية للستايل</h3>
- <div class="live-example" id="designLiveExample"><span id="designLivePlaceholder">جاري تحميل الصورة التوضيحية الحية…</span><img id="designLiveImg" data-space="${st.space}" style="display:none" alt="صورة توضيحية حية — ${esc(designSpaces[st.space])} بستايل كلاسيك هادي" loading="lazy"></div>
- <div class="sub">${st.style==='classic'?'دي صورة حية توضيحية لشكل '+esc(designSpaces[st.space])+' بستايل كلاسيك هادي، توريها للعميل على طول من غير نسخ ولا برامج تانية.':'الصورة دي مثال حي بستايل كلاسيك هادي؛ اختيارك «'+esc(sty.name)+'» بيغيّر اتجاه الألوان والخامات تحت، والصورة للتوضيح العام لشكل المكان.'}</div>
- <h3>٣) الستايل</h3>
+ <h3>٢) الستايل — الصورة نفسها هتتغير معاك</h3>
  <input type="hidden" id="designStyle" value="${st.style}">
  <div class="style-chips" role="radiogroup" aria-label="اختيار الستايل">${Object.entries(designStyles).map(([k,v])=>`<button type="button" class="style-chip${k===st.style?' selected':''}" role="radio" aria-checked="${k===st.style}" data-style="${k}" onclick="selectDesignStyle('${k}')">${esc(v.name)}</button>`).join('')}</div>
+ <div class="live-example" id="designLiveExample"><span id="designLivePlaceholder">جاري تحميل الصورة التوضيحية الحية…</span><img id="designLiveImg" data-space="${st.space}" data-style="${st.style}" style="display:none" alt="صورة توضيحية حية — ${esc(designSpaces[st.space])} بستايل ${esc(sty.name)}" loading="lazy"></div>
+ <div class="sub" id="designLiveCaption">دي صورة حية توضيحية لشكل ${esc(designSpaces[st.space])} بستايل ${esc(sty.name)} — غيّر الستايل فوق والصورة نفسها هتتغير قدامك بألوانها وشكلها.</div>
  <div class="style-card"><b>${esc(sty.name)}</b><div class="sub">${esc(sty.desc)}</div>
  <div class="sub"><b>نصيحة للمكان:</b> ${esc(designSpaceTips[st.space]||'')}</div>
  <div class="swatches">${sty.palette.map(c=>`<div class="swatch"><div class="chip" style="background:${c.hex}"></div><div class="sw-name"><b>${esc(c.n)}</b><br>${esc(c.paint)}</div></div>`).join('')}</div>
