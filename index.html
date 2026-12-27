@@ -57,7 +57,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 9px;
 .modal td:last-child{color:var(--txt);font-weight:400}.modal .actions{position:sticky;bottom:-20px;background:var(--panel);padding:12px 0 6px;margin-top:8px}.modal{background:var(--panel);border:1px solid var(--gold);border-radius:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:20px;line-height:1.9}
 .lib-tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:12px}
 .lib-tools input,.lib-tools select{width:100%;background:#101318;border:1px solid #3b414b;color:var(--txt);padding:11px;border-radius:8px}
-td input{min-height:44px;width:100%;background:#101318;border:1px solid #3b414b;color:var(--txt);padding:8px;border-radius:7px}
+td input,td select{min-height:44px;width:100%;min-width:0;background:#101318;border:1px solid #3b414b;color:var(--txt);padding:8px;border-radius:7px}.brand-cell{display:flex;flex-direction:column;gap:6px;min-width:0}
 .row-actions{display:flex;gap:6px;flex-wrap:wrap}.row-actions .btn{padding:7px 10px;font-size:12px}
 .net-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-left:6px}
 .net-dot.off{background:var(--red)}
@@ -70,7 +70,7 @@ table.rtable td,table.rtable th{display:flex;align-items:center;justify-content:
 table.rtable td::before,table.rtable th[data-label]::before{content:attr(data-label);color:var(--gold2);font-weight:600;font-size:12px;text-align:right;flex:none}
 table.rtable td.cell-main{flex-direction:column;align-items:stretch;text-align:right;font-size:14px}
 table.rtable td.cell-main::before{margin-bottom:2px}
-table.rtable td input{flex:1;max-width:62%}table.rtable .pill{align-self:flex-start}table.rtable .total-val{justify-content:flex-end;font-weight:700;color:var(--gold2)}
+table.rtable td input,table.rtable td select{flex:1;max-width:62%;min-width:0}table.rtable td .brand-cell{flex:1;max-width:62%;min-width:0}table.rtable td .brand-cell input,table.rtable td .brand-cell select{flex:none;max-width:100%;width:100%}table.rtable .pill{align-self:flex-start}table.rtable .total-val{justify-content:flex-end;font-weight:700;color:var(--gold2)}
 table.rtable .row-actions{justify-content:flex-start}
 table.kv-table{min-width:0}table.kv-table td:last-child{text-align:left;font-weight:600;color:var(--gold2)}
 .total{font-size:20px;line-height:1.5;text-align:right}}
@@ -259,10 +259,10 @@ alumAccessory:['عجل ومقابض وأقفال'],
 decorMaterial:['WPC','بديل رخام PVC','تجليد خشب']};
 function brandCellHTML(k,label){
 const opts=brandOptions[k];const stored=prices['_brand_'+k]||'';
-if(!opts)return `<input aria-label="ماركة أو مصنع ${esc(label)}" id="brand_${k}" value="${esc(stored)}" placeholder="الماركة / المصنع">`;
+if(!opts)return `<div class="brand-cell"><input aria-label="ماركة أو مصنع ${esc(label)}" id="brand_${k}" value="${esc(stored)}" placeholder="الماركة / المصنع"></div>`;
 const isCustom=!!stored&&!opts.includes(stored);
 const sel=isCustom?'__custom':stored;
-return `<select aria-label="اختر ماركة أو نوع ${esc(label)}" id="brandSel_${k}" onchange="brandChoice('${k}')"><option value=""${sel===''?' selected':''}>اختر الماركة / النوع</option>${opts.map(o=>`<option value="${esc(o)}"${sel===o?' selected':''}>${esc(o)}</option>`).join('')}<option value="__custom"${isCustom?' selected':''}>أخرى (اكتب بنفسك)</option></select><input aria-label="ماركة مخصصة ${esc(label)}" id="brand_${k}" value="${esc(isCustom?stored:'')}" placeholder="اكتب الماركة / المصنع"${isCustom?'':' style="display:none"'}>`;
+return `<div class="brand-cell"><select aria-label="اختر ماركة أو نوع ${esc(label)}" id="brandSel_${k}" onchange="brandChoice('${k}')"><option value=""${sel===''?' selected':''}>اختر الماركة / النوع</option>${opts.map(o=>`<option value="${esc(o)}"${sel===o?' selected':''}>${esc(o)}</option>`).join('')}<option value="__custom"${isCustom?' selected':''}>أخرى (اكتب بنفسك)</option></select><input aria-label="ماركة مخصصة ${esc(label)}" id="brand_${k}" value="${esc(isCustom?stored:'')}" placeholder="اكتب الماركة / المصنع"${isCustom?'':' style="display:none"'}></div>`;
 }
 function brandChoice(k){const sel=$('brandSel_'+k),inp=$('brand_'+k);if(!sel||!inp)return;const custom=sel.value==='__custom';inp.style.display=custom?'':'none';if(custom)inp.focus()}
 function brandValue(k){const sel=$('brandSel_'+k);if(!sel)return cleanText(($('brand_'+k)||{}).value||'');if(sel.value==='__custom')return cleanText(($('brand_'+k)||{}).value||'');return cleanText(sel.value)}
