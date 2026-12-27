@@ -85,6 +85,17 @@ table.rtable{display:table;width:100%}table.rtable thead{display:table-header-gr
 .design-photo{max-width:100%;border-radius:12px;border:1px solid var(--line);display:block;margin-top:10px}
 .style-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#101318}
 .lib-summary{margin-bottom:12px}
+.space-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.space-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:132px;padding:12px 8px 10px;border:1px solid var(--line);border-radius:14px;background:#101318;color:var(--text);cursor:pointer;text-align:center;font-family:inherit}
+.space-card svg{width:72px;height:50px;flex:none}
+.space-card b{font-size:16px;line-height:1.4}
+.space-card .space-en{font-size:11px;color:var(--muted);letter-spacing:.4px;direction:ltr}
+.space-card .space-desc{font-size:12px;line-height:1.6;color:var(--muted)}
+.space-card.selected{border:2px solid var(--gold,#c8a45b);background:#1a1710;box-shadow:0 0 0 1px var(--gold,#c8a45b) inset}
+.space-card .space-check{display:none;position:absolute;top:8px;inset-inline-end:8px;width:26px;height:26px;border-radius:50%;background:var(--gold,#c8a45b);color:#141414;font-weight:700;line-height:26px;font-size:15px}
+.space-card.selected .space-check{display:block}
+@media(min-width:700px){.space-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style></head>
 <body>
 <div class="app">
@@ -279,7 +290,21 @@ function brandValue(k){const sel=$('brandSel_'+k);if(!sel)return cleanText(($('b
 // ===== Design & styles section =====
 // Style suggestions with company/brand names. Paint color names/codes are EXAMPLES
 // to verify at the dealer (tinting varies), never a specification imposed on the user.
-const designSpaces={reception:'ريسبشن',bedroom:'أوضة نوم',bathroom:'حمام',kitchen:'مطبخ',entrance:'مدخل وباب خارجي',facade:'واجهة فيلا / عمارة'};
+const designSpaces={entry:'مدخل الشقة / الفيلا',reception:'ريسبشن',living:'صالة معيشة',guest:'غرفة ضيوف',master:'غرفة نوم رئيسية',kids:'غرفة أطفال',dining:'غرفة سفرة',bathroom:'حمام',kitchen:'مطبخ',balcony:'بلكونة / تراس',entrance:'باب خارجي',facade:'واجهة فيلا / عمارة',bedroom:'غرفة نوم رئيسية'};
+const designSpaceOrder=['entry','reception','living','guest','master','kids','dining','bathroom','kitchen','balcony','entrance','facade'];
+const designSpaceInfo={
+entry:{en:'Entry',desc:'أول ما تدخل الشقة أو الفيلا: الاستقبال الأول والكونسول والمراية.'},
+reception:{en:'Reception',desc:'استقبال الضيوف الرسمي: كنب وكراسي ونجفة، مش قعدة كل يوم.'},
+living:{en:'Living Room',desc:'صالة قعدة العيلة اليومية: كنبة مريحة وتلفزيون وقعدة طويلة.'},
+guest:{en:'Guest Bedroom',desc:'أوضة نوم للضيوف اللي يباتوا: سرير ودولاب صغير.'},
+master:{en:'Master Bedroom',desc:'أوضة نوم أصحاب البيت الرئيسية: سرير كبير ودولاب وتسريحة.'},
+kids:{en:'Kids Room',desc:'أوضة نوم الأولاد: سراير ومكتب مذاكرة وألوان مبهجة آمنة.'},
+dining:{en:'Dining Room',desc:'مكان الأكل الرسمي: ترابيزة سفرة وكراسي ونجفة فوقها.'},
+bathroom:{en:'Bathroom',desc:'حمام: دش أو بانيو وحوض وقاعدة ومراية.'},
+kitchen:{en:'Kitchen',desc:'مطبخ: وحدات سفلية وعلوية وحوض وبوتاجاز.'},
+balcony:{en:'Balcony / Terrace',desc:'بلكونة أو تراس مفتوح: قعدة خارجية وزرع وإضاءة هادية.'},
+entrance:{en:'Exterior Door',desc:'الباب الخارجي نفسه وشكله من بره: مصفح أو خشب وإضاءة مدخل.'},
+facade:{en:'Facade',desc:'واجهة الفيلا أو العمارة من الشارع: دهانات وحجر وإضاءة ليلية.'}};
 const designStyles={
 classic:{name:'كلاسيك هادي',desc:'ألوان دافئة هادية وبانوهات حوائط ونجف كلاسيك، شكل شيك ومريح يدوم.',
  palette:[{n:'عاجي دافئ',hex:'#EFE6D8',paint:'مثال: جوتن Jotun — لون عاجي/أوف وايت (تأكد من الكود عند الوكيل)'},{n:'بيج رملي',hex:'#D8C3A5',paint:'مثال: سكيب Scib — بيج دافئ'},{n:'ذهبي مطفي للمسات',hex:'#B08D57',paint:'إكسسوارات وإطارات ذهبي مطفي'}],
@@ -295,12 +320,47 @@ natural:{name:'بسيط طبيعي',desc:'ألوان ترابية وخامات �
  flooring:'باركيه بلوط فاتح أو سيراميك الجوهرة مظهر خشب',lighting:'إضاءة طبيعية أكبر + وحدات خشب وخيزران',furniture:'أثاث خشب طبيعي وكتان ونباتات داخلية وستائر كتان خفيفة'}
 };
 const designSpaceTips={
+entry:'كونسول ومراية كبيرة وإضاءة دافئة، أرضية بورسلين كليوباترا / الجوهرة تتحمل الدخول، ودهان فاتح يوسّع المكان.',
 reception:'بانوهات حوائط + سجادة كبيرة تحدد منطقة الجلوس + لوحة أو مراية فوق الكنبة.',
+living:'كنبة مريحة قماش سهل التنظيف، وحدة تلفزيون، إضاءة طبقات، وستائر خفيفة لضوء النهار.',
+guest:'سرير مريح ودولاب صغير وإضاءة جانبية دافئة وستائر تعتيم، ألوان هادية ترحّب بالضيف.',
+master:'حائط خلف السرير مميز (بانوهات أو ورق حائط) وإضاءة جانبية دافئة وستائر تعتيم ودولاب كبير.',
 bedroom:'حائط خلف السرير مميز (بانوهات أو ورق حائط) وإضاءة جانبية دافئة وستائر تعتيم.',
+kids:'دهانات قابلة للغسيل (جوتن / سكيب)، ألوان مبهجة هادية، مكتب مذاكرة وإضاءة قوية آمنة، أرضية سهلة التنظيف.',
+dining:'نجفة فوق ترابيزة السفرة على ارتفاع مناسب، بانوهات أو مراية توسّع المكان، أرضية بورسلين أو باركيه.',
 bathroom:'سيراميك كليوباترا / الجوهرة فاتح، أطقم إيديال ستاندرد / ديورافيت، خلاطات جروهي / إيديال، مراية بإضاءة.',
 kitchen:'وحدات HPL / أكريليك، سطح جرانيت أو كوارتز، إكسسوارات بلوم / هيتيش، إضاءة تحت الوحدات العلوية.',
+balcony:'أرضية سيراميك خارجي مانع للانزلاق (كليوباترا / الجوهرة)، إضاءة هادية مقاومة للرطوبة، زرع وقعدة خفيفة.',
 entrance:'باب خارجي مصفح أو خشب بتشطيب فاخر، إضاءة مدخل دافئة، أرضية بورسلين أو رخام، زرع جانبي.',
 facade:'دهانات واجهات مقاومة للشمس (جوتن / سكيب واجهات)، حجر أو GRC حول الفتحات، إضاءة واجهة ليلية.'};
+
+// Inline SVG space illustrations (gold line art, offline-safe, no external images).
+function designSpaceIcon(key){
+ const g='stroke="#c8a45b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+ const f='fill="#c8a45b"';
+ const art={
+ entry:`<rect x="26" y="6" width="20" height="38" ${g}/><circle cx="41" cy="26" r="1.8" ${f}/><path d="M8 44h56M14 44V30h12v14M14 30h12" ${g}/><circle cx="20" cy="18" r="7" ${g}/>`,
+ reception:`<path d="M10 34V22a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v12M6 34a4 4 0 0 1 8 0v4H6zM48 34a4 4 0 0 1 8 0v4h-8zM14 38h34M16 44v-6M46 44v-6" ${g}/><path d="M31 4v6M24 14l7-4 7 4-2 5H26z" ${g}/>`,
+ living:`<rect x="14" y="6" width="34" height="20" rx="2" ${g}/><path d="M31 26v6M20 34h22M8 44v-6a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v6M8 44h46" ${g}/>`,
+ guest:`<path d="M6 38V20M6 32h50v6M6 38h50M12 44v-6M50 44v-6" ${g}/><rect x="10" y="24" width="14" height="8" rx="3" ${g}/><path d="M56 20v12M50 20h12l-2-6h-8z" ${g}/>`,
+ master:`<path d="M8 40V16a4 4 0 0 1 4-4h38a4 4 0 0 1 4 4v24M8 32h46M8 40h46" ${g}/><rect x="13" y="20" width="14" height="8" rx="3" ${g}/><rect x="35" y="20" width="14" height="8" rx="3" ${g}/><path d="M31 12v20" ${g}/>`,
+ kids:`<path d="M6 40V24M6 34h44v6M6 40h44" ${g}/><rect x="10" y="26" width="12" height="7" rx="3" ${g}/><circle cx="52" cy="14" r="6" ${g}/><path d="M52 20v8M44 44l8-10 8 10" ${g}/>`,
+ dining:`<ellipse cx="31" cy="28" rx="18" ry="5" ${g}/><path d="M31 33v9M20 44h22M31 4v10M23 18l8-4 8 4-2 4H25z" ${g}/><path d="M8 44V30M8 36h7M54 44V30M47 36h7" ${g}/>`,
+ bathroom:`<path d="M12 8v10a6 6 0 0 0 12 0M12 8h8M18 32h26M21 32v12M41 32v12M14 44h34" ${g}/><rect x="44" y="8" width="12" height="16" rx="5" ${g}/><path d="M50 28v6M44 38h12" ${g}/>`,
+ kitchen:`<path d="M6 20h50M6 20v24h50V20M6 32h50M18 20v24M38 20v24" ${g}/><circle cx="27" cy="26" r="3" ${g}/><circle cx="47" cy="26" r="3" ${g}/><path d="M12 10h38v6H12z" ${g}/>`,
+ balcony:`<path d="M6 44h50M10 44V26M20 44V26M31 44V26M42 44V26M52 44V26M6 26h50" ${g}/><circle cx="48" cy="12" r="6" ${g}/><path d="M14 20c0-6 4-9 8-10-1 5-3 9-8 10zM14 20c1-5-2-8-6-9 0 5 2 8 6 9z" ${g}/>`,
+ entrance:`<rect x="20" y="4" width="22" height="40" ${g}/><rect x="25" y="10" width="12" height="12" ${g}/><rect x="25" y="27" width="12" height="12" ${g}/><circle cx="38" cy="24" r="1.8" ${f}/><path d="M8 44h46M12 44V18M50 44V18" ${g}/>`,
+ facade:`<path d="M14 44V16l17-10 17 10v28M8 44h46" ${g}/><rect x="27" y="30" width="8" height="14" ${g}/><rect x="18" y="20" width="7" height="7" ${g}/><rect x="37" y="20" width="7" height="7" ${g}/><path d="M31 6V2" ${g}/>`};
+ return `<svg viewBox="0 0 62 48" role="img" aria-hidden="true" data-space-icon="${key}">${art[key]||art.reception}</svg>`;
+}
+function designSpaceCardsHTML(selected){
+ return '<div class="space-grid" role="radiogroup" aria-label="اختيار المكان">'+designSpaceOrder.map(k=>{
+  const info=designSpaceInfo[k],sel=k===selected;
+  return `<button type="button" class="space-card${sel?' selected':''}" role="radio" aria-checked="${sel}" data-space="${k}" aria-label="${esc(designSpaces[k])} — ${esc(info.desc)}" onclick="selectDesignSpace('${k}')"><span class="space-check">✓</span>${designSpaceIcon(k)}<b>${esc(designSpaces[k])}</b><span class="space-en">${esc(info.en)}</span><span class="space-desc">${esc(info.desc)}</span></button>`;
+ }).join('')+'</div>';
+}
+function selectDesignSpace(k){readDesignInputs();if(designSpaceInfo[k])designState.space=k;designPage()}
+
 let designState={space:'reception',style:'classic',L:5,W:4,H:3,openings:4};
 let designPhotoURL='';
 function designEstimate(L,W,H,openings){
@@ -312,8 +372,8 @@ function designEstimate(L,W,H,openings){
   puttyKg:wall*2*0.8*waste,primerL:wall*1*0.08*waste,topcoatL:wall*2*0.1*waste};
 }
 function designRequestTextFor(st,est){
- const sp=designSpaces[st.space]||st.space,sty=designStyles[st.style]||designStyles.classic;
- return 'عايز تصور تصميم طبيعي وواقعي لـ'+sp+' بستايل '+sty.name+'.\n'+
+ const sp=designSpaces[st.space]||st.space,info=designSpaceInfo[st.space],sty=designStyles[st.style]||designStyles.classic;
+ return 'عايز تصور تصميم طبيعي وواقعي لـ'+sp+(info?' ('+info.en+') — '+info.desc:'')+' بستايل '+sty.name+'.\n'+
  'المقاسات: الطول '+st.L+' م × العرض '+st.W+' م × الارتفاع '+st.H+' م، والفتحات المخصومة '+st.openings+' م².\n'+
  'الألوان المقترحة: '+sty.palette.map(c=>c.n).join('، ')+'.\n'+
  'الأرضية: '+sty.flooring+'.\nالإضاءة: '+sty.lighting+'.\n'+
@@ -372,14 +432,19 @@ function designPreviewSVG(sty){
  </svg>`;
 }
 function designPage(){
+ if(designState.space==='bedroom')designState.space='master';
+ if(!designSpaceInfo[designState.space])designState.space='reception';
  const st=designState,sty=designStyles[st.style]||designStyles.classic;
  const est=designEstimate(st.L,st.W,st.H,st.openings);
  const reqText=designRequestTextFor(st,est);
  const costLines=est?[['putty','معجون',est.puttyKg,'كجم'],['paintPrimer','بطانة / سيلر',est.primerL,'لتر'],['topcoat','دهان نهائي',est.topcoatL,'لتر'],['paintLabor','مصنعية دهان',est.wall,'م²']]:[];
  const designTotal=costLines.reduce((s,[k,,q])=>s+q*(prices[k]||0),0);
- $('content').innerHTML=`<div class="page-head"><div><h2>التصميم والستايلات</h2><div class="sub">اختار المكان والستايل، وشوف اتجاه الألوان والخامات بالمـاركات، واحسب كميات الدهان واربطها بالمقايسة.</div></div><button class="btn" onclick="go('library')">مكتبة الأسعار والموديلات</button></div>
- <section class="panel"><div class="grid">
- ${selectField('designSpace','المكان',Object.entries(designSpaces),'designChanged()')}
+ $('content').innerHTML=`<div class="page-head"><div><h2>التصميم والستايلات</h2><div class="sub">اختار المكان من الصور تحت عشان تختار صح، وبعدها الستايل، وشوف اتجاه الألوان والخامات بالمـاركات، واحسب كميات الدهان واربطها بالمقايسة.</div></div><button class="btn" onclick="go('library')">مكتبة الأسعار والموديلات</button></div>
+ <section class="panel"><h3>١) اختار المكان</h3>
+ <input type="hidden" id="designSpace" value="${st.space}">
+ ${designSpaceCardsHTML(st.space)}
+ <div class="notice">المكان المختار دلوقتي: <b>${esc(designSpaces[st.space])}</b> <span dir="ltr">(${esc(designSpaceInfo[st.space].en)})</span> — ${esc(designSpaceInfo[st.space].desc)}</div>
+ <h3>٢) الستايل والمقاسات</h3><div class="grid">
  ${selectField('designStyle','الستايل',Object.entries(designStyles).map(([k,v])=>[k,v.name]),'designChanged()')}
  ${field('designL','طول المكان',st.L,'م')}${field('designW','عرض المكان',st.W,'م')}${field('designH','ارتفاع السقف',st.H,'م')}${field('designopenings','مساحة الفتحات المخصومة (أبواب وشبابيك)',st.openings,'م²')}
  </div><div class="actions"><button class="btn primary" onclick="designChanged()">احسب وحدّث التصور</button></div>
