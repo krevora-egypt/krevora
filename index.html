@@ -107,6 +107,13 @@ details.design-fold>summary{cursor:pointer;font-weight:700;min-height:44px;displ
 .photo-thumb button{position:absolute;top:4px;inset-inline-end:4px;width:30px;height:30px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer;font-size:15px}
 .plan-list{margin:8px 0;padding-inline-start:20px;line-height:2;font-size:14px}
 .plan-svg{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#101318;margin:10px 0}.plan-svg svg{display:block;width:100%;height:auto}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0}
+.project-card{border:1px solid var(--line);border-radius:14px;background:#101318;padding:14px;min-width:0}
+.project-card.current{border:2px solid var(--gold,#c8a45b);background:#1a1710}
+.project-card h4{margin:0 0 6px;font-size:17px;overflow-wrap:break-word}
+.project-meta{color:var(--muted);font-size:13px;line-height:1.9;overflow-wrap:break-word}
+.current-badge{display:inline-block;background:var(--gold,#c8a45b);color:#141005;font-weight:700;border-radius:999px;padding:2px 10px;font-size:12px;margin-bottom:6px}
+.project-search{width:100%;min-height:48px;font-size:16px}
 
 
 
@@ -118,6 +125,7 @@ details.design-fold>summary{cursor:pointer;font-weight:700;min-height:44px;displ
  <nav class="nav">
   <div class="nav-label">الرئيسية</div>
   <button class="active" data-page="home"><span class="ico">⌂</span>لوحة التحكم</button>
+  <button data-page="projects"><span class="ico">▦</span>مشاريعي</button>
   <button data-page="project"><span class="ico">▤</span>بيانات المشروع</button>
   <div class="nav-label">محركات الحصر والتكلفة</div>
   <button data-page="masonry"><span class="ico">▦</span>المباني والطوب</button>
@@ -177,7 +185,9 @@ let project=safeLoad('kr10_project',{});
 let prices=safeLoad('kr10_prices',{});
 let boq=safeLoad('kr10_boq',[]);
 let pricing=safeLoad('kr11_pricing',{overhead:0,contingency:0,profit:0,tax:0});
-const pageNames={home:'لوحة التحكم',project:'بيانات المشروع',masonry:'المباني والطوب',plaster:'المحارة',plumbing:'السباكة',electric:'الكهرباء',insulation:'العزل',flooring:'الأرضيات',painting:'الدهانات',carpentry:'النجارة والأبواب',kitchen:'المطابخ والأخشاب',aluminum:'الألوميتال والزجاج',decor:'الديكورات والتجليد',design:'التصميم والستايلات',library:'مكتبة الأسعار والموديلات',boq:'المقايسة الموحدة'};
+let projects=safeLoad('kr16_projects',[]);
+let currentProjectId=safeLoad('kr16_current_id','');
+const pageNames={home:'لوحة التحكم',projects:'مشاريعي',project:'بيانات المشروع',masonry:'المباني والطوب',plaster:'المحارة',plumbing:'السباكة',electric:'الكهرباء',insulation:'العزل',flooring:'الأرضيات',painting:'الدهانات',carpentry:'النجارة والأبواب',kitchen:'المطابخ والأخشاب',aluminum:'الألوميتال والزجاج',decor:'الديكورات والتجليد',design:'التصميم والستايلات',library:'مكتبة الأسعار والموديلات',boq:'المقايسة الموحدة'};
 const priceMeta={
 brick:['طوبة','طوبة'],cement:['أسمنت','شيكارة 50 كجم'],sand:['رمل','م³'],masonryLabor:['مصنعية مباني','م²'],
 plasterCement:['أسمنت محارة','شيكارة 50 كجم'],plasterSand:['رمل محارة','م³'],plasterLabor:['مصنعية محارة','م²'],
@@ -194,7 +204,7 @@ decorMaterial:['خامة ديكور/تجليد','م²'],decorLabor:['مصنعي�
 };
 
 const APP_VERSION='15';
-function hasUserData(){return !!(project.name||project.client||boq.length||Object.keys(priceMeta).some(k=>prices[k]>0))}
+function hasUserData(){return !!(project.name||project.client||boq.length||(Array.isArray(projects)&&projects.length>1)||Object.keys(priceMeta).some(k=>prices[k]>0))}
 function backupReminderDue(m,hasData,now){now=now||Date.now();if(!hasData)return false;if(m&&m.snoozeUntil&&now<m.snoozeUntil)return false;const last=m&&m.lastExportAt?Date.parse(m.lastExportAt):0;if(!last)return true;const mod=m&&m.lastModifiedAt?Date.parse(m.lastModifiedAt):0;return (now-last>7*86400000)&&mod>last}
 function saveMeta(){try{localStorage.setItem('kr15_meta',JSON.stringify(meta))}catch(e){}}
 function fmtDate(iso){if(!iso)return 'غير مسجل';const d=new Date(iso);return isNaN(d)?String(iso):d.toLocaleString('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})}
@@ -209,17 +219,18 @@ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',(
 function field(id,label,val,unit='',type='number'){const num=type==='number';const lab=`<label for="${id}">${label}${unit?' ('+unit+')':''}</label>`;if(type==='textarea')return `<div class="field">${lab}<textarea id="${id}" rows="3">${esc(val??'')}</textarea></div>`;return `<div class="field">${lab}<input id="${id}" type="${num?'text':type}" ${num?'inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right"':''} value="${esc(val??'')}"></div>`}
 function selectField(id,label,opts,onchange){return `<div class="field"><label for="${id}">${label}</label><select id="${id}"${onchange?` onchange="${onchange}"`:''}>${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`}
 function panel(title,body){return `<section class="panel"><h3>${title}</h3>${body}</section>`}
-function render(){if(page==='home')home();else if(page==='project')projectPage();else if(page==='design')designPage();else if(page==='library')libraryPage();else if(page==='boq')boqPage();else if(page==='kitchen')kitchenPage();else calcPage(page)}
+function render(){if(page==='home')home();else if(page==='projects')projectsPage();else if(page==='project')projectPage();else if(page==='design')designPage();else if(page==='library')libraryPage();else if(page==='boq')boqPage();else if(page==='kitchen')kitchenPage();else calcPage(page)}
 function home(){
 let total=boq.reduce((s,x)=>s+x.total,0),count=boq.length;
 $('content').innerHTML=`${backupBannerHTML()}<div class="mobile-brand"><h1>KREVORA</h1><p>نظام الحصر والتسعير وإدارة المقايسات</p></div><div class="page-head"><div><h2>أهلاً بك في KREVORA</h2><div class="sub">كل أدوات الحصر والتسعير والمقايسات في مكان واحد.</div></div><button class="btn primary" onclick="go('project')">بيانات المشروع</button></div>
-<div class="stats"><div class="stat"><small>عدد بنود المقايسة</small><strong>${num(count)}</strong></div><div class="stat"><small>إجمالي المقايسة الحالية</small><strong>${money(total)}</strong></div><div class="stat"><small>الخامات المسجلة</small><strong>${Object.keys(priceMeta).filter(k=>prices[k]>0).length}</strong></div><div class="stat"><small>حالة المشروع</small><strong style="font-size:16px">${project.name?'قيد التسعير':'لم يبدأ بعد'}</strong></div></div>
+<div class="stats"><div class="stat"><small>عدد بنود المقايسة</small><strong>${num(count)}</strong></div><div class="stat"><small>إجمالي المشروع الحالي</small><strong>${money(total)}</strong></div><div class="stat"><small>الخامات المسجلة</small><strong>${Object.keys(priceMeta).filter(k=>prices[k]>0).length}</strong></div><div class="stat"><small>المشروع الحالي</small><strong style="font-size:16px">${esc(project.name||currentProjectEntry()?.name||'المشروع الحالي')}</strong></div></div>
+${panel('مشروعك الحالي',`<div class="sub"><b>${esc(project.name||currentProjectEntry()?.name||'المشروع الحالي')}</b>${project.client?' — العميل: '+esc(project.client):''}<br>إجمالي المقايسة: <b>${money(total)}</b> في ${num(count)} بند. كل مشروع محفوظ لوحده، والمشروع الجديد بيبدأ بصفر من غير ما يمسح القديم، ومكتبة الأسعار والماركات مشتركة بين كل المشاريع.</div><div class="actions"><button class="btn primary" onclick="newProject()">+ مشروع جديد يبدأ بصفر</button><button class="btn" onclick="go('projects')">مشاريعي والبحث بالاسم</button><button class="btn ghost" onclick="go('project')">بيانات المشروع الحالي</button></div>`)}
 ${panel('ابدأ من القسم المطلوب',`<div class="module-grid">${[['masonry','▦','المباني والطوب','حساب الطوب والمونة والأسمنت والرمل'],['plaster','▤','المحارة','حساب المونة ومكونات المحارة'],['plumbing','♧','السباكة','المواسير والوصلات والمحابس والنقاط'],['electric','ϟ','الكهرباء','المواسير والأسلاك والعلب والنقاط'],['insulation','◈','العزل','مواد العزل والبرايمر والشبك'],['flooring','▧','الأرضيات','عدد البلاطات واللاصق والفواصل'],['painting','◩','الدهانات','المعجون والبطانة والدهان'],['carpentry','▣','النجارة والأبواب','تسعير الأبواب والنجارة'],['kitchen','▤','المطابخ والأخشاب','وحدات المطبخ والخامات والإكسسوارات'],['aluminum','▥','الألوميتال والزجاج','القطاعات والزجاج والإكسسوارات'],['decor','◇','الديكورات والتجليد','الخامات والمصنعية'],['design','✦','التصميم والستايلات','ستايلات وألوان بالمـاركات وتصور للمكان'],['library','▤','مكتبة الأسعار والموديلات','كل الأسعار والموديلات والماركات في مكان واحد']].map(x=>`<button class="module" onclick="go('${x[0]}')"><span>${x[1]}</span><b>${x[2]}</b><span>${x[3]}</span></button>`).join('')}</div>`)}
 ${panel('المقايسة الموحدة',`<div class="sub">كل بند تضيفه من أي قسم يظهر هنا في إجمالي واحد، ويمكنك طباعته للعميل أو تصديره أو مراجعة ملخصه الداخلي.</div><div class="actions"><button class="btn primary" onclick="go('boq')">فتح المقايسة (${count} بند)</button><button class="btn" onclick="go('library')">فتح مكتبة الأسعار والموديلات</button></div>`)}
 <div class="notice">تنبيه: KREVORA V15 نسخة محلية للاستخدام والاختبار، وليست منصة سحابية. الحفظ على هذا الجهاز والمتصفح فقط، فصدّر نسخة احتياطية بانتظام. الأسعار ومعدلات الاستهلاك مسؤولية المستخدم وتحتاج تحققًا من المورد والرسومات قبل اعتماد أي سعر.</div>`;
 }
 function projectPage(){
-$('content').innerHTML=`<div class="page-head"><div><h2>بيانات المشروع</h2><div class="sub">بيانات رأس المقايسة التي ستظهر في الطباعة للعميل.</div></div></div><section class="panel"><div class="grid">${field('prjName','اسم المشروع',project.name||'','','text')}${field('client','اسم العميل',project.client||'','','text')}${field('location','الموقع',project.location||'','','text')}${field('date','تاريخ المقايسة',project.date||new Date().toISOString().slice(0,10),'','date')}${field('engineer','إعداد / مسؤول التسعير',project.engineer||'','','text')}${field('notes','ملاحظات عامة',project.notes||'','','textarea')}</div><h3 style="margin-top:22px">إعدادات التسعير العامة</h3><div class="sub">تُطبق على البنود عند حسابها فقط، ولا تغيّر بنودًا أُضيفت سابقًا. الربح نسبة على التكلفة قبل الربح، والضريبة تُحسب بعد الربح. اكتب النسبة كما هي: 20 تعني 20٪.</div><div class="grid">${field('overhead','مصاريف غير مباشرة',pricing.overhead,'%')}${field('contingency','احتياطي / مخاطر',pricing.contingency,'%')}${field('profit','الربح على التكلفة',pricing.profit,'%')}${field('tax','الضريبة',pricing.tax||0,'%')}</div><div class="actions"><button class="btn primary" onclick="saveProject()">حفظ بيانات المشروع</button><button class="btn" onclick="go('boq')">عرض المقايسة</button><button class="btn danger" onclick="newProject()">بدء مشروع جديد</button></div></section>
+$('content').innerHTML=`<div class="page-head"><div><h2>بيانات المشروع</h2><div class="sub">بيانات رأس المقايسة التي ستظهر في الطباعة للعميل.</div></div></div><section class="panel"><div class="grid">${field('prjName','اسم المشروع',project.name||'','','text')}${field('client','اسم العميل',project.client||'','','text')}${field('location','الموقع',project.location||'','','text')}${field('date','تاريخ المقايسة',project.date||new Date().toISOString().slice(0,10),'','date')}${field('engineer','إعداد / مسؤول التسعير',project.engineer||'','','text')}${field('notes','ملاحظات عامة',project.notes||'','','textarea')}</div><h3 style="margin-top:22px">إعدادات التسعير العامة</h3><div class="sub">تُطبق على البنود عند حسابها فقط، ولا تغيّر بنودًا أُضيفت سابقًا. الربح نسبة على التكلفة قبل الربح، والضريبة تُحسب بعد الربح. اكتب النسبة كما هي: 20 تعني 20٪.</div><div class="grid">${field('overhead','مصاريف غير مباشرة',pricing.overhead,'%')}${field('contingency','احتياطي / مخاطر',pricing.contingency,'%')}${field('profit','الربح على التكلفة',pricing.profit,'%')}${field('tax','الضريبة',pricing.tax||0,'%')}</div><div class="actions"><button class="btn primary" onclick="saveProject()">حفظ بيانات المشروع</button><button class="btn" onclick="go('boq')">عرض المقايسة</button><button class="btn" onclick="newProject()">+ مشروع جديد يبدأ بصفر</button><button class="btn ghost" onclick="go('projects')">مشاريعي والبحث</button></div></section>
 ${backupBannerHTML()}<section class="panel"><h3>النسخ الاحتياطي</h3><div class="sub">الحفظ الحالي على هذا الجهاز والمتصفح فقط. صدّر نسخة احتياطية بانتظام، خصوصًا قبل تغيير الهاتف أو مسح بيانات المتصفح.<br><b>آخر تصدير:</b> ${esc(fmtDate(meta.lastExportAt))}</div><div class="sub">عند الاستيراد ستظهر معاينة لملخص النسخة أولًا، ولن تُستبدل بياناتك الحالية إلا بعد تأكيدك.</div><div class="actions"><button class="btn primary" onclick="exportBackup()">تصدير نسخة احتياطية JSON</button><label class="btn" style="display:inline-block">استيراد نسخة احتياطية<input type="file" aria-label="اختيار ملف النسخة الاحتياطية" accept="application/json,.json" style="display:none" onchange="importBackup(this)"></label></div></section>`;
 }
 function saveProject(){
@@ -331,7 +342,19 @@ modern:{name:'مودرن شبابي',desc:'خطوط مستقيمة وألوان 
  flooring:'بورسلين رويال / آرت مظهر خرساني أو خشب رمادي',lighting:'سبوتات وإضاءة خطية LED بيضاء دافئة',furniture:'كنب مودرن قماش سهل التنظيف وطاولات معدن وستائر رول'},
 natural:{name:'بسيط طبيعي',desc:'ألوان ترابية وخامات طبيعية وإحساس بالهدوء والوسع.',
  palette:[{n:'أبيض دافئ',hex:'#F7F2E9',paint:'مثال: GLC — أبيض دافئ'},{n:'ترابي فاتح',hex:'#C9A87C',paint:'مثال: كابسي Kapci — ترابي'},{n:'زيتوني هادي',hex:'#7D8471',paint:'لمسات قماش ونباتات'}],
- flooring:'باركيه بلوط فاتح أو سيراميك الجوهرة مظهر خشب',lighting:'إضاءة طبيعية أكبر + وحدات خشب وخيزران',furniture:'أثاث خشب طبيعي وكتان ونباتات داخلية وستائر كتان خفيفة'}
+ flooring:'باركيه بلوط فاتح أو سيراميك الجوهرة مظهر خشب',lighting:'إضاءة طبيعية أكبر + وحدات خشب وخيزران',furniture:'أثاث خشب طبيعي وكتان ونباتات داخلية وستائر كتان خفيفة'},
+hotel:{name:'فندقي فخم',desc:'إحساس فنادق خمس نجوم: خشب جوز غامق ونحاس ورخام ومخمل وإضاءة دافئة درامية.',en:'Hotel Luxury',
+ palette:[{n:'جوز غامق',hex:'#4A3428',paint:'تجليد خشب جوز / قشرة طبيعية — مثال: كونتر بلاي بقشرة جوز'},{n:'بيج فندقي دافئ',hex:'#D9C7AE',paint:'مثال: جوتن Jotun — بيج دافئ (تأكد من الكود عند الوكيل)'},{n:'نحاسي / ذهبي',hex:'#B08D57',paint:'إكسسوارات وإطارات وإضاءة نحاس/ذهبي مطفي'}],
+ flooring:'رخام أو بورسلين كليوباترا / الجوهرة مظهر رخام مع سجادة كبيرة، أو باركيه جوز غامق',lighting:'إضاءة طبقات دافئة 2700K: نجفة مميزة + أباليك + إضاءة مخفية خلف السرير/الكنبة',furniture:'مخمل (Velvet) بألوان عميقة، سرير بهيدبورد مبطن عالي، ستائر تعتيم ثقيلة مع شيفون، طاولات رخام ونحاس'},
+andalusian:{name:'إسلامي أندلسي',desc:'أقواس ومشربيات وزليج ونجف نحاس، ألوان رملية وفيروزية وإحساس بالعراقة والدفء.',en:'Islamic Andalusian',
+ palette:[{n:'رملي دافئ',hex:'#E3D3B8',paint:'مثال: سكيب Scib — رملي/بيج دافئ (تأكد من الكود عند الوكيل)'},{n:'فيروزي أندلسي',hex:'#2E7D7B',paint:'زليج/سيراميك كليوباترا / الجوهرة بدرجات فيروزية في أجزاء مميزة'},{n:'نحاس عتيق',hex:'#A67C44',paint:'نجف وفوانيس وإكسسوارات نحاس مشغول'}],
+ flooring:'سيراميك/بورسلين مزخرف كليوباترا / ليسيكو أو رخام مع سجاد شرقي، وزليج في الحمام والمطبخ',lighting:'فوانيس ونجف نحاس مشغول بإضاءة دافئة + إضاءة مخفية تبرز الأقواس والمشربيات',furniture:'خشب محفور ومشربيات، كنب بأقمشة شرقية هادية، ستائر ثقيلة مطرزة خفيف، طاولات نحاس/صدف'},
+french:{name:'فرنسي كلاسيك',desc:'رقة باريسية: باستيل ناعم وبانوهات مزخرفة وباركيه شيفرون ونجفة كريستال أنيقة.',en:'French Classic',
+ palette:[{n:'عاجي وردي ناعم',hex:'#F3E6DC',paint:'مثال: جوتن Jotun — أوف وايت مائل للوردي (تأكد من الكود عند الوكيل)'},{n:'أزرق باستيل',hex:'#B9CBD6',paint:'مثال: GLC — أزرق باستيل لحائط مميز أو أثاث'},{n:'ذهبي شامبين',hex:'#C6A15B',paint:'إطارات ومرايات وإكسسوارات ذهبي شامبين'}],
+ flooring:'باركيه شيفرون (Herringbone) خشب فاتح أو بورسلين رويال / آرت مظهر باركيه',lighting:'نجفة كريستال أنيقة + أباليك كلاسيك وإضاءة دافئة ناعمة',furniture:'كراسي منحنية فرنسية، كنب كتان فاتح، مراية كبيرة بإطار مزخرف، ستائر شيفون طويلة مع ثقيلة باستيل'},
+industrial:{name:'صناعي مودرن',desc:'خرسانة ومعدن أسود وطوب مكشوف وجلد وإضاءة إديسون، شكل شبابي جريء ومختلف.',en:'Industrial',
+ palette:[{n:'رمادي خرساني',hex:'#8A8D90',paint:'مثال: سكيب Scib / GLC — رمادي خرساني، أو دهان تأثير خرسانة (تأكد من الكود عند الوكيل)'},{n:'أسود مطفي',hex:'#232527',paint:'معدن وإطارات وإكسسوارات أسود مطفي'},{n:'طوبي / جلد بني',hex:'#9A5B43',paint:'حائط طوب مكشوف واحد + جلد بني في الأثاث'}],
+ flooring:'بورسلين كليوباترا / الجوهرة مظهر خرسانة أو خشب معاد تدويره، وسجادة بسيطة',lighting:'وحدات إديسون مكشوفة + سبوتات سوداء وإضاءة خطية، درجات دافئة',furniture:'جلد بني/أسود، طاولات خشب ومعدن أسود، رفوف معدن مفتوحة، ستائر رول رمادية'}
 };
 const designSpaceTips={
 entry:'كونسول ومراية كبيرة وإضاءة دافئة، أرضية بورسلين كليوباترا / الجوهرة تتحمل الدخول، ودهان فاتح يوسّع المكان.',
@@ -1104,6 +1127,148 @@ function downloadCSV(name,rows){let csv='\ufeff'+rows.map(r=>r.map(csvCell).join
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function safeLoad(key,fallback){try{const raw=localStorage.getItem(key);if(raw===null)return structuredClone(fallback);const val=JSON.parse(raw);return val??structuredClone(fallback)}catch(e){console.warn('KREVORA: بيانات محفوظة تالفة في',key,e);return structuredClone(fallback)}}
+// ===== Multi-project (local) =====
+// kr16_projects holds every saved project; kr10_project/kr10_boq/kr11_pricing
+// remain a working mirror of the CURRENT project for backup/import compatibility.
+// Library prices/brands (kr10_prices) are shared across all projects.
+function cloneJSON(v){try{return JSON.parse(JSON.stringify(v??null))}catch(e){return null}}
+function newProjectId(){return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function boqTotalOf(items){return (Array.isArray(items)?items:[]).reduce((s,x)=>s+(Number.isFinite(parseNum(x&&x.total))?parseNum(x.total):0),0)}
+function sanitizeProjects(list){
+ if(!Array.isArray(list))return[];
+ const seen=new Set(),out=[];
+ for(const e of list){
+  if(!e||typeof e!=='object'||Array.isArray(e))continue;
+  let id=String(e.id||'').replace(/[^A-Za-z0-9_-]/g,'');if(!id||seen.has(id))id=newProjectId();seen.add(id);
+  const pr=(e.project&&typeof e.project==='object'&&!Array.isArray(e.project))?cloneJSON(e.project):{};
+  const name=cleanText(e.name||pr.name||'')||'مشروع بدون اسم';
+  const client=cleanText(e.client||pr.client||'');
+  pr.name=cleanText(pr.name||name);pr.client=cleanText(pr.client||client);
+  out.push({id,name,client,created:typeof e.created==='string'&&Number.isFinite(Date.parse(e.created))?e.created:new Date().toISOString(),
+   updated:typeof e.updated==='string'&&Number.isFinite(Date.parse(e.updated))?e.updated:new Date().toISOString(),
+   project:pr,boq:Array.isArray(e.boq)?cloneJSON(e.boq):[],
+   pricing:(e.pricing&&typeof e.pricing==='object'&&!Array.isArray(e.pricing))?cloneJSON(e.pricing):{overhead:0,contingency:0,profit:0,tax:0}});
+ }
+ return out;
+}
+function currentProjectEntry(){return (Array.isArray(projects)?projects:[]).find(e=>e.id===currentProjectId)||null}
+function syncCurrentProjectEntry(){
+ if(!Array.isArray(projects))projects=[];
+ let entry=currentProjectEntry();
+ if(!entry){entry={id:newProjectId(),created:new Date().toISOString()};projects.push(entry);currentProjectId=entry.id}
+ entry.name=cleanText(project.name||entry.name||'')||'المشروع الحالي';
+ entry.client=cleanText(project.client||entry.client||'');
+ entry.project=cloneJSON(project)||{};entry.project.name=cleanText(entry.project.name||entry.name);entry.project.client=cleanText(entry.project.client||entry.client);
+ entry.boq=cloneJSON(boq)||[];entry.pricing=cloneJSON(pricing)||{overhead:0,contingency:0,profit:0,tax:0};
+ entry.updated=new Date().toISOString();if(!entry.created)entry.created=entry.updated;
+ return entry;
+}
+function initProjects(){
+ projects=sanitizeProjects(projects);
+ if(!projects.length){
+  // Migrate existing single-project data (incl. old test item) into a saved project.
+  const entry={id:newProjectId(),name:cleanText(project.name||'')||'المشروع الحالي',client:cleanText(project.client||''),created:new Date().toISOString(),updated:new Date().toISOString(),project:cloneJSON(project)||{},boq:cloneJSON(boq)||[],pricing:cloneJSON(pricing)||{overhead:0,contingency:0,profit:0,tax:0}};
+  projects=[entry];currentProjectId=entry.id;
+ }else if(!currentProjectEntry()){
+  const entry=projects[0];currentProjectId=entry.id;
+  project=cloneJSON(entry.project)||{};boq=cloneJSON(entry.boq)||[];pricing=cloneJSON(entry.pricing)||{overhead:0,contingency:0,profit:0,tax:0};sanitizeState();
+ }else{
+  syncCurrentProjectEntry(); // mirror keys are the latest autosave
+ }
+ try{localStorage.setItem('kr16_projects',JSON.stringify(projects));localStorage.setItem('kr16_current_id',JSON.stringify(currentProjectId))}catch(e){}
+}
+function searchProjects(query){
+ const q=normAr(query||'');const list=Array.isArray(projects)?projects:[];
+ if(!q)return list.slice();
+ return list.filter(e=>{const hay=normAr([e.name,e.client,e.project&&e.project.name,e.project&&e.project.client,e.project&&e.project.location].filter(Boolean).join(' '));return q.split(' ').every(w=>hay.includes(w))});
+}
+function createProject(name,client){
+ name=cleanText(name||'')||'مشروع جديد';client=cleanText(client||'');
+ const before={projects:cloneJSON(projects),currentProjectId,project,boq,pricing};
+ syncCurrentProjectEntry(); // keep the previous project exactly as it was
+ const now=new Date().toISOString();
+ const entry={id:newProjectId(),name,client,created:now,updated:now,
+  project:{name,client,location:'',date:now.slice(0,10),engineer:'',notes:''},boq:[],pricing:{overhead:0,contingency:0,profit:0,tax:0}};
+ projects.push(entry);currentProjectId=entry.id;
+ project=cloneJSON(entry.project);boq=[];pricing=cloneJSON(entry.pricing);
+ currentResult=null;lastDeleted=null;editingBOQId=null;
+ if(!persist()){projects=before.projects;currentProjectId=before.currentProjectId;project=before.project;boq=before.boq;pricing=before.pricing;return null}
+ return entry.id;
+}
+function openProject(id){
+ const entry=(projects||[]).find(e=>e.id===id);if(!entry)return false;
+ if(id===currentProjectId){go('home');return true}
+ const before={projects:cloneJSON(projects),currentProjectId,project,boq,pricing};
+ syncCurrentProjectEntry();
+ currentProjectId=entry.id;project=cloneJSON(entry.project)||{};boq=cloneJSON(entry.boq)||[];pricing=cloneJSON(entry.pricing)||{overhead:0,contingency:0,profit:0,tax:0};
+ sanitizeState();currentResult=null;lastDeleted=null;editingBOQId=null;
+ if(!persist()){projects=before.projects;currentProjectId=before.currentProjectId;project=before.project;boq=before.boq;pricing=before.pricing;return false}
+ go('home');return true;
+}
+function duplicateProject(id){
+ syncCurrentProjectEntry();
+ const src=(projects||[]).find(e=>e.id===id);if(!src)return null;
+ const before=cloneJSON(projects);const now=new Date().toISOString();
+ const copy=cloneJSON(src);copy.id=newProjectId();copy.name=cleanText(src.name)+' — نسخة';copy.created=now;copy.updated=now;
+ if(copy.project)copy.project.name=copy.name;
+ (copy.boq||[]).forEach((x,i)=>{x.id='item-'+copy.id+'-'+i});
+ projects.push(copy);
+ if(!persist()){projects=before;return null}
+ if(page==='projects')projectsPage();
+ return copy.id;
+}
+function renameProject(id,name,client){
+ const entry=(projects||[]).find(e=>e.id===id);if(!entry)return false;
+ if(name===undefined){if(typeof prompt==='undefined')return false;name=prompt('اسم المشروع:',entry.name);if(name===null)return false;
+  client=prompt('اسم العميل (اختياري):',entry.client||'');if(client===null)client=entry.client}
+ name=cleanText(name||'');if(!name){alert('اكتب اسمًا للمشروع.');return false}
+ const before={projects:cloneJSON(projects),project:cloneJSON(project)};
+ entry.name=name;entry.client=cleanText(client??entry.client??'');entry.updated=new Date().toISOString();
+ if(entry.project){entry.project.name=name;entry.project.client=entry.client}
+ if(id===currentProjectId){project.name=name;project.client=entry.client}
+ if(!persist()){projects=before.projects;project=before.project;return false}
+ if(page==='projects')projectsPage();else if(page==='home')home();
+ return true;
+}
+function deleteProject(id){
+ const entry=(projects||[]).find(e=>e.id===id);if(!entry)return false;
+ if(typeof confirm!=='undefined'&&!confirm('حذف مشروع «'+entry.name+'» نهائيًا من هذا الجهاز؟ مكتبة الأسعار لن تتأثر. صدّر نسخة احتياطية أولًا إن احتجته.'))return false;
+ const before={projects:cloneJSON(projects),currentProjectId,project,boq,pricing};
+ const wasCurrent=id===currentProjectId;
+ projects=projects.filter(e=>e.id!==id);
+ if(wasCurrent){
+  if(projects.length){const next=projects.slice().sort((a,b)=>String(b.updated).localeCompare(String(a.updated)))[0];
+   currentProjectId=next.id;project=cloneJSON(next.project)||{};boq=cloneJSON(next.boq)||[];pricing=cloneJSON(next.pricing)||{overhead:0,contingency:0,profit:0,tax:0};sanitizeState()}
+  else{const now=new Date().toISOString();const blank={id:newProjectId(),name:'مشروع جديد',client:'',created:now,updated:now,project:{name:'مشروع جديد',client:'',date:now.slice(0,10)},boq:[],pricing:{overhead:0,contingency:0,profit:0,tax:0}};
+   projects=[blank];currentProjectId=blank.id;project=cloneJSON(blank.project);boq=[];pricing=cloneJSON(blank.pricing)}
+  currentResult=null;lastDeleted=null;editingBOQId=null;
+ }
+ if(!persist()){projects=before.projects;currentProjectId=before.currentProjectId;project=before.project;boq=before.boq;pricing=before.pricing;return false}
+ if(page==='projects')projectsPage();
+ return true;
+}
+function filterProjects(){
+ const q=$('projectSearch')?.value||'';const hits=new Set(searchProjects(q).map(e=>e.id));let shown=0;
+ document.querySelectorAll('.project-card').forEach(card=>{const ok=hits.has(card.dataset.id);card.style.display=ok?'':'none';if(ok)shown++});
+ const c=$('projectCount');if(c)c.textContent=q?('نتائج البحث: '+shown+' من '+(projects||[]).length+' مشروع'):(projects||[]).length+' مشروع محفوظ على هذا الجهاز';
+ const none=$('projectNoResults');if(none)none.style.display=shown?'none':'block';
+}
+function createProjectFromForm(){
+ const name=cleanText($('newProjectName')?.value||''),client=cleanText($('newProjectClient')?.value||'');
+ if(!name){alert('اكتب اسم المشروع الجديد أولًا.');$('newProjectName')?.focus();return}
+ if(createProject(name,client))go('project');
+}
+function projectsPage(){
+ syncCurrentProjectEntry();
+ const list=(projects||[]).slice().sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
+ $('content').innerHTML=`<div class="page-head"><div><h2>مشاريعي</h2><div class="sub">كل مشروع محفوظ لوحده على هذا الجهاز. ابحث بالاسم أو اسم العميل، والمشروع الجديد بيبدأ بصفر من غير ما يمسح أي مشروع قديم. مكتبة الأسعار والماركات مشتركة بين الكل.</div></div><button class="btn primary" onclick="newProject()">+ مشروع جديد</button></div>
+ <section class="panel"><h3>بدء مشروع جديد (يبدأ بصفر)</h3><div class="grid">${field('newProjectName','اسم المشروع الجديد','','','text')}${field('newProjectClient','اسم العميل (اختياري)','','','text')}</div><div class="actions"><button class="btn primary" onclick="createProjectFromForm()">بدء المشروع الجديد</button></div></section>
+ <section class="panel"><h3>البحث في المشاريع</h3><input id="projectSearch" class="project-search" type="search" aria-label="بحث في المشاريع بالاسم أو العميل" placeholder="ابحث باسم المشروع أو العميل…" oninput="filterProjects()">
+ <div class="sub" id="projectCount">${list.length} مشروع محفوظ على هذا الجهاز</div>
+ <div class="project-grid" id="projectGrid">${list.map(e=>{const cur=e.id===currentProjectId;const items=Array.isArray(e.boq)?e.boq.length:0;return `<article class="project-card${cur?' current':''}" data-id="${esc(e.id)}">${cur?'<span class="current-badge">المشروع الحالي</span>':''}<h4>${esc(e.name)}</h4><div class="project-meta">${e.client?'العميل: '+esc(e.client)+'<br>':''}آخر تعديل: ${esc(fmtDate(e.updated))}<br>بنود المقايسة: ${num(items)} بند<br>الإجمالي: <b>${money(boqTotalOf(e.boq))}</b></div><div class="actions"><button class="btn ${cur?'ghost':'primary'}" onclick="openProject('${esc(e.id)}')">${cur?'فتح المشروع الحالي':'فتح المشروع'}</button><button class="btn ghost" onclick="renameProject('${esc(e.id)}')">إعادة تسمية</button><button class="btn ghost" onclick="duplicateProject('${esc(e.id)}')">نسخ</button><button class="btn danger" onclick="deleteProject('${esc(e.id)}')">حذف</button></div></article>`}).join('')}</div>
+ <div class="notice" id="projectNoResults" style="display:none">لا توجد مشاريع مطابقة لبحثك. جرّب كلمة أقصر أو امسح البحث.</div></section>`;
+}
+
 function sanitizeState(){
  if(!project||typeof project!=='object'||Array.isArray(project))project={};
  ['name','client','location','date','engineer','notes'].forEach(k=>{project[k]=typeof project[k]==='string'?cleanText(project[k]):''});
@@ -1126,7 +1291,7 @@ function sanitizeState(){
   else{const n=parseNum(prices[k]);prices[k]=Number.isFinite(n)&&n>0?Math.min(MAXNUM,n):0}
  });
 }
-function persist(){try{localStorage.setItem('kr10_project',JSON.stringify(project));localStorage.setItem('kr10_prices',JSON.stringify(prices));localStorage.setItem('kr10_boq',JSON.stringify(boq));localStorage.setItem('kr11_pricing',JSON.stringify(pricing));meta.lastModifiedAt=new Date().toISOString();localStorage.setItem('kr15_meta',JSON.stringify(meta));return true}catch(e){alert('تعذر الحفظ على الجهاز (قد تكون مساحة التخزين ممتلئة أو المتصفح يمنع الحفظ). لم تُحفظ هذه الخطوة؛ صدّر نسخة احتياطية فورًا من صفحة بيانات المشروع.');return false}}
+function persist(){const beforeProjects=cloneJSON(projects),beforeCurrentId=currentProjectId;try{syncCurrentProjectEntry();localStorage.setItem('kr10_project',JSON.stringify(project));localStorage.setItem('kr10_prices',JSON.stringify(prices));localStorage.setItem('kr10_boq',JSON.stringify(boq));localStorage.setItem('kr11_pricing',JSON.stringify(pricing));localStorage.setItem('kr16_projects',JSON.stringify(projects));localStorage.setItem('kr16_current_id',JSON.stringify(currentProjectId));meta.lastModifiedAt=new Date().toISOString();localStorage.setItem('kr15_meta',JSON.stringify(meta));return true}catch(e){projects=beforeProjects;currentProjectId=beforeCurrentId;alert('تعذر الحفظ على الجهاز (قد تكون مساحة التخزين ممتلئة أو المتصفح يمنع الحفظ). لم تُحفظ هذه الخطوة؛ صدّر نسخة احتياطية فورًا من صفحة بيانات المشروع.');return false}}
 let resultStale=false;
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{if(currentResult&&e.target.closest&&e.target.closest('#content')){if(!resultStale){resultStale=true;const r=$('calcResult');if(r)r.insertAdjacentHTML('beforeend','<div class="notice warn">⚠ تغيّرت المدخلات بعد الحساب. اضغط «احسب» مرة أخرى قبل الإضافة للمقايسة.</div>')}}}));
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')&&!['date','file','checkbox','radio','button'].includes(t.type)&&t.value){setTimeout(()=>{try{t.select()}catch(_){}},0)}});
@@ -1186,13 +1351,14 @@ function validateNumbers(ids,opts={}){for(const id of ids){const el=$(id);if(!el
 }return true}
 const validateNonNegative=validateNumbers;
 function downloadJSON(name,obj){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-function exportBackup(){const exportedAt=new Date().toISOString();downloadJSON('KREVORA_Backup_'+exportedAt.slice(0,10)+'.json',{app:'KREVORA',version:15,exportedAt,project,prices,boq,pricing});meta.lastExportAt=exportedAt;meta.snoozeUntil=0;saveMeta();updateNetStatus();if(page==='home'||page==='project')render()}
+function exportBackup(){syncCurrentProjectEntry();const exportedAt=new Date().toISOString();downloadJSON('KREVORA_Backup_'+exportedAt.slice(0,10)+'.json',{app:'KREVORA',version:16,exportedAt,project,prices,boq,pricing,projects,currentProjectId});meta.lastExportAt=exportedAt;meta.snoozeUntil=0;saveMeta();updateNetStatus();if(page==='home'||page==='project'||page==='projects')render()}
 
 function backupSummary(data){
  if(!data||typeof data!=='object'||data.app!=='KREVORA'||typeof data.prices!=='object'||data.prices===null||Array.isArray(data.prices)||!Array.isArray(data.boq))throw new Error('الملف ليس نسخة احتياطية صالحة من KREVORA');
  const warnings=[];
  const ver=parseNum(data.version);
- if(Number.isFinite(ver)&&ver>15)warnings.push('النسخة من إصدار أحدث (V'+data.version+') من تطبيقك الحالي V15؛ قد لا تُقرأ كل بياناتها. حدّث التطبيق أولًا إن أمكن.');
+ if(Number.isFinite(ver)&&ver>16)warnings.push('النسخة من إصدار أحدث (V'+data.version+') من تطبيقك الحالي؛ قد لا تُقرأ كل بياناتها. حدّث التطبيق أولًا إن أمكن.');
+ if(data.projects!==undefined&&!Array.isArray(data.projects))warnings.push('قائمة المشاريع في النسخة غير صالحة؛ سيُستورد المشروع الحالي فقط.');
  if(data.exportedAt){const t=Date.parse(data.exportedAt);if(!Number.isFinite(t))warnings.push('تاريخ تصدير النسخة غير صالح.');else if(t>Date.now()+86400000)warnings.push('تاريخ تصدير النسخة في المستقبل؛ راجع ساعة الجهاز الذي صدّرها.')}
  if(!data.project||typeof data.project!=='object'||Array.isArray(data.project))warnings.push('لا توجد بيانات مشروع في النسخة؛ سيُستبدل مشروعك الحالي بمشروع فارغ.');
  const badItems=data.boq.filter(x=>!x||typeof x!=='object'||!Number.isFinite(parseNum(x.quantity))||!Number.isFinite(parseNum(x.rate))||!Number.isFinite(parseNum(x.total))).length;
@@ -1201,17 +1367,31 @@ function backupSummary(data){
  ['overhead','contingency','profit','tax'].forEach(k=>{const n=parseNum(pr[k]);if(pr[k]!==undefined&&(!Number.isFinite(n)||n<0||n>1000))warnings.push('نسبة تسعير غير صالحة ('+k+') وستُضبط داخل حدود آمنة عند الاستيراد.')});
  const priced=Object.keys(priceMeta).filter(k=>parseNum(data.prices[k])>0).length;
  const total=data.boq.reduce((sum,x)=>sum+(Number.isFinite(parseNum(x&&x.total))?parseNum(x.total):0),0);
- return{version:data.version??'غير معروف',exportedAt:data.exportedAt||null,projectName:(data.project&&data.project.name)||'بدون اسم',client:(data.project&&data.project.client)||'غير مسجل',boqCount:data.boq.length,boqTotal:total,pricedCount:priced,pricing:pr,warnings};
+ return{version:data.version??'غير معروف',exportedAt:data.exportedAt||null,projectName:(data.project&&data.project.name)||'بدون اسم',client:(data.project&&data.project.client)||'غير مسجل',boqCount:data.boq.length,boqTotal:total,pricedCount:priced,pricing:pr,projectsCount:Array.isArray(data.projects)?sanitizeProjects(data.projects).length:1,warnings};
 }
 function parseImportText(text){let data;try{data=JSON.parse(text)}catch(e){throw new Error('الملف ليس JSON صالحًا أو تالف. اختر ملف النسخة الاحتياطية الأصلي من KREVORA دون تعديل.')}const summary=backupSummary(data);pendingImport={data,summary};return summary}
-function showImportPreview(){if(!pendingImport)return;const s=pendingImport.summary;const old=document.getElementById('importPreview');if(old)old.remove();const div=document.createElement('div');div.id='importPreview';div.className='modal-wrap';div.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><h3>معاينة النسخة الاحتياطية قبل الاستيراد</h3><div class="notice warn"><b>تحذير:</b> التأكيد سيستبدل بيانات المشروع والمكتبة والمقايسة الحالية بالكامل. الإلغاء آمن ولن يغيّر شيئًا.${s.warnings&&s.warnings.length?'<br><b>ملاحظات على هذه النسخة:</b><br>'+s.warnings.map(esc).join('<br>'):''}</div><table class="kv-table"><tbody><tr><td>إصدار النسخة</td><td>${esc(s.version)}</td></tr><tr><td>تاريخ التصدير</td><td>${esc(fmtDate(s.exportedAt))}</td></tr><tr><td>المشروع</td><td>${esc(s.projectName)}</td></tr><tr><td>العميل</td><td>${esc(s.client)}</td></tr><tr><td>بنود المقايسة</td><td>${num(s.boqCount)} بند — ${money(s.boqTotal)}</td></tr><tr><td>خامات لها سعر</td><td>${num(s.pricedCount)} من ${Object.keys(priceMeta).length}</td></tr><tr><td>نسب التسعير</td><td>غير مباشرة ${num(s.pricing.overhead||0)}%، احتياطي ${num(s.pricing.contingency||0)}%، ربح ${num(s.pricing.profit||0)}%، ضريبة ${num(s.pricing.tax||0)}%</td></tr></tbody></table><div class="actions"><button class="btn primary" onclick="confirmImport()">تأكيد الاستبدال والاستيراد</button><button class="btn ghost" onclick="cancelImport()">إلغاء دون تغيير</button></div></div>`;document.body.appendChild(div)}
+function showImportPreview(){if(!pendingImport)return;const s=pendingImport.summary;const old=document.getElementById('importPreview');if(old)old.remove();const div=document.createElement('div');div.id='importPreview';div.className='modal-wrap';div.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><h3>معاينة النسخة الاحتياطية قبل الاستيراد</h3><div class="notice warn"><b>تحذير:</b> التأكيد سيستبدل بيانات المشروع والمكتبة والمقايسة الحالية بالكامل. الإلغاء آمن ولن يغيّر شيئًا.${s.warnings&&s.warnings.length?'<br><b>ملاحظات على هذه النسخة:</b><br>'+s.warnings.map(esc).join('<br>'):''}</div><table class="kv-table"><tbody><tr><td>إصدار النسخة</td><td>${esc(s.version)}</td></tr><tr><td>تاريخ التصدير</td><td>${esc(fmtDate(s.exportedAt))}</td></tr><tr><td>المشروع</td><td>${esc(s.projectName)}</td></tr><tr><td>العميل</td><td>${esc(s.client)}</td></tr><tr><td>عدد المشاريع</td><td>${num(s.projectsCount||1)} مشروع</td></tr><tr><td>بنود المقايسة</td><td>${num(s.boqCount)} بند — ${money(s.boqTotal)}</td></tr><tr><td>خامات لها سعر</td><td>${num(s.pricedCount)} من ${Object.keys(priceMeta).length}</td></tr><tr><td>نسب التسعير</td><td>غير مباشرة ${num(s.pricing.overhead||0)}%، احتياطي ${num(s.pricing.contingency||0)}%، ربح ${num(s.pricing.profit||0)}%، ضريبة ${num(s.pricing.tax||0)}%</td></tr></tbody></table><div class="actions"><button class="btn primary" onclick="confirmImport()">تأكيد الاستبدال والاستيراد</button><button class="btn ghost" onclick="cancelImport()">إلغاء دون تغيير</button></div></div>`;document.body.appendChild(div)}
 function cancelImport(){pendingImport=null;const el=document.getElementById('importPreview');if(el)el.remove()}
-function confirmImport(){if(!pendingImport)return;const data=pendingImport.data;const before={project,prices,boq,pricing};project=data.project||{};prices=data.prices||{};boq=data.boq||[];pricing=data.pricing||{};sanitizeState();pendingImport=null;lastDeleted=null;editingBOQId=null;currentResult=null;const el=document.getElementById('importPreview');if(el)el.remove();meta.lastImportAt=new Date().toISOString();saveMeta();if(persist()){alert('تم استيراد النسخة الاحتياطية بنجاح.');go('home')}else{project=before.project;prices=before.prices;boq=before.boq;pricing=before.pricing;go('home')}}
+function confirmImport(){if(!pendingImport)return;const data=pendingImport.data;const before={project,prices,boq,pricing,projects:cloneJSON(projects),currentProjectId};project=data.project||{};prices=data.prices||{};boq=data.boq||[];pricing=data.pricing||{};sanitizeState();
+ const importedProjects=Array.isArray(data.projects)?sanitizeProjects(data.projects):[];
+ if(importedProjects.length){projects=importedProjects;currentProjectId=importedProjects.some(e=>e.id===data.currentProjectId)?data.currentProjectId:importedProjects[0].id}
+ else{const now=new Date().toISOString();const entry={id:newProjectId(),name:cleanText(project.name||'')||'المشروع الحالي',client:cleanText(project.client||''),created:now,updated:now,project:cloneJSON(project)||{},boq:cloneJSON(boq)||[],pricing:cloneJSON(pricing)||{}};projects=[entry];currentProjectId=entry.id}
+ pendingImport=null;lastDeleted=null;editingBOQId=null;currentResult=null;const el=document.getElementById('importPreview');if(el)el.remove();meta.lastImportAt=new Date().toISOString();saveMeta();if(persist()){alert('تم استيراد النسخة الاحتياطية بنجاح.');go('home')}else{project=before.project;prices=before.prices;boq=before.boq;pricing=before.pricing;projects=before.projects;currentProjectId=before.currentProjectId;go('home')}}
 function importBackup(input){const file=input.files&&input.files[0];if(!file)return;if(file.size>5*1024*1024){alert('ملف النسخة الاحتياطية أكبر من 5 ميجابايت، وهذا غير معتاد لنسخة KREVORA. اختر الملف الصحيح.');input.value='';return}const reader=new FileReader();reader.onload=()=>{try{parseImportText(reader.result);showImportPreview()}catch(e){pendingImport=null;alert('تعذر الاستيراد: '+e.message)}finally{input.value=''}};reader.onerror=()=>{alert('تعذر قراءة الملف من الجهاز. جرّب اختيار الملف مرة أخرى.');input.value=''};reader.readAsText(file)}
-function newProject(){if(!confirm('بدء مشروع جديد؟ سيتم مسح بيانات المشروع والمقايسة الحالية، وستبقى مكتبة الأسعار كما هي. صدّر نسخة احتياطية أولًا إن احتجت البيانات الحالية.'))return;project={};boq=[];currentResult=null;lastDeleted=null;editingBOQId=null;persist();go('project')}
+function newProject(name,client){
+ if(name===undefined){
+  if(typeof prompt!=='undefined'){name=prompt('اسم المشروع الجديد:');if(name===null)return null;if(!cleanText(name)){alert('اكتب اسمًا للمشروع الجديد.');return null}
+   client=prompt('اسم العميل (اختياري):');if(client===null)client=''}
+  else name='مشروع جديد';
+ }
+ const id=createProject(name,client||'');
+ if(id){alert('بدأ مشروع «'+cleanText(name)+'» من الصفر: مقايسة فاضية وإجمالي صفر. مشروعك السابق محفوظ في «مشاريعي» ومكتبة الأسعار كما هي.');go('project')}
+ return id;
+}
 function clearBOQ(){if(!boq.length)return;if(!confirm('حذف كل بنود المقايسة الحالية؟ يمكنك التراجع بعد الحذف.'))return;const old=boq;lastDeleted={items:boq.slice(),index:0};boq=[];if(persist())boqPage();else{boq=old;lastDeleted=null;boqPage()}}
 
 sanitizeState();
+initProjects();
 if(!meta||typeof meta!=='object'||Array.isArray(meta))meta={};['lastExportAt','lastModifiedAt','lastImportAt'].forEach(k=>{if(meta[k]&&!Number.isFinite(Date.parse(meta[k])))delete meta[k]});if(meta.snoozeUntil&&!Number.isFinite(Number(meta.snoozeUntil)))delete meta.snoozeUntil;
 window.KREVORA={version:'15'};
 if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('online',updateNetStatus);window.addEventListener('offline',updateNetStatus)}
