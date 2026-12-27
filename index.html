@@ -95,6 +95,20 @@ table.rtable{display:table;width:100%}table.rtable thead{display:table-header-gr
 .space-card .space-check{display:none;position:absolute;top:8px;inset-inline-end:8px;width:26px;height:26px;border-radius:50%;background:var(--gold,#c8a45b);color:#141414;font-weight:700;line-height:26px;font-size:15px}
 .space-card.selected .space-check{display:block}
 @media(min-width:700px){.space-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.space-card{min-height:88px;padding:6px 5px;gap:2px}.space-card svg{width:42px;height:30px}.space-card b{font-size:14px}.space-card .space-desc{font-size:10.5px;line-height:1.35}
+.style-chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.style-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#101318;color:var(--text);cursor:pointer;font-family:inherit;font-size:14px}.style-chip.selected{border:2px solid var(--gold,#c8a45b);background:#1a1710;font-weight:700}
+.live-example{margin:10px 0;min-height:180px;background:#17181d;border:1px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:8px}.live-example img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.needs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.need-item{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#101318;cursor:pointer;font-size:13px;line-height:1.5}
+.need-item input{width:22px;height:22px;flex:none;accent-color:#c8a45b}
+details.design-fold{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#101318}
+details.design-fold>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.photo-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.photo-thumb{position:relative;width:104px}.photo-thumb img{width:104px;height:78px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.photo-thumb button{position:absolute;top:4px;inset-inline-end:4px;width:30px;height:30px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer;font-size:15px}
+.plan-list{margin:8px 0;padding-inline-start:20px;line-height:2;font-size:14px}
+.plan-svg{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#101318;margin:10px 0}.plan-svg svg{display:block;width:100%;height:auto}
+
+
 
 </style></head>
 <body>
@@ -334,6 +348,24 @@ balcony:'أرضية سيراميك خارجي مانع للانزلاق (كلي�
 entrance:'باب خارجي مصفح أو خشب بتشطيب فاخر، إضاءة مدخل دافئة، أرضية بورسلين أو رخام، زرع جانبي.',
 facade:'دهانات واجهات مقاومة للشمس (جوتن / سكيب واجهات)، حجر أو GRC حول الفتحات، إضاءة واجهة ليلية.'};
 
+
+const designNeeds={
+entry:['كونسول','مراية كبيرة','إضاءة مدخل دافئة','سجادة مدخل','وحدة أحذية','زرع'],
+reception:['ستائر ثقيلة + شيفون','سجادة كبيرة','نجفة كلاسيك','كنب وكراسي استقبال','طاولة وسط رخام','لوحة أو مراية حائط','إضاءة مخفية'],
+living:['ستائر خفيفة + تعتيم','سجادة','وحدة تلفزيون','كنبة مريحة','إضاءة طبقات','طاولة وسط'],
+guest:['ستارة تعتيم + شيفون','سرير ضيوف','دولاب صغير','كومود وإضاءة جانبية','سجادة','مراية'],
+master:['ستارة تعتيم + شيفون','سرير رئيسي','دولاب كبير','تسريحة ومراية','كومود وإضاءة جانبية','سجادة','نجفة أو إضاءة مخفية'],
+kids:['ستارة تعتيم ملونة + شيفون','سرير أطفال','مكتب مذاكرة وكرسي','وحدة تخزين ألعاب','دولاب','سجادة آمنة','إضاءة قوية آمنة'],
+dining:['ستائر + شيفون','ترابيزة سفرة وكراسي','نجفة فوق الترابيزة','بوفيه / نيش','سجادة','مراية حائط'],
+bathroom:['مراية بإضاءة','وحدة حوض','شاور أو بانيو','قاعدة معلقة أو أرضية','خلاطات','إكسسوارات حمام','شفاط تهوية'],
+kitchen:['وحدات سفلية وعلوية','شفاط','بوتاجاز وفرن','حوض وخلاط','ثلاجة','إضاءة تحت الوحدات','ستارة مطبخ خفيفة'],
+balcony:['قعدة خارجية','زرع','إضاءة مقاومة للرطوبة','مظلة أو برجولة','أرضية مانعة للانزلاق'],
+entrance:['باب مصفح أو خشب فاخر','إضاءة مدخل','جرس وكاميرا','زرع جانبي','أرضية بورسلين أو رخام'],
+facade:['دهانات واجهات مقاومة','حجر أو GRC حول الفتحات','إضاءة واجهة ليلية','شبابيك ألوميتال','تنسيق حديقة أمامية']};
+function designSelectedNeeds(st){const all=designNeeds[st.space]||[];const sel=(st.needs&&st.needs[st.space])||all;return all.filter(n=>sel.includes(n))}
+function toggleDesignNeed(i,checked){const all=designNeeds[designState.space]||[];if(!designState.needs)designState.needs={};let sel=designState.needs[designState.space]?[...designState.needs[designState.space]]:[...all];const item=all[i];if(checked&&!sel.includes(item))sel.push(item);if(!checked)sel=sel.filter(n=>n!==item);designState.needs[designState.space]=sel;const t=$('designRequestText');if(t)t.value=designRequestTextFor(designState,null)}
+function selectDesignStyle(k){readDesignInputs();if(designStyles[k])designState.style=k;designPage()}
+
 // Inline SVG space illustrations (gold line art, offline-safe, no external images).
 function designSpaceIcon(key){
  const g='stroke="#c8a45b" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"';
@@ -359,10 +391,114 @@ function designSpaceCardsHTML(selected){
   return `<button type="button" class="space-card${sel?' selected':''}" role="radio" aria-checked="${sel}" data-space="${k}" aria-label="${esc(designSpaces[k])} — ${esc(info.desc)}" onclick="selectDesignSpace('${k}')"><span class="space-check">✓</span>${designSpaceIcon(k)}<b>${esc(designSpaces[k])}</b><span class="space-en">${esc(info.en)}</span><span class="space-desc">${esc(info.desc)}</span></button>`;
  }).join('')+'</div>';
 }
-function selectDesignSpace(k){readDesignInputs();if(designSpaceInfo[k])designState.space=k;designPage()}
+function selectDesignSpace(k){readDesignInputs();if(designSpaceInfo[k])designState.space=k;designPage();const el=$('designLiveExample');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}
 
-let designState={space:'reception',style:'classic',L:5,W:4,H:3,openings:4};
-let designPhotoURL='';
+let designState={space:'reception',style:'classic',L:5,W:4,H:3,openings:4,doorSide:'small',windowSide:'big',windowDir:''};
+let designPhotoURL='';let designPhotos=[];
+
+function sideName(v){return v==='big'?'الجنب الكبير':v==='small'?'الجنب الصغير':'مفيش شباك'}
+function designLayoutPlan(st){
+ const sty=designStyles[st.style]||designStyles.classic;
+ const big=Math.max(parseNum(st.L)||0,parseNum(st.W)||0),small=Math.min(parseNum(st.L)||0,parseNum(st.W)||0);
+ const win=st.windowSide||'big',door=st.doorSide||'small';
+ const winTxt=win==='none'?'مفيش شباك':('الشباك على '+sideName(win)+(st.windowDir?' (اتجاهه '+st.windowDir+')':''));
+ const pts=[];
+ const bed=['master','guest','kids'].includes(st.space);
+ if(bed){
+  if(win==='big')pts.push('السرير: ما يتحطش تحت الشباك اللي على الجنب الكبير؛ حط ضهر السرير على الجنب الصغير المقابل للباب، وسيب الشباك للستارة والإضاءة الطبيعية.');
+  else pts.push('السرير: ضهره على الجنب الكبير مقابل الباب، في نص الجنب، وده الحائط الرئيسي المميز.');
+  pts.push('الكومودينو: واحد على كل جنب من السرير (أو واحد على الأقل جهة النوم الأساسية) وعليه أباجورة إضاءة جانبية دافئة.');
+  pts.push('الدولاب: على '+(win==='small'?'الجنب الكبير':'الجنب الصغير')+' بعيد عن الشباك وعن فتحة الباب، عشان ما يقفلش الإضاءة ولا الحركة.');
+  if(st.space==='master')pts.push('التسريحة: جنب الشباك عشان إضاءة النهار للمراية، بعيد عن مسار الباب.');
+  if(st.space==='kids')pts.push('مكتب المذاكرة: تحت الشباك أو جنبه مباشرة لإضاءة النهار، ووحدة تخزين الألعاب على جنب فاضي بعيد عن السرير.');
+  if(st.space==='guest')pts.push('كرسي صغير أو شماعة ملابس في ركن فاضي لراحة الضيف.');
+ }else if(['reception','living'].includes(st.space)){
+  pts.push('الكنبة الرئيسية: ضهرها على الجنب الكبير، وده الحائط الرئيسي (بانوهات أو لوحة فوق الكنبة).');
+  pts.push('الكراسي: على الجنبين بزاوية خفيفة حوالين طاولة الوسط، وسجادة كبيرة تحدد منطقة الجلوس.');
+  if(st.space==='living')pts.push('وحدة التلفزيون: على الجنب المقابل للكنبة، بعيد عن انعكاس الشباك على الشاشة.');
+  else pts.push('كونسول أو بوفيه صغير على جنب فاضي، ومراية أو لوحة فوقه.');
+ }else if(st.space==='dining'){
+  pts.push('ترابيزة السفرة: في نص الأوضة بالظبط، والكراسي حواليها بمسافة حركة مريحة من كل جنب.');
+  pts.push('البوفيه / النيش: على الجنب الكبير، ومراية أو لوحة فوقه توسّع المكان.');
+ }else if(st.space==='kitchen'){
+  pts.push('الوحدات السفلية: على الجنب الكبير، والحوض تحت الشباك لو الشباك على نفس الجنب.');
+  pts.push('البوتاجاز: بعيد عن الشباك والستارة، والشفاط فوقه مباشرة.');
+  pts.push('الثلاجة: في آخر الجنب جنب الباب عشان فتحها ما يعطلش الحركة.');
+ }else if(st.space==='bathroom'){
+  pts.push('وحدة الحوض والمراية: على جنب قريب من الباب، بإضاءة مراية على الجنبين.');
+  pts.push('الشاور أو البانيو: في آخر الحمام بعيد عن الباب، مع عزل وصفاية أرضية.');
+  pts.push('القاعدة: جنب عمود الصرف لتقليل التكسير، وبعيد عن مكان الشاور.');
+ }else if(st.space==='entry'){
+  pts.push('الكونسول والمراية: على أول جنب يقابلك وانت داخل، بإضاءة دافئة فوقه.');
+  pts.push('وحدة الأحذية: جنب الباب على جنب ما يعطلش الفتح، وبانكيت صغير لو المكان يسمح.');
+ }else if(st.space==='balcony'){
+  pts.push('القعدة: على الجنب المحمي من الشمس المباشرة، والزرع على السور للإحساس بالخصوصية.');
+  pts.push('إضاءة هادية مقاومة للرطوبة على الحائط، وأرضية مانعة للانزلاق.');
+ }else{
+  pts.push('العنصر الرئيسي (باب / واجهة): في النص، والإضاءة على الجنبين بشكل متناسق.');
+  pts.push('زرع جانبي متناسق يبرز المدخل من غير ما يقفل الحركة.');
+ }
+ if(win!=='none'&&!['bathroom','facade','entrance'].includes(st.space))pts.push('الستارة: على '+sideName(win)+' مكان الشباك، شيفون خفيف للنهار + تعتيم للنوم/الخصوصية، والماسورة أوسع من الشباك بـ20 سم من كل جنب.');
+ if(win==='none')pts.push('مفيش شباك: عوّض بإضاءة طبقات (مخفية + جانبية) وألوان فاتحة ومراية كبيرة توسّع المكان.');
+ pts.push('النجفة / الإضاءة الرئيسية: في نص السقف بالظبط ('+(big/2).toFixed(1)+' م من أول الجنب الكبير × '+(small/2).toFixed(1)+' م من الجنب الصغير)، وإضاءة جانبية دافئة تكملها.');
+ pts.push('الباب على '+sideName(door)+' — سيب مسار حركة فاضي قدامه ما يقلش عن 90 سم.');
+ const mainWall=bed?'حائط ضهر السرير':(['reception','living'].includes(st.space)?'حائط ضهر الكنبة':'الحائط الرئيسي');
+ const colors=[
+  mainWall+': لون مميز — '+sty.palette[1].n+' ('+sty.palette[1].paint+')',
+  'باقي الحوائط: لون أساسي — '+sty.palette[0].n+' ('+sty.palette[0].paint+')',
+  'السقف: أبيض سقف مطفي (مثال: جوتن / سكيب أبيض سقف)',
+  'اللمسات (إطارات، إكسسوارات، قماش): '+sty.palette[2].n+' — '+sty.palette[2].paint];
+ return{points:pts,colors,big,small,winTxt};
+}
+function designPlanSVG(st){
+ const L=Math.max(parseNum(st.L)||5,1),W=Math.max(parseNum(st.W)||4,1);
+ const vw=400,vh=Math.max(220,Math.min(360,400*W/L)),pad=44;
+ const iw=vw-pad*2,ih=vh-pad*2,sx=iw/L,sy=ih/W;
+ const sty=designStyles[st.style]||designStyles.classic;
+ const R=(x,y,w,h,fill,label)=>`<rect x="${pad+x*sx}" y="${pad+y*sy}" width="${Math.max(w*sx,8)}" height="${Math.max(h*sy,8)}" rx="4" fill="${fill}" stroke="#c8a45b" stroke-width="1.2"/><text x="${pad+(x+w/2)*sx}" y="${pad+(y+h/2)*sy+4}" fill="#141414" font-size="${w*sx<52?9:11}" font-weight="700" text-anchor="middle">${label}</text>`;
+ let furn='';
+ if(['master','guest','kids'].includes(st.space)){
+  const bedW=st.space==='kids'?1.2:1.8;
+  if(st.windowSide==='big'){furn+=R(0,W/2-bedW/2,2.1,bedW,'#EFE6D8','سرير');furn+=R(0,W/2-bedW/2-0.55,0.5,0.5,'#D8C3A5','كومود');furn+=R(0,W/2+bedW/2+0.05,0.5,0.5,'#D8C3A5','كومود');furn+=R(L-0.7,0.2,0.6,W-0.4,'#B08D57','دولاب');}
+  else{furn+=R(L/2-bedW/2,0,bedW,2.1,'#EFE6D8','سرير');furn+=R(L/2-bedW/2-0.6,0,0.5,0.5,'#D8C3A5','كومود');furn+=R(L/2+bedW/2+0.1,0,0.5,0.5,'#D8C3A5','كومود');furn+=R(L-0.7,W/2,0.6,W/2-0.2,'#B08D57','دولاب');}
+  if(st.space==='master')furn+=R(0.2,W-0.55,1.3,0.45,'#D8C3A5','تسريحة');
+  if(st.space==='kids')furn+=R(L-1.5,W-0.6,1.3,0.5,'#D8C3A5','مكتب');
+ }else if(['reception','living'].includes(st.space)){
+  furn+=R(L/2-1.4,0,2.8,0.95,'#EFE6D8','كنبة');furn+=R(0.1,W/2-0.45,0.9,0.9,'#D8C3A5','كرسي');furn+=R(L-1,W/2-0.45,0.9,0.9,'#D8C3A5','كرسي');furn+=R(L/2-0.65,W/2-0.35,1.3,0.7,'#B08D57','طاولة');
+  if(st.space==='living')furn+=R(L/2-1,W-0.45,2,0.4,'#5A5E63','تلفزيون');
+ }else if(st.space==='dining'){furn+=R(L/2-1.1,W/2-0.6,2.2,1.2,'#EFE6D8','سفرة');furn+=R(L/2-1.2,0,2.4,0.45,'#B08D57','بوفيه');}
+ else if(st.space==='kitchen'){furn+=R(0,0,L,0.65,'#D8C3A5','وحدات + حوض');furn+=R(0,W-0.65,1.6,0.6,'#B08D57','ثلاجة/بوتاجاز');}
+ else if(st.space==='bathroom'){furn+=R(0,0,1.4,0.55,'#EFE6D8','حوض');furn+=R(L-1.7,0,1.7,0.9,'#9fc6d8','شاور');furn+=R(0,W-0.7,0.7,0.65,'#D8C3A5','قاعدة');}
+ else if(st.space==='entry'){furn+=R(L/2-0.8,0,1.6,0.4,'#D8C3A5','كونسول');furn+=R(0,W-0.45,1.2,0.4,'#B08D57','أحذية');}
+ else if(st.space==='balcony'){furn+=R(0.2,W-1,2.2,0.85,'#EFE6D8','قعدة');furn+=R(L-1.1,0.2,0.9,0.9,'#7D8471','زرع');}
+ else{furn+=R(L/2-0.9,W/2-0.4,1.8,0.8,'#EFE6D8',esc(designSpaces[st.space]));}
+ const win=st.windowSide||'big',door=st.doorSide||'small';
+ let openings='';
+ if(win==='big')openings+=`<rect x="${pad+L*0.3*sx}" y="${pad-5}" width="${L*0.4*sx}" height="10" fill="#9fc6d8"/><text x="${pad+L/2*sx}" y="${pad-10}" fill="#9fc6d8" font-size="11" font-weight="700" text-anchor="middle">شباك + ستارة</text>`;
+ if(win==='small')openings+=`<rect x="${pad+iw-5}" y="${pad+W*0.3*sy}" width="10" height="${W*0.4*sy}" fill="#9fc6d8"/><text x="${pad+iw+2}" y="${pad+W/2*sy}" fill="#9fc6d8" font-size="11" font-weight="700">ستارة</text>`;
+ if(door==='big')openings+=`<rect x="${pad+L*0.75*sx}" y="${pad+ih-5}" width="${Math.min(0.9*sx,60)}" height="10" fill="#0c0d10"/><text x="${pad+L*0.8*sx}" y="${pad+ih+18}" fill="#c8a45b" font-size="11" font-weight="700" text-anchor="middle">باب</text>`;
+ else openings+=`<rect x="${pad-5}" y="${pad+W*0.7*sy}" width="10" height="${Math.min(0.9*sy,60)}" fill="#0c0d10"/><text x="${pad-8}" y="${pad+W*0.75*sy}" fill="#c8a45b" font-size="11" font-weight="700" text-anchor="end">باب</text>`;
+ return `<svg viewBox="0 0 ${vw} ${vh+8}" role="img" aria-label="مخطط توزيع علوي" data-plan="${st.space}">
+ <rect x="${pad}" y="${pad}" width="${iw}" height="${ih}" fill="${sty.palette[0].hex}" stroke="#c8a45b" stroke-width="3"/>
+ ${furn}${openings}
+ <circle cx="${pad+iw/2}" cy="${pad+ih/2}" r="13" fill="#B08D57"/><text x="${pad+iw/2}" y="${pad+ih/2+4}" fill="#141414" font-size="10" font-weight="700" text-anchor="middle">نجفة</text>
+ <text x="${pad+iw/2}" y="${vh+4}" fill="#c8a45b" font-size="12" font-weight="700" text-anchor="middle">الجنب الكبير ${num(L)} م</text>
+ <text x="14" y="${pad+ih/2}" fill="#c8a45b" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-90 14 ${pad+ih/2})">الجنب الصغير ${num(W)} م</text>
+ </svg>`;
+}
+function addDesignPhotos(input){
+ const files=input&&input.files?[...input.files]:[];if(!files.length)return;
+ files.forEach(f=>{try{designPhotos.push(URL.createObjectURL(f))}catch(e){}});
+ if(designPhotos.length&&!designPhotoURL)designPhotoURL=designPhotos[0];
+ readDesignInputs();designPage();
+}
+function removeDesignPhoto(i){
+ const u=designPhotos[i];designPhotos.splice(i,1);
+ if(u&&u===designPhotoURL)designPhotoURL=designPhotos[0]||'';
+ try{if(u&&URL.revokeObjectURL)URL.revokeObjectURL(u)}catch(e){}
+ readDesignInputs();designPage();
+}
+
 function designEstimate(L,W,H,openings){
  L=parseNum(L);W=parseNum(W);H=parseNum(H);openings=parseNum(openings)||0;
  if(!(L>0&&W>0&&H>0)||L>200||W>200||H>30||openings<0)return null;
@@ -377,12 +513,18 @@ function designRequestTextFor(st,est){
  'المقاسات: الطول '+st.L+' م × العرض '+st.W+' م × الارتفاع '+st.H+' م، والفتحات المخصومة '+st.openings+' م².\n'+
  'الألوان المقترحة: '+sty.palette.map(c=>c.n).join('، ')+'.\n'+
  'الأرضية: '+sty.flooring+'.\nالإضاءة: '+sty.lighting+'.\n'+
+ 'احتياجات المكان: '+designSelectedNeeds(st).join('، ')+'.\n'+
+ 'خطة التوزيع: '+designLayoutPlan(st).points.join(' ')+'\n'+
+ 'خطة ألوان الأجناب: '+designLayoutPlan(st).colors.join('؛ ')+'.\n'+
  'هبعت لك صورة المكان الحقيقية، وعايز التصور على نفس المكان وبنفس المقاسات، مع اقتراح الدهانات بالمـاركة واللون.';
 }
 function readDesignInputs(){
  const g=id=>{const e=$(id);return e?e.value:undefined};
  if(designSpaces[g('designSpace')])designState.space=g('designSpace');
  if(designStyles[g('designStyle')])designState.style=g('designStyle');
+ if(['big','small'].includes(g('designDoorSide')))designState.doorSide=g('designDoorSide');
+ if(['big','small','none'].includes(g('designWindowSide')))designState.windowSide=g('designWindowSide');
+ if(g('designWindowDir')!==undefined)designState.windowDir=g('designWindowDir');
  ['L','W','H','openings'].forEach(k=>{const v=g('design'+k);if(v!==undefined&&v!=='')designState[k]=parseNum(v)});
 }
 function designChanged(){readDesignInputs();designPage()}
@@ -410,7 +552,7 @@ function addDesignToBOQ(){
  const name='دهانات وتشطيب '+designSpaces[st.space]+' — ستايل '+sty.name+' ('+sty.palette[0].n+')';
  const item=makeManualItem(name,Math.round(est.wall*100)/100,'م²',total/est.wall);
  if(!item){alert('تعذر إنشاء البند. راجع المقاسات والأسعار.');return}
- item.sourcePage='design';item.details={'المكان':designSpaces[st.space],'الستايل':sty.name,'مساحة الحوائط الصافية':num(est.wall)+' م²','المعجون':num(est.puttyKg)+' كجم','البطانة':num(est.primerL)+' لتر','الدهان النهائي':num(est.topcoatL)+' لتر'};
+ item.sourcePage='design';item.details={'المكان':designSpaces[st.space],'الستايل':sty.name,'مساحة الحوائط الصافية':num(est.wall)+' م²','المعجون':num(est.puttyKg)+' كجم','البطانة':num(est.primerL)+' لتر','الدهان النهائي':num(est.topcoatL)+' لتر','احتياجات المكان':designSelectedNeeds(st).join('، '),'خطة التوزيع':designLayoutPlan(st).points.join(' '),'خطة ألوان الأجناب':designLayoutPlan(st).colors.join('؛ ')};
  if(boq.some(x=>normAr(x.name)===normAr(item.name)&&Math.abs((parseNum(x.quantity)||0)-item.quantity)<1e-9)&&!confirm('يوجد بند تصميم مطابق بالفعل في المقايسة. هل تريد إضافته مرة أخرى؟'))return;
  boq.push(item);if(persist()){alert('اتضاف بند التصميم للمقايسة الموحدة.');go('boq')}else boq.pop();
 }
@@ -431,6 +573,9 @@ function designPreviewSVG(sty){
  <circle cx="200" cy="30" r="10" fill="${pop}"/><line x1="200" y1="0" x2="200" y2="20" stroke="${pop}" stroke-width="2"/>
  </svg>`;
 }
+let designImagesLoading=false;
+function applyDesignLiveImage(){try{const img=$('designLiveImg');if(!img)return false;const src=(typeof window!=='undefined'&&window.KREVORA_DESIGN_IMAGES)?window.KREVORA_DESIGN_IMAGES[designState.space]:null;if(src){img.src=src;const ph=$('designLivePlaceholder');if(ph)ph.style.display='none';img.style.display='block';return true}return false}catch(e){return false}}
+function ensureDesignImages(){if(applyDesignLiveImage())return;if(designImagesLoading)return;try{if(typeof document==='undefined'||!document.createElement||!document.head||!document.head.appendChild)return;designImagesLoading=true;const sc=document.createElement('script');sc.src='design-images.js';sc.async=true;sc.onload=function(){designImagesLoading=false;applyDesignLiveImage()};sc.onerror=function(){designImagesLoading=false;const ph=$('designLivePlaceholder');if(ph)ph.textContent='الصورة التوضيحية لم تُحمّل بعد — اتصل بالإنترنت مرة واحدة ثم افتح قسم التصميم من جديد.'};document.head.appendChild(sc)}catch(e){designImagesLoading=false}}
 function designPage(){
  if(designState.space==='bedroom')designState.space='master';
  if(!designSpaceInfo[designState.space])designState.space='reception';
@@ -439,36 +584,66 @@ function designPage(){
  const reqText=designRequestTextFor(st,est);
  const costLines=est?[['putty','معجون',est.puttyKg,'كجم'],['paintPrimer','بطانة / سيلر',est.primerL,'لتر'],['topcoat','دهان نهائي',est.topcoatL,'لتر'],['paintLabor','مصنعية دهان',est.wall,'م²']]:[];
  const designTotal=costLines.reduce((s,[k,,q])=>s+q*(prices[k]||0),0);
- $('content').innerHTML=`<div class="page-head"><div><h2>التصميم والستايلات</h2><div class="sub">اختار المكان من الصور تحت عشان تختار صح، وبعدها الستايل، وشوف اتجاه الألوان والخامات بالمـاركات، واحسب كميات الدهان واربطها بالمقايسة.</div></div><button class="btn" onclick="go('library')">مكتبة الأسعار والموديلات</button></div>
+ const needs=designNeeds[st.space]||[],selNeeds=designSelectedNeeds(st);
+ $('content').innerHTML=`<div class="page-head"><div><h2>التصميم والستايلات</h2><div class="sub">اختار المكان، شوف صورته الحية على طول، وبعدها الستايل واحتياجات المكان.</div></div><button class="btn" onclick="go('library')">مكتبة الأسعار والموديلات</button></div>
  <section class="panel"><h3>١) اختار المكان</h3>
  <input type="hidden" id="designSpace" value="${st.space}">
  ${designSpaceCardsHTML(st.space)}
  <div class="notice">المكان المختار دلوقتي: <b>${esc(designSpaces[st.space])}</b> <span dir="ltr">(${esc(designSpaceInfo[st.space].en)})</span> — ${esc(designSpaceInfo[st.space].desc)}</div>
- <h3>٢) الستايل والمقاسات</h3><div class="grid">
- ${selectField('designStyle','الستايل',Object.entries(designStyles).map(([k,v])=>[k,v.name]),'designChanged()')}
- ${field('designL','طول المكان',st.L,'م')}${field('designW','عرض المكان',st.W,'م')}${field('designH','ارتفاع السقف',st.H,'م')}${field('designopenings','مساحة الفتحات المخصومة (أبواب وشبابيك)',st.openings,'م²')}
- </div><div class="actions"><button class="btn primary" onclick="designChanged()">احسب وحدّث التصور</button></div>
+ <h3>٢) صورة توضيحية حية للستايل</h3>
+ <div class="live-example" id="designLiveExample"><span id="designLivePlaceholder">جاري تحميل الصورة التوضيحية الحية…</span><img id="designLiveImg" data-space="${st.space}" style="display:none" alt="صورة توضيحية حية — ${esc(designSpaces[st.space])} بستايل كلاسيك هادي" loading="lazy"></div>
+ <div class="sub">${st.style==='classic'?'دي صورة حية توضيحية لشكل '+esc(designSpaces[st.space])+' بستايل كلاسيك هادي، توريها للعميل على طول من غير نسخ ولا برامج تانية.':'الصورة دي مثال حي بستايل كلاسيك هادي؛ اختيارك «'+esc(sty.name)+'» بيغيّر اتجاه الألوان والخامات تحت، والصورة للتوضيح العام لشكل المكان.'}</div>
+ <h3>٣) الستايل</h3>
+ <input type="hidden" id="designStyle" value="${st.style}">
+ <div class="style-chips" role="radiogroup" aria-label="اختيار الستايل">${Object.entries(designStyles).map(([k,v])=>`<button type="button" class="style-chip${k===st.style?' selected':''}" role="radio" aria-checked="${k===st.style}" data-style="${k}" onclick="selectDesignStyle('${k}')">${esc(v.name)}</button>`).join('')}</div>
  <div class="style-card"><b>${esc(sty.name)}</b><div class="sub">${esc(sty.desc)}</div>
  <div class="sub"><b>نصيحة للمكان:</b> ${esc(designSpaceTips[st.space]||'')}</div>
  <div class="swatches">${sty.palette.map(c=>`<div class="swatch"><div class="chip" style="background:${c.hex}"></div><div class="sw-name"><b>${esc(c.n)}</b><br>${esc(c.paint)}</div></div>`).join('')}</div>
  <div class="sub"><b>الأرضية:</b> ${esc(sty.flooring)}<br><b>الإضاءة:</b> ${esc(sty.lighting)}<br><b>الأثاث والستائر:</b> ${esc(sty.furniture)}</div></div>
- <h3 style="margin-top:16px">معاينة اتجاه الألوان</h3>
- <div class="design-preview" id="designPreview">${designPreviewSVG(sty)}</div>
- <div class="sub">دي معاينة لاتجاه الألوان فقط، مش صورة واقعية. التصور الطبيعي الواقعي بيتم بإرسال صورة المكان لمحادثة Muse مع نص الطلب الجاهز تحت.</div></section>
- <section class="panel"><h3>كميات وتكلفة الدهان التقديرية</h3>
+ <h3 style="margin-top:16px">٤) احتياجات ${esc(designSpaces[st.space])}</h3>
+ <div class="sub">علّم على اللي المكان محتاجه (ستارة، سجادة، إضاءة...) وهيتسجل مع بند المقايسة ونص الطلب.</div>
+ <div class="needs-grid" id="designNeeds">${needs.map((n,i)=>`<label class="need-item"><input type="checkbox" data-need="${i}" ${selNeeds.includes(n)?'checked':''} onchange="toggleDesignNeed(${i},this.checked)"><span>${esc(n)}</span></label>`).join('')}</div>
+
+ <h3 style="margin-top:16px">٥) صوّر الأوضة وخطة التوزيع</h3>
+ <div class="sub">صوّر زوايا الأوضة بالكاميرا من جوه التطبيق، وحدد الجنب الكبير والصغير ومكان الباب والشباك، والبرنامج يقولك كل حاجة تتحط فين ولون كل جنب إيه. الصور على موبايلك فقط ولا تُرفع لأي مكان.</div>
+ <div class="actions">
+ <label class="btn primary" style="display:inline-block">📷 صوّر الأوضة بالكاميرا<input type="file" id="designCamera" aria-label="تصوير الأوضة بالكاميرا" accept="image/*" capture="environment" style="display:none" onchange="addDesignPhotos(this)"></label>
+ <label class="btn" style="display:inline-block">إضافة صور من المعرض<input type="file" id="designGallery" aria-label="إضافة صور زوايا الأوضة" accept="image/*" multiple style="display:none" onchange="addDesignPhotos(this)"></label>
+ </div>
+ ${designPhotos.length?`<div class="photo-thumbs" id="designPhotoThumbs">${designPhotos.map((u,i)=>`<div class="photo-thumb"><img src="${u}" alt="زاوية ${i+1} من الأوضة"><button type="button" aria-label="حذف الصورة ${i+1}" onclick="removeDesignPhoto(${i})">✕</button></div>`).join('')}</div><div class="sub">اتصورت ${designPhotos.length} زاوية — الصور محفوظة على موبايلك فقط.</div>`:'<div class="sub">لسه مفيش صور زوايا. صوّر كل ركن صورة عشان الخطة تبقى على طبيعة المكان.</div>'}
+ <div class="grid" style="margin-top:10px">
+ ${selectField('designDoorSide','مكان الباب',[['small','على الجنب الصغير'],['big','على الجنب الكبير']],'designChanged()')}
+ ${selectField('designWindowSide','مكان الشباك',[['big','على الجنب الكبير'],['small','على الجنب الصغير'],['none','مفيش شباك']],'designChanged()')}
+ ${selectField('designWindowDir','اتجاه الشباك (اختياري)',[['','مش معروف'],['بحري','بحري'],['قبلي','قبلي'],['شرقي','شرقي'],['غربي','غربي']],'designChanged()')}
+ </div>
+ <div class="sub">الجنب الكبير ${num(Math.max(st.L,st.W))} م × الجنب الصغير ${num(Math.min(st.L,st.W))} م (من المقاسات تحت — عدّلها هناك لو مختلفة). ${esc(designLayoutPlan(st).winTxt)}، والباب على ${sideName(st.doorSide||'small')}.</div>
+ <div class="plan-svg" id="designPlanSvg">${designPlanSVG(st)}</div>
+ <div class="sub">ده مخطط توزيع علوي بسيط يوضح أماكن الأثاث والباب والشباك والستارة والنجفة، مش صورة واقعية.</div>
+ <b>خطة التوزيع — كل حاجة تتحط فين:</b>
+ <ul class="plan-list" id="designLayoutPlan">${designLayoutPlan(st).points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <b>خطة ألوان كل جنب:</b>
+ <ul class="plan-list" id="designColorPlan">${designLayoutPlan(st).colors.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <details class="design-fold"><summary>٦) المقاسات وكميات وتكلفة الدهان (اضغط للفتح)</summary>
+ <div class="grid" style="margin-top:10px">
+ ${field('designL','طول المكان',st.L,'م')}${field('designW','عرض المكان',st.W,'م')}${field('designH','ارتفاع السقف',st.H,'م')}${field('designopenings','مساحة الفتحات المخصومة (أبواب وشبابيك)',st.openings,'م²')}
+ </div><div class="actions"><button class="btn primary" onclick="designChanged()">احسب وحدّث</button></div>
  ${est?`<div class="stats"><div class="stat"><small>مساحة الحوائط الصافية</small><strong>${num(est.wall)} م²</strong></div><div class="stat"><small>مساحة الأرضية</small><strong>${num(est.floor)} م²</strong></div><div class="stat"><small>دهان نهائي (وجهين)</small><strong>${num(est.topcoatL)} لتر</strong></div><div class="stat"><small>تكلفة تقديرية من المكتبة</small><strong>${designTotal>0?money(designTotal):'بدون أسعار'}</strong></div></div>
  <div class="sub">المعجون ${num(est.puttyKg)} كجم (وجهين) • البطانة ${num(est.primerL)} لتر • الدهان النهائي ${num(est.topcoatL)} لتر (وجهين) — بنفس معدلات قسم الدهانات مع هالك 5٪. التكلفة من أسعار مكتبتك الحالية، والبنود بدون سعر لا تُحسب.</div>
  <div class="actions"><button class="btn primary" onclick="addDesignToBOQ()">إضافة بند التصميم للمقايسة</button><button class="btn" onclick="go('painting')">فتح قسم الدهانات للتفصيل</button></div>`
  :'<div class="notice">راجع المقاسات: الطول والعرض والارتفاع أرقام أكبر من صفر.</div>'}
- </section>
- <section class="panel"><h3>صورة المكان الحقيقية</h3>
- <div class="sub" id="designPhotoNote">صوّر الغرفة أو المكان واختار الصورة هنا لمعاينتها على جهازك فقط (لا تُرفع لأي مكان). للتصور الطبيعي: ابعت الصورة نفسها في محادثة Muse مع نص الطلب الجاهز.</div>
+ </details>
+ <details class="design-fold"><summary>صورة المكان الحقيقية وطلب تصور خاص (اختياري)</summary>
+ <div class="sub" id="designPhotoNote" style="margin-top:10px">الصورة اللي فوق مثال حي جاهز. لو عايز تصور على صورة مكان العميل نفسه: صوّره واختار الصورة هنا لمعاينتها على جهازك فقط (لا تُرفع لأي مكان)، وابعتها في محادثة Muse مع نص الطلب.</div>
  <label class="btn" style="display:inline-block">اختيار صورة المكان<input type="file" id="designPhoto" aria-label="اختيار صورة المكان" accept="image/*" style="display:none" onchange="previewDesignPhoto(this)"></label>
  <img id="designPhotoImg" class="design-photo" alt="صورة المكان" ${designPhotoURL?`src="${designPhotoURL}"`:'style="display:none"'}>
- <div class="field" style="margin-top:12px"><label for="designRequestText">نص طلب التصور الجاهز (انسخه وابعه مع الصورة)</label><textarea id="designRequestText" rows="6" readonly>${esc(reqText)}</textarea></div>
- <div class="actions"><button class="btn primary" onclick="copyDesignRequest()">نسخ نص الطلب</button></div></section>`;
+ <div class="field" style="margin-top:12px"><label for="designRequestText">نص طلب التصور الجاهز</label><textarea id="designRequestText" rows="6" readonly>${esc(reqText)}</textarea></div>
+ <div class="actions"><button class="btn primary" onclick="copyDesignRequest()">نسخ نص الطلب</button></div></details></section>`;
  const sp=$('designSpace');if(sp)sp.value=st.space;
  const sy=$('designStyle');if(sy)sy.value=st.style;
+ const ds=$('designDoorSide');if(ds)ds.value=st.doorSide||'small';
+ const ws=$('designWindowSide');if(ws)ws.value=st.windowSide||'big';
+ const wd=$('designWindowDir');if(wd)wd.value=st.windowDir||'';
+ ensureDesignImages();
 }
 function librarySummary(){const ks=Object.keys(priceMeta);return{total:ks.length,priced:ks.filter(k=>prices[k]>0).length,unpriced:ks.filter(k=>!(prices[k]>0)).length,brands:ks.filter(k=>String(prices['_brand_'+k]||'').trim()).length}}
 function libraryPage(){
