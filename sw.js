@@ -1,6 +1,6 @@
-const CACHE='krevora-v15-24';
+const CACHE='krevora-v15-25';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./design-images.js'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});
 const OFFLINE_HTML='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KREVORA دون إنترنت</title><body style="font-family:Tahoma,Arial,sans-serif;background:#0c0d10;color:#f5f2ea;text-align:center;padding:40px 20px"><h1 style="color:#c8a45b">KREVORA</h1><p>أنت دون إنترنت، ولم تُحفظ نسخة التطبيق على هذا الجهاز بعد.</p><p>اتصل بالإنترنت مرة واحدة وافتح التطبيق، وبعدها سيعمل دون إنترنت وبياناتك محفوظة على جهازك.</p></body></html>';

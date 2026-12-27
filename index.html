@@ -189,18 +189,18 @@ let projects=safeLoad('kr16_projects',[]);
 let currentProjectId=safeLoad('kr16_current_id','');
 const pageNames={home:'لوحة التحكم',projects:'مشاريعي',project:'بيانات المشروع',masonry:'المباني والطوب',plaster:'المحارة',plumbing:'السباكة',electric:'الكهرباء',insulation:'العزل',flooring:'الأرضيات',painting:'الدهانات',carpentry:'النجارة والأبواب',kitchen:'المطابخ والأخشاب',aluminum:'الألوميتال والزجاج',decor:'الديكورات والتجليد',design:'التصميم والستايلات',library:'مكتبة الأسعار والموديلات',boq:'المقايسة الموحدة'};
 const priceMeta={
-brick:['طوبة','طوبة'],cement:['أسمنت','شيكارة 50 كجم'],sand:['رمل','م³'],masonryLabor:['مصنعية مباني','م²'],
-plasterCement:['أسمنت محارة','شيكارة 50 كجم'],plasterSand:['رمل محارة','م³'],plasterLabor:['مصنعية محارة','م²'],
+brickRed24:['طوب أحمر طفلي 24×11×6','طوبة'],brickRedDouble:['طوب أحمر دوبل 24×11×12','طوبة'],brickRed25:['طوب أحمر 25×12×6 (10 خرم)','طوبة'],brickCementSolid:['طوب أسمنتي مصمت 25×12×6','طوبة'],blockHollow10:['بلوك أسمنتي مفرغ 40×20×10','بلوكة'],blockHollow15:['بلوك أسمنتي مفرغ 40×20×15','بلوكة'],blockHollow20:['بلوك أسمنتي مفرغ 40×20×20','بلوكة'],blockAAC20:['بلوك خفيف AAC 60×25×20','بلوكة'],brickCustom:['طوب/بلوك مقاس مخصص','قطعة'],cement:['أسمنت','شيكارة 50 كجم'],sand:['رمل','م³'],masonryLaborBrick:['مصنعية مباني طوب أحمر','م²'],masonryLaborSolid:['مصنعية مباني طوب أسمنتي مصمت','م²'],masonryLaborBlock:['مصنعية مباني بلوك مفرغ','م²'],masonryLaborAAC:['مصنعية مباني بلوك خفيف AAC','م²'],
+plasterCement:['أسمنت محارة','شيكارة 50 كجم'],plasterSand:['رمل محارة','م³'],plasterLaborOrdinary:['مصنعية محارة عادية/داخلية','م²'],plasterLaborBoaj:['مصنعية محارة بؤج وأوتار','م²'],plasterLaborFacade:['مصنعية محارة واجهات/رطبة','م²'],
 coldPipe:['ماسورة تغذية باردة','متر'],hotPipe:['ماسورة تغذية ساخنة','متر'],drainPipe:['ماسورة صرف 50/75 مم','متر'],drainPipe110:['ماسورة صرف 110 مم (تواليت/رئيسي)','متر'],plumbFitting:['وصلات وأكواع','قطعة'],valve:['محبس','قطعة'],sanitary:['جهاز صحي','قطعة'],floorDrain:['صفاية أرضية','قطعة'],plumbLabor:['مصنعية سباكة','نقطة'],
-conduit:['ماسورة كهرباء','متر'],wire:['سلك كهرباء','متر'],box:['علبة كهرباء','قطعة'],socket:['مخرج قوى','نقطة'],switch:['مفتاح','نقطة'],light:['نقطة إنارة','نقطة'],panel:['لوحة توزيع','قطعة'],electricLabor:['مصنعية كهرباء','نقطة'],
-membrane:['مادة عزل','كجم'],primer:['برايمر','كجم'],mesh:['شبك عزل','م²'],insulationLabor:['مصنعية عزل','م²'],
-tile:['بلاط/سيراميك','م²'],adhesive:['لاصق بلاط','كجم'],grout:['مادة ملء فواصل','كجم'],floorExtra:['مستلزمات أرضيات','م²'],floorLabor:['مصنعية تركيب','م²'],
-putty:['معجون','كجم'],paintPrimer:['بطانة','لتر'],topcoat:['دهان نهائي','لتر'],sandpaper:['صنفرة ومستهلكات','م²'],paintLabor:['مصنعية دهان','م²'],
+conduit:['ماسورة كهرباء','متر'],wireLight:['سلك إنارة 1.5 مم²','متر'],wireSocket:['سلك برايز 2.5 مم²','متر'],wireHeavy:['سلك أحمال ثقيلة 4 مم²','متر'],box:['علبة كهرباء','قطعة'],socket:['مخرج قوى','نقطة'],switch:['مفتاح','نقطة'],light:['نقطة إنارة','نقطة'],panel:['لوحة توزيع','قطعة'],electricLabor:['مصنعية كهرباء','نقطة'],
+membraneCementitious:['مادة عزل أسمنتي بوليمري','كجم'],membraneBitumen:['مادة عزل بيتوميني','كجم'],primer:['برايمر','كجم'],mesh:['شبك عزل','م²'],insulationLaborBitumen:['مصنعية عزل بيتوميني','م²'],insulationLaborCementitious:['مصنعية عزل أسمنتي بوليمري','م²'],insulationLaborUltra:['مصنعية عزل نظام مزدوج','م²'],
+tileCeramic60:['سيراميك أرضيات 60×60','م²'],tilePorcelain:['بورسلين 60×120','م²'],tileWall:['سيراميك حوائط 30×60','م²'],tileSmall:['سيراميك 30×30 خدمي','م²'],adhesive:['لاصق بلاط','كجم'],grout:['مادة ملء فواصل','كجم'],floorExtra:['مستلزمات أرضيات','م²'],floorLaborCeramic:['مصنعية تركيب سيراميك','م²'],floorLaborPorcelain:['مصنعية تركيب بورسلين','م²'],
+putty:['معجون','كجم'],paintPrimer:['بطانة','لتر'],topcoatEconomic:['دهان نهائي اقتصادي','لتر'],topcoatSuper:['دهان نهائي سوبر لوكس','لتر'],sandpaper:['صنفرة ومستهلكات','م²'],paintLaborEconomic:['مصنعية دهان اقتصادي','م²'],paintLaborSuper:['مصنعية دهان سوبر لوكس','م²'],paintLaborRefresh:['مصنعية تجديد دهان (وش نظافة)','م²'],
 woodBoard:['لوح خشب/مصنعية خامة','لوح'],hinge:['مفصلة','قطعة'],handle:['مقبض','قطعة'],carpLabor:['مصنعية نجارة','م²'],
 kitchenBoard:['ألواح جسم المطبخ','م²'],kitchenAccessory:['إكسسوارات مطبخ متنوعة','طقم'],kitchenLabor:['مصنعية تصنيع وتركيب مطبخ','م طولي'],
-kitchenDoorBoard:['ألواح الأبواب والواجهات','م²'],kitchenBackBoard:['ألواح الظهر','م²'],kitchenEdge:['شريط حواف PVC','م طولي'],kitchenHinge:['مفصلة باب مطبخ','قطعة'],kitchenRunner:['طقم مجرى درج','طقم'],kitchenHandle:['مقبض مطبخ','قطعة'],kitchenLeg:['رجل وحدة','قطعة'],kitchenSkirting:['وزرة مطبخ','م طولي'],kitchenShelfBoard:['لوح رف داخلي','م²'],kitchenWorktop:['سطح عمل / رخامة مطبخ','م²'],kitchenBacksplash:['وزرة خلفية / ظهر رخامة','م²'],kitchenSink:['حوض مطبخ','قطعة'],kitchenTap:['خلاط مطبخ','قطعة'],
-alumProfile:['قطاع ألومنيوم','كجم'],glass:['زجاج','م²'],alumAccessory:['إكسسوارات ألوميتال','طقم'],alumLabor:['مصنعية ألوميتال','م²'],
-decorMaterial:['خامة ديكور/تجليد','م²'],decorLabor:['مصنعية ديكور','م²']
+kitchenFrontHPL:['واجهات مطبخ HPL','م²'],kitchenFrontAcrylic:['واجهات مطبخ أكريليك','م²'],kitchenFrontUV:['واجهات مطبخ UV','م²'],kitchenFrontLamiGloss:['واجهات مطبخ لامي جلوس','م²'],kitchenBackBoard:['ألواح الظهر','م²'],kitchenEdge:['شريط حواف PVC','م طولي'],kitchenHinge:['مفصلة باب مطبخ','قطعة'],kitchenRunner:['طقم مجرى درج','طقم'],kitchenHandle:['مقبض مطبخ','قطعة'],kitchenLeg:['رجل وحدة','قطعة'],kitchenSkirting:['وزرة مطبخ','م طولي'],kitchenShelfBoard:['لوح رف داخلي','م²'],kitchenWorktopGranite:['سطح عمل جرانيت','م²'],kitchenWorktopQuartz:['سطح عمل كوارتز','م²'],kitchenWorktopMarble:['سطح عمل رخام','م²'],kitchenBacksplash:['وزرة خلفية / ظهر رخامة','م²'],kitchenSink:['حوض مطبخ','قطعة'],kitchenTap:['خلاط مطبخ','قطعة'],
+alumProfile:['قطاع ألومنيوم (بالكيلو — الوزن يختلف حسب القطاع)','كجم'],glassSingle:['زجاج سنجل 6 مم','م²'],glassDouble:['زجاج دبل','م²'],alumAccessory:['إكسسوارات ألوميتال','طقم'],alumLabor:['مصنعية ألوميتال','م²'],
+decorWPC:['بديل خشب WPC','م²'],decorMarbleAlt:['بديل رخام PVC','م²'],decorLabor:['مصنعية ديكور','م²']
 };
 
 const APP_VERSION='15';
@@ -211,8 +211,25 @@ function fmtDate(iso){if(!iso)return 'غير مسجل';const d=new Date(iso);ret
 function backupBannerHTML(){if(!backupReminderDue(meta,hasUserData()))return '';return `<div class="banner no-print"><b>⚠ تذكير بالنسخة الاحتياطية</b><br>آخر تصدير: ${esc(fmtDate(meta.lastExportAt))}. بياناتك محفوظة على هذا الجهاز فقط، فصدّر نسخة JSON واحفظها خارج الهاتف حتى لا تضيع لو تغيّر الجهاز أو مُسحت بيانات المتصفح.<div class="actions"><button class="btn primary" onclick="exportBackup()">تصدير نسخة احتياطية الآن</button><button class="btn ghost" onclick="snoozeBackup()">ذكّرني بعد 3 أيام</button></div></div>`}
 function snoozeBackup(){meta.snoozeUntil=Date.now()+3*86400000;saveMeta();render()}
 function updateNetStatus(){const on=typeof navigator==='undefined'||navigator.onLine!==false;const t=$('netText'),d=$('netDot'),pill=$('netStatus');if(t)t.textContent=on?'متصل':'دون إنترنت';if(d)d.className='net-dot'+(on?'':' off');if(pill){pill.className='pill'+(on?'':' off');pill.title=on?'متصل بالإنترنت':'دون إنترنت — التطبيق يعمل وبياناتك على جهازك'}const sb=$('sideBackup');if(sb)sb.textContent='آخر نسخة احتياطية: '+fmtDate(meta.lastExportAt)}
-async function checkForUpdate(){try{if(typeof navigator!=='undefined'&&navigator.onLine===false){alert('أنت دون إنترنت الآن. التحديث يحتاج اتصالًا؛ بياناتك وتطبيقك الحالي يعملان دون إنترنت.');return}if(!('serviceWorker' in navigator)){alert('فحص التحديث متاح في النسخة المثبتة/المنشورة فقط.');return}const reg=await navigator.serviceWorker.getRegistration();if(!reg){alert('لا يوجد تحديث مسجل بعد. افتح التطبيق من الرابط الرسمي مرة واحدة ثم أعد المحاولة.');return}await reg.update();if(reg.waiting){showUpdateBanner(reg)}else if(reg.installing){alert('جارٍ تنزيل تحديث جديد الآن. انتظر ثوانٍ وستظهر رسالة «يوجد تحديث جديد».')}else alert('أنت على أحدث نسخة متاحة حاليًا (V15).')}catch(e){alert('تعذر فحص التحديث الآن. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.')}}
-function showUpdateBanner(reg){if(document.getElementById('updateBanner'))return;const div=document.createElement('div');div.id='updateBanner';div.className='banner no-print';div.innerHTML='<b>يوجد تحديث جديد لـ KREVORA</b><br>لن تضيع بياناتك المحلية عند التحديث.<div class="actions"><button class="btn primary" id="applyUpdateBtn">تحديث الآن</button><button class="btn ghost" onclick="this.closest(\'.banner\').remove()">لاحقًا</button></div>';const c=$('content');if(c)c.prepend(div);const b=document.getElementById('applyUpdateBtn');if(b)b.onclick=()=>{if(reg&&reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});setTimeout(()=>location.reload(),600)}}
+// Auto-update: a new version downloads and applies by itself (open / focus /
+// back online / periodic check). Manual «فحص التحديث» stays as a fallback.
+// Draft inputs are stashed in sessionStorage before the one automatic reload,
+// so nothing Mohamed typed is lost; a guard prevents any reload loop.
+let autoUpdateReloading=false;
+function shouldAutoReload(hasController,alreadyReloading){return !!hasController&&!alreadyReloading}
+function stashDraftsForUpdate(){try{captureDraft();sessionStorage.setItem('kr_drafts',JSON.stringify({page,drafts}));sessionStorage.setItem('kr_auto_updated','1')}catch(e){}}
+function restoreStashedDrafts(){try{const raw=sessionStorage.getItem('kr_drafts');if(raw){const data=JSON.parse(raw);if(data&&data.drafts)Object.assign(drafts,data.drafts);sessionStorage.removeItem('kr_drafts')}if(sessionStorage.getItem('kr_auto_updated')){sessionStorage.removeItem('kr_auto_updated');showUpdateToast()}}catch(e){}}
+function showUpdateToast(){if(typeof document==='undefined'||document.getElementById('updateToast'))return;const div=document.createElement('div');div.id='updateToast';div.className='banner no-print';div.innerHTML='<b>✅ تم التحديث تلقائيًا</b><br>أنت الآن على أحدث نسخة من KREVORA، وبياناتك ومدخلاتك محفوظة.';const c=$('content');if(c)c.prepend(div);setTimeout(()=>{if(div.parentNode)div.remove()},6000)}
+function applyAutoUpdate(reg){if(!reg||!reg.waiting)return false;if(!shouldAutoReload(!!(navigator.serviceWorker&&navigator.serviceWorker.controller),autoUpdateReloading))return false;autoUpdateReloading=true;stashDraftsForUpdate();reg.waiting.postMessage({type:'SKIP_WAITING'});setTimeout(()=>{try{location.reload()}catch(e){}},1500);return true}
+function showUpdateBanner(reg){return applyAutoUpdate(reg)}
+async function checkForUpdate(){try{if(typeof navigator!=='undefined'&&navigator.onLine===false){alert('أنت دون إنترنت الآن. التحديث يحتاج اتصالًا؛ بياناتك وتطبيقك الحالي يعملان دون إنترنت.');return}if(!('serviceWorker' in navigator)){alert('فحص التحديث متاح في النسخة المثبتة/المنشورة فقط.');return}const reg=await navigator.serviceWorker.getRegistration();if(!reg){alert('لا يوجد تحديث مسجل بعد. افتح التطبيق من الرابط الرسمي مرة واحدة ثم أعد المحاولة.');return}await reg.update();if(reg.waiting){applyAutoUpdate(reg)}else if(reg.installing){alert('جارٍ تنزيل تحديث جديد الآن، وسيُطبق تلقائيًا فور اكتماله دون أي خطوة منك.')}else alert('أنت على أحدث نسخة متاحة حاليًا (V15). التحديثات الجديدة تنزل وتتطبق تلقائيًا.')}catch(e){alert('تعذر فحص التحديث الآن. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.')}}
+function setupAutoUpdate(reg){if(!reg)return;const check=()=>{if(typeof navigator!=='undefined'&&navigator.onLine===false)return;reg.update().then(()=>{if(reg.waiting)applyAutoUpdate(reg)}).catch(()=>{})};
+ if(reg.waiting&&navigator.serviceWorker.controller)applyAutoUpdate(reg);
+ reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){if(reg.waiting)applyAutoUpdate(reg);else setTimeout(()=>{if(reg.waiting)applyAutoUpdate(reg)},300)}})});
+ if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('focus',check);window.addEventListener('online',check)}
+ if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+ if(typeof setInterval!=='undefined')setInterval(check,30*60*1000);
+ check()}
 function toggleMenu(){$('sidebar').classList.toggle('open')}document.addEventListener('click',e=>{const sb=$('sidebar');if(sb.classList.contains('open')&&!sb.contains(e.target)&&!e.target.closest('.mobile-menu'))sb.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sidebar').classList.remove('open')})
 const drafts={};function captureDraft(){document.querySelectorAll('#content input,#content select,#content textarea').forEach(el=>{if(el.id&&el.type!=='file')drafts[page+':'+el.id]=el.value})}function restoreDraft(){document.querySelectorAll('#content input,#content select,#content textarea').forEach(el=>{const k=page+':'+el.id;if(el.id&&k in drafts&&el.type!=='file')el.value=drafts[k]})}const navStack=[];
 function updateBackBtn(){const b=$('backBtn');if(!b)return;const show=page!=='home';b.hidden=!show;b.disabled=!show;if(typeof b.setAttribute==='function')b.setAttribute('aria-hidden',show?'false':'true')}
@@ -246,7 +263,7 @@ pricing={overhead:readVal('overhead'),contingency:readVal('contingency'),profit:
 if(persist())alert('تم حفظ بيانات المشروع وإعدادات التسعير على هذا الجهاز.');else{project=oldProject;pricing=oldPricing}
 }
 
-const libGroups={masonry:['brick','cement','sand','masonryLabor'],plaster:['plasterCement','plasterSand','plasterLabor'],plumbing:['coldPipe','hotPipe','drainPipe','drainPipe110','plumbFitting','valve','sanitary','floorDrain','plumbLabor'],electric:['conduit','wire','box','socket','switch','light','panel','electricLabor'],insulation:['membrane','primer','mesh','insulationLabor'],flooring:['tile','adhesive','grout','floorExtra','floorLabor'],painting:['putty','paintPrimer','topcoat','sandpaper','paintLabor'],carpentry:['woodBoard','hinge','handle','carpLabor'],kitchen:['kitchenBoard','kitchenAccessory','kitchenLabor','kitchenDoorBoard','kitchenBackBoard','kitchenEdge','kitchenHinge','kitchenRunner','kitchenHandle','kitchenLeg','kitchenSkirting','kitchenShelfBoard','kitchenWorktop','kitchenBacksplash','kitchenSink','kitchenTap'],aluminum:['alumProfile','glass','alumAccessory','alumLabor'],decor:['decorMaterial','decorLabor']};
+const libGroups={masonry:['brickRed24','brickRedDouble','brickRed25','brickCementSolid','blockHollow10','blockHollow15','blockHollow20','blockAAC20','brickCustom','cement','sand','masonryLaborBrick','masonryLaborSolid','masonryLaborBlock','masonryLaborAAC'],plaster:['plasterCement','plasterSand','plasterLaborOrdinary','plasterLaborBoaj','plasterLaborFacade'],plumbing:['coldPipe','hotPipe','drainPipe','drainPipe110','plumbFitting','valve','sanitary','floorDrain','plumbLabor'],electric:['conduit','wireLight','wireSocket','wireHeavy','box','socket','switch','light','panel','electricLabor'],insulation:['membraneCementitious','membraneBitumen','primer','mesh','insulationLaborBitumen','insulationLaborCementitious','insulationLaborUltra'],flooring:['tileCeramic60','tilePorcelain','tileWall','tileSmall','adhesive','grout','floorExtra','floorLaborCeramic','floorLaborPorcelain'],painting:['putty','paintPrimer','topcoatEconomic','topcoatSuper','sandpaper','paintLaborEconomic','paintLaborSuper','paintLaborRefresh'],carpentry:['woodBoard','hinge','handle','carpLabor'],kitchen:['kitchenBoard','kitchenAccessory','kitchenLabor','kitchenFrontHPL','kitchenFrontAcrylic','kitchenFrontUV','kitchenFrontLamiGloss','kitchenBackBoard','kitchenEdge','kitchenHinge','kitchenRunner','kitchenHandle','kitchenLeg','kitchenSkirting','kitchenShelfBoard','kitchenWorktopGranite','kitchenWorktopQuartz','kitchenWorktopMarble','kitchenBacksplash','kitchenSink','kitchenTap'],aluminum:['alumProfile','glassSingle','glassDouble','alumAccessory','alumLabor'],decor:['decorWPC','decorMarbleAlt','decorLabor']};
 const libGroupNames={masonry:'المباني',plaster:'المحارة',plumbing:'السباكة',electric:'الكهرباء',insulation:'العزل',flooring:'الأرضيات',painting:'الدهانات',carpentry:'النجارة',kitchen:'المطابخ',aluminum:'الألوميتال',decor:'الديكور'};
 function libGroupOf(k){for(const[g,ks]of Object.entries(libGroups))if(ks.includes(k))return g;return 'other'}
 function normAr(s){return String(s||'').toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[إأآٱا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim()}
@@ -255,7 +272,7 @@ function filterLibrary(){const q=$('libSearch')?.value||'',f=$('libFilter')?.val
 // Brand/type CHOICES per material (Egyptian market). User picks; 'أخرى' = write his own.
 // Labor items have no brand select. Stored brand text not in the list is preserved as custom.
 const brandOptions={
-brick:['طوب طفلي أحمر — مصنع حسب المنطقة','العمار مصر','طوب أسمنتي مصمت','بلوك أسمنتي مفرغ','بلوك خفيف AAC'],
+brickRed24:['طوب طفلي أحمر — مصنع حسب المنطقة','العمار مصر'],brickRedDouble:['طوب طفلي أحمر دوبل — مصنع حسب المنطقة','العمار مصر'],brickRed25:['طوب طفلي أحمر 10 خرم — مصنع حسب المنطقة','العمار مصر'],brickCementSolid:['طوب أسمنتي مصمت — مصنع حسب المنطقة','العمار مصر'],blockHollow10:['بلوك أسمنتي مفرغ — مصنع حسب المنطقة'],blockHollow15:['بلوك أسمنتي مفرغ — مصنع حسب المنطقة'],blockHollow20:['بلوك أسمنتي مفرغ — مصنع حسب المنطقة'],blockAAC20:['سيبوركس AAC','بلوك خفيف — مصنع حسب المنطقة'],brickCustom:['مصنع حسب المنطقة'],
 cement:['السويس 42.5','حلوان 42.5','العسكري 42.5','المخصوص 42.5','مصر بني سويف 42.5','المصريين 42.5','الفهد 42.5','مقاوم للكبريتات','أبيض الفيروز 52.5'],
 sand:['رمل حرش','رمل ناعم مغسول'],
 plasterCement:['التعمير 32.5','أسيوط تشطيبات','لافارج تشطيبات','السويس 42.5','حلوان 42.5'],
@@ -269,29 +286,29 @@ valve:['بي آر BR','الشريف','إيديال ستاندرد'],
 sanitary:['إيديال ستاندرد','ديورافيت','ليسيكو'],
 floorDrain:['الشريف','سمارت هوم','ستانلس محلي'],
 conduit:['الشريف','الأهرام'],
-wire:['السويدي','الجيزة','المتحدة'],
+wireLight:['السويدي','الجيزة','المتحدة'],wireSocket:['السويدي','الجيزة','المتحدة'],wireHeavy:['السويدي','الجيزة','المتحدة'],
 box:['سانشي','شنايدر'],
 socket:['شنايدر','ليجراند','سانشي'],
 switch:['شنايدر','ليجراند','سانشي'],
 light:['فيليبس','إليوس','محلي'],
 panel:['شنايدر','ABB','سانشي'],
-membrane:['سيكا','مابي','بيتومين معدل','أسمنتي بوليمري'],
+membraneCementitious:['سيكا 107','مابي','أسمنتي بوليمري'],membraneBitumen:['بيتومين معدل','ممبرين بيتوميني'],
 primer:['سيكا','مابي','برايمر بيتوميني','برايمر أكريليك'],
 mesh:['شبك فيبر جلاس مقاوم للقلويات'],
-tile:['كليوباترا','الجوهرة','ليسيكو','رويال','آرت'],
+tileCeramic60:['كليوباترا','الجوهرة','ليسيكو','رويال','آرت'],tilePorcelain:['كليوباترا','الجوهرة','ليسيكو','رويال','آرت'],tileWall:['كليوباترا','الجوهرة','ليسيكو','رويال','آرت'],tileSmall:['كليوباترا','الجوهرة','ليسيكو'],
 adhesive:['سيكا','مابي','كيماويات البناء الحديثة','سافيتو'],
 grout:['مابي','سيكا','أسمنت أبيض'],
 floorExtra:['فواصل تمدد وصلبان'],
 putty:['جوتن','سكيب','سايبس','GLC','كابسي'],
 paintPrimer:['جوتن','سكيب','سايبس','GLC','كابسي'],
-topcoat:['جوتن','سكيب','سايبس','GLC','كابسي'],
+topcoatEconomic:['سايبس 2000','GLC','سكيب','كابسي'],topcoatSuper:['جوتن فينوماستيك','سايبس 700','GLC داي-تون','سكيب'],
 sandpaper:['صنفرة عادية','صنفرة مائية'],
 woodBoard:['كونتر','كونتر بلاي','MDF'],
 hinge:['ستانلس','نحاس'],
 handle:['ستانلس','ألومنيوم'],
 kitchenBoard:['كونتر بلاي','MDF','كونتر ميلامين'],
 kitchenAccessory:['بلوم','هيتيش','محلي'],
-kitchenDoorBoard:['HPL','أكريليك','UV','لامي جلوس'],
+kitchenFrontHPL:['HPL على كونتر','HPL على MDF'],kitchenFrontAcrylic:['أكريليك لامع','أكريليك مط'],kitchenFrontUV:['UV لامع'],kitchenFrontLamiGloss:['لامي جلوس'],
 kitchenBackBoard:['كونتر رفيع','MDF رفيع'],
 kitchenEdge:['PVC نفس لون اللوح'],
 kitchenHinge:['بلوم','هيتيش','صيني'],
@@ -300,14 +317,14 @@ kitchenHandle:['ألومنيوم','ستانلس'],
 kitchenLeg:['بلاستيك قابل للضبط'],
 kitchenSkirting:['PVC','ألومنيوم'],
 kitchenShelfBoard:['كونتر بلاي','MDF','كونتر ميلامين'],
-kitchenWorktop:['جرانيت','كوارتز','رخام'],
+kitchenWorktopGranite:['جرانيت محلي','جرانيت مستورد'],kitchenWorktopQuartz:['كوارتز'],kitchenWorktopMarble:['رخام محلي','رخام مستورد'],
 kitchenBacksplash:['جرانيت','سيراميك','زجاج'],
 kitchenSink:['إيديال ستاندرد','ستانلس محلي'],
 kitchenTap:['جروهي','إيديال ستاندرد'],
 alumProfile:['PS صغير','PS كبير','تانجو','جامبو'],
-glass:['زجاج 6 مم عادي','زجاج سيكوريت','زجاج مزدوج'],
+glassSingle:['زجاج 6 مم عادي','زجاج سيكوريت 6 مم'],glassDouble:['زجاج دبل 6+12+6','زجاج دبل بجورجيا'],
 alumAccessory:['عجل ومقابض وأقفال'],
-decorMaterial:['WPC','بديل رخام PVC','تجليد خشب']};
+decorWPC:['WPC بديل خشب','تجليد خشب'],decorMarbleAlt:['بديل رخام PVC']};
 function brandCellHTML(k,label){
 const opts=brandOptions[k];const stored=prices['_brand_'+k]||'';
 if(!opts)return `<div class="brand-cell"><input aria-label="ماركة أو مصنع ${esc(label)}" id="brand_${k}" value="${esc(stored)}" placeholder="الماركة / المصنع"></div>`;
@@ -571,7 +588,7 @@ function copyDesignRequest(){
 function addDesignToBOQ(){
  readDesignInputs();const st=designState,est=designEstimate(st.L,st.W,st.H,st.openings);
  if(!est||est.wall<=0){alert('راجع مقاسات المكان: الطول والعرض والارتفاع أكبر من صفر، والفتحات أقل من مساحة الحوائط.');return}
- const lines=[['putty',est.puttyKg],['paintPrimer',est.primerL],['topcoat',est.topcoatL],['paintLabor',est.wall]];
+ const lines=[['putty',est.puttyKg],['paintPrimer',est.primerL],['topcoatEconomic',est.topcoatL],['paintLaborEconomic',est.wall]];
  const missing=lines.filter(([k])=>!(prices[k]>0)).map(([k])=>priceMeta[k][0]);
  const total=lines.reduce((s,[k,q])=>s+q*(prices[k]||0),0);
  if(total<=0){alert('لا توجد أسعار دهانات في المكتبة بعد. افتح «مكتبة الأسعار والموديلات» وعبّئ الأسعار الاسترشادية أو أسعارك أولًا.');return}
@@ -651,7 +668,7 @@ function designPage(){
  const st=designState,sty=designStyles[st.style]||designStyles.classic;
  const est=designEstimate(st.L,st.W,st.H,st.openings);
  const reqText=designRequestTextFor(st,est);
- const costLines=est?[['putty','معجون',est.puttyKg,'كجم'],['paintPrimer','بطانة / سيلر',est.primerL,'لتر'],['topcoat','دهان نهائي',est.topcoatL,'لتر'],['paintLabor','مصنعية دهان',est.wall,'م²']]:[];
+ const costLines=est?[['putty','معجون',est.puttyKg,'كجم'],['paintPrimer','بطانة / سيلر',est.primerL,'لتر'],['topcoatEconomic','دهان نهائي اقتصادي',est.topcoatL,'لتر'],['paintLaborEconomic','مصنعية دهان اقتصادي',est.wall,'م²']]:[];
  const designTotal=costLines.reduce((s,[k,,q])=>s+q*(prices[k]||0),0);
  const needs=designNeeds[st.space]||[],selNeeds=designSelectedNeeds(st);
  $('content').innerHTML=`<div class="page-head"><div><h2>التصميم والستايلات</h2><div class="sub">اختار المكان، شوف صورته الحية على طول، وبعدها الستايل واحتياجات المكان.</div></div><button class="btn" onclick="go('library')">مكتبة الأسعار والموديلات</button></div>
@@ -742,18 +759,18 @@ if(persist())alert('تم حفظ مكتبة الأسعار. أعد حساب أي 
 
 // Indicative Dec-2026 Egyptian market prices (researched, see section data reports).
 // Seeding fills ONLY empty prices; never overwrites user-entered values.
-const indicativePrices={brick:3.5,cement:205,sand:440,masonryLabor:25,plasterCement:205,plasterSand:440,plasterLabor:50,
+const indicativePrices={brickRed24:3.3,brickRedDouble:5.2,brickCementSolid:3.8,blockHollow10:22,blockHollow15:25,blockHollow20:28,blockAAC20:90,cement:205,sand:440,masonryLaborBrick:30,masonryLaborSolid:50,plasterCement:205,plasterSand:440,plasterLaborOrdinary:50,plasterLaborBoaj:65,plasterLaborFacade:80,
 coldPipe:35,hotPipe:55,drainPipe:100,drainPipe110:321,plumbFitting:25,valve:165,sanitary:3000,plumbLabor:250,
-conduit:15,wire:20,box:15,socket:150,switch:150,panel:4000,electricLabor:120,
-membrane:60,insulationLabor:80,tile:250,adhesive:7,floorLabor:100,
-putty:13,paintPrimer:55,topcoat:110,paintLabor:90,woodBoard:1560,hinge:25,carpLabor:400,
-kitchenBoard:525,kitchenDoorBoard:770,kitchenBackBoard:125,kitchenShelfBoard:525,kitchenHinge:65,kitchenRunner:170,kitchenWorktop:1600,
-alumProfile:400,decorMaterial:370,decorLabor:125};
+conduit:15,wireLight:15.1,wireSocket:24.5,wireHeavy:38,box:15,socket:150,switch:150,panel:4000,electricLabor:120,
+membraneCementitious:46,membraneBitumen:46,insulationLaborBitumen:50,insulationLaborCementitious:80,insulationLaborUltra:110,tileCeramic60:250,tilePorcelain:575,tileWall:199,tileSmall:152,adhesive:7,floorLaborCeramic:100,floorLaborPorcelain:150,
+putty:13,paintPrimer:55,topcoatEconomic:60,topcoatSuper:160,paintLaborEconomic:65,paintLaborSuper:90,paintLaborRefresh:25,woodBoard:1560,hinge:25,carpLabor:400,
+kitchenBoard:525,kitchenFrontHPL:770,kitchenBackBoard:125,kitchenShelfBoard:525,kitchenHinge:65,kitchenRunner:170,kitchenWorktopGranite:1600,
+alumProfile:400,glassSingle:450,glassDouble:1000,decorWPC:370,decorMarbleAlt:235,decorLabor:125};
 
 // Indicative Egyptian brand/factory examples (Dec 2026). Seeding fills ONLY empty brand fields;
 // these are examples to edit to the user's actual supplier, never a specification imposed on him.
 const indicativeBrands={
-brick:'طوب طفلي أحمر — اسم المصنع حسب المنطقة (مثال موثق: العمار مصر)',
+brickRed24:'طوب طفلي أحمر — اسم المصنع حسب المنطقة (مثال موثق: العمار مصر)',
 cement:'أسمنت رمادي 42.5 — السويس / حلوان / العسكري / المخصوص / مصر بني سويف',
 sand:'رمل حرش مغسول — محجر حسب المنطقة',
 plasterCement:'أسمنت تشطيبات 32.5 — التعمير / أسيوط (لافارج) تشطيبات',
@@ -767,29 +784,29 @@ valve:'محبس دفن/زاوية — بي آر / الشريف / إيديال',
 sanitary:'إيديال ستاندرد / ديورافيت / ليسيكو',
 floorDrain:'صفاية ستانلس أو PVC بمصفاة — الشريف / سمارت هوم',
 conduit:'مواسير PVC كهرباء — الشريف / الأهرام',
-wire:'السويدي / الجيزة / المتحدة',
+wireSocket:'السويدي / الجيزة / المتحدة',
 box:'علب بلاستيك — سانشي / شنايدر',
 socket:'شنايدر / ليجراند / سانشي',
 switch:'شنايدر / ليجراند / سانشي',
 light:'وحدة إنارة LED — فيليبس / إليوس / محلي',
 panel:'لوحة توزيع بقواطع — شنايدر / ABB / سانشي',
-membrane:'عزل أسمنتي بوليمري أو بيتوميني — سيكا / مابي',
+membraneCementitious:'عزل أسمنتي بوليمري أو بيتوميني — سيكا / مابي',
 primer:'برايمر بيتوميني/أكريليك — سيكا / مابي',
 mesh:'شبك فيبر جلاس مقاوم للقلويات',
-tile:'كليوباترا / الجوهرة / ليسيكو / رويال — فرز أول',
+tileCeramic60:'كليوباترا / الجوهرة / ليسيكو / رويال — فرز أول',
 adhesive:'لاصق سيراميك أسمنتي — سيكا / مابي / كيماويات البناء الحديثة',
 grout:'مادة فواصل أسمنتية ملونة — مابي / سيكا',
 floorExtra:'فواصل تمدد وصلبان ومواد مساعدة',
 putty:'معجون حوائط — جوتن / سكيب (سايبس) / GLC',
 paintPrimer:'سيلر/بطانة — جوتن / سكيب / GLC',
-topcoat:'دهان بلاستيك/أكريليك — جوتن / سكيب / GLC / كابسي',
+topcoatSuper:'دهان بلاستيك/أكريليك — جوتن / سكيب / GLC / كابسي',
 sandpaper:'صنفرة ومواد مستهلكة',
 woodBoard:'كونتر / كونتر بلاي — مصنع حسب المنطقة',
 hinge:'مفصلة باب — ستانلس/نحاس',
 handle:'مقبض باب — ستانلس/ألومنيوم',
 kitchenBoard:'كونتر بلاي / MDF مغطى ميلامين',
 kitchenAccessory:'إكسسوارات مطبخ — بلوم / هيتيش أو محلي',
-kitchenDoorBoard:'HPL / أكريليك / UV لامع أو مط',
+kitchenFrontHPL:'HPL / أكريليك / UV لامع أو مط',
 kitchenBackBoard:'كونتر رفيع / MDF رفيع',
 kitchenEdge:'شريط حواف PVC نفس لون اللوح',
 kitchenHinge:'مفصلة سوفت كلوز — بلوم / هيتيش',
@@ -798,14 +815,14 @@ kitchenHandle:'مقبض مطبخ ألومنيوم/ستانلس',
 kitchenLeg:'رجل مطبخ بلاستيك قابلة للضبط',
 kitchenSkirting:'وزرة مطبخ PVC/ألومنيوم',
 kitchenShelfBoard:'كونتر بلاي / MDF مغطى ميلامين',
-kitchenWorktop:'جرانيت / كوارتز / رخام — محجر حسب النوع',
+kitchenWorktopGranite:'جرانيت / كوارتز / رخام — محجر حسب النوع',
 kitchenBacksplash:'جرانيت / سيراميك / زجاج',
 kitchenSink:'حوض ستانلس — إيديال / محلي',
 kitchenTap:'خلاط مطبخ — جروهي / إيديال ستاندرد',
 alumProfile:'قطاع PS صغير/كبير أو تانجو أو جامبو — مصنع حسب المنطقة',
-glass:'زجاج 6 مم عادي/سيكوريت حسب المواصفة',
+glassSingle:'زجاج 6 مم عادي/سيكوريت حسب المواصفة',
 alumAccessory:'إكسسوارات ألوميتال — عجل ومقابض وأقفال',
-decorMaterial:'WPC / بديل رخام PVC — ماركة حسب المورد'};
+decorWPC:'WPC / بديل رخام PVC — ماركة حسب المورد'};
 function seedIndicativePrices(){
 const empty=Object.keys(indicativePrices).filter(k=>!(prices[k]>0));
 const skipped=Object.keys(priceMeta).filter(k=>prices[k]>0).length;
@@ -819,10 +836,10 @@ else prices=oldPrices;
 }
 function exportLibrary(){let rows=[['الخامة','الماركة / المصنع','الوحدة','السعر','حجم عبوة الشراء','المورد','الجودة','مصدر السعر','تاريخ التحديث'],...Object.entries(priceMeta).map(([k,v])=>[v[0],prices['_brand_'+k]||'',v[1],prices[k]||0,prices['_pack_'+k]||'',prices['_s_'+k]||'',prices['_q_'+k]||'',prices['_src_'+k]||'',prices['_d_'+k]||''])];downloadCSV('KREVORA_Materials.csv',rows)}
 // Masonry presets: dimensions only (cm: length,height,depth), nominal wall (m), suggested joint (cm). Never touch library prices.
-const brickPresets={red24:{label:'طوب أحمر 24×11×6',bw:24,bh:6,bd:11,wall:'0.12',joint:1},redDouble:{label:'طوب أحمر دوبل 24×11×12',bw:24,bh:12,bd:11,wall:'0.12',joint:1},red25:{label:'طوب أحمر 25×12×6',bw:25,bh:6,bd:12,wall:'0.12',joint:1},cementSolid:{label:'طوب أسمنتي مصمت 25×12×6',bw:25,bh:6,bd:12,wall:'0.12',joint:1},block10:{label:'بلوك مفرغ 40×20×10',bw:40,bh:20,bd:10,wall:'0.10',joint:1},block15:{label:'بلوك مفرغ 40×20×15',bw:40,bh:20,bd:15,wall:'0.15',joint:1},block20:{label:'بلوك مفرغ 40×20×20',bw:40,bh:20,bd:20,wall:'0.20',joint:1},aac20:{label:'بلوك خفيف AAC 60×25×20',bw:60,bh:25,bd:20,wall:'0.20',joint:0.3},custom:{label:'مقاس مخصص (يدوي)'}};
+const brickPresets={red24:{label:'طوب أحمر 24×11×6',bw:24,bh:6,bd:11,wall:'0.12',joint:1,priceKey:'brickRed24',laborKey:'masonryLaborBrick'},redDouble:{label:'طوب أحمر دوبل 24×11×12',bw:24,bh:12,bd:11,wall:'0.12',joint:1,priceKey:'brickRedDouble',laborKey:'masonryLaborBrick'},red25:{label:'طوب أحمر 25×12×6',bw:25,bh:6,bd:12,wall:'0.12',joint:1,priceKey:'brickRed25',laborKey:'masonryLaborBrick'},cementSolid:{label:'طوب أسمنتي مصمت 25×12×6',bw:25,bh:6,bd:12,wall:'0.12',joint:1,priceKey:'brickCementSolid',laborKey:'masonryLaborSolid'},block10:{label:'بلوك مفرغ 40×20×10',bw:40,bh:20,bd:10,wall:'0.10',joint:1,priceKey:'blockHollow10',laborKey:'masonryLaborBlock'},block15:{label:'بلوك مفرغ 40×20×15',bw:40,bh:20,bd:15,wall:'0.15',joint:1,priceKey:'blockHollow15',laborKey:'masonryLaborBlock'},block20:{label:'بلوك مفرغ 40×20×20',bw:40,bh:20,bd:20,wall:'0.20',joint:1,priceKey:'blockHollow20',laborKey:'masonryLaborBlock'},aac20:{label:'بلوك خفيف AAC 60×25×20',bw:60,bh:25,bd:20,wall:'0.20',joint:0.3,priceKey:'blockAAC20',laborKey:'masonryLaborAAC'},custom:{label:'مقاس مخصص (يدوي)',priceKey:'brickCustom',laborKey:'masonryLaborBrick'}};
 function applyBrickPreset(){const sel=$('brickType');if(!sel)return;const pr=brickPresets[sel.value];if(!pr||sel.value==='custom')return;$('bw').value=pr.bw;$('bh').value=pr.bh;$('bd').value=pr.bd;$('wall').value=pr.wall;$('joint').value=pr.joint}
 // Plaster presets: mix + thickness only. Never touch library prices. Tartasha rate: 2.5kg cement + 0.005m3 sand per m2 (richer 1:3 layer).
-const plasterPresets={ordinary:{label:'محارة عادية 1:4 — سمك 20 مم',thick:20,mixC:1,mixS:4},boaj:{label:'بؤج وأوتار 1:4 — سمك 25 مم',thick:25,mixC:1,mixS:4},facade:{label:'واجهات وأماكن رطبة 1:3 — سمك 20 مم',thick:20,mixC:1,mixS:3},internal:{label:'داخلية منتظمة 1:6 — سمك 15 مم',thick:15,mixC:1,mixS:6},custom:{label:'مخصص (يدوي)'}};
+const plasterPresets={ordinary:{label:'محارة عادية 1:4 — سمك 20 مم',thick:20,mixC:1,mixS:4,laborKey:'plasterLaborOrdinary'},boaj:{label:'بؤج وأوتار 1:4 — سمك 25 مم',thick:25,mixC:1,mixS:4,laborKey:'plasterLaborBoaj'},facade:{label:'واجهات وأماكن رطبة 1:3 — سمك 20 مم',thick:20,mixC:1,mixS:3,laborKey:'plasterLaborFacade'},internal:{label:'داخلية منتظمة 1:6 — سمك 15 مم',thick:15,mixC:1,mixS:6,laborKey:'plasterLaborOrdinary'},custom:{label:'مخصص (يدوي)',laborKey:'plasterLaborOrdinary'}};
 function applyPlasterPreset(){const sel=$('plasterType');if(!sel)return;const pr=plasterPresets[sel.value];if(!pr||sel.value==='custom')return;$('thick').value=pr.thick;$('mixC').value=pr.mixC;$('mixS').value=pr.mixS}
 // Plumbing room presets: points/lengths/counts only. Never touch library prices. Points here count each service separately (cold/hot/drain), unlike market 'lux point' bundles — see plumbing data report.
 const plumbingPresets={
@@ -842,20 +859,20 @@ electric:{sel:'electricType',fields:['lights','sockets','switches','heavyPts','c
  flat140:{label:'شقة 140 م² (نحو 85 نقطة)',lights:32,sockets:34,switches:19,heavyPts:6,conPer:5,wireRuns:3,wirePer:5,boxPer:1,panels:1,waste:10},
  custom:{label:'مخصص (يدوي)'}}},
 insulation:{sel:'insulationType',fields:['coats','rate','primerRate','meshOn','waste'],options:{
- cementitious:{label:'أسمنتي بوليمري (سيكا 107 أو مماثله) — وشّان',coats:2,rate:1.5,primerRate:0.3,meshOn:'1',waste:5},
- bitumen:{label:'بيتوميني — وشّان',coats:2,rate:1.2,primerRate:0.3,meshOn:'1',waste:5},
- ultra:{label:'نظام مزدوج (غشاء + أسمنتي) — 3 أوجه',coats:3,rate:1.5,primerRate:0.3,meshOn:'1',waste:5},
+ cementitious:{label:'أسمنتي بوليمري (سيكا 107 أو مماثله) — وشّان',coats:2,rate:1.5,primerRate:0.3,meshOn:'1',waste:5,membraneKey:'membraneCementitious',laborKey:'insulationLaborCementitious'},
+ bitumen:{label:'بيتوميني — وشّان',coats:2,rate:1.2,primerRate:0.3,meshOn:'1',waste:5,membraneKey:'membraneBitumen',laborKey:'insulationLaborBitumen'},
+ ultra:{label:'نظام مزدوج (غشاء + أسمنتي) — 3 أوجه',coats:3,rate:1.5,primerRate:0.3,meshOn:'1',waste:5,membraneKey:'membraneCementitious',laborKey:'insulationLaborUltra'},
  custom:{label:'مخصص (يدوي)'}}},
 flooring:{sel:'flooringType',fields:['tileL','tileW','waste','adhRate','groutRate'],options:{
- ceramic60:{label:'سيراميك أرضيات 60×60',tileL:60,tileW:60,waste:10,adhRate:5,groutRate:0.3},
- porcelain:{label:'بورسلين 60×120',tileL:120,tileW:60,waste:10,adhRate:5,groutRate:0.2},
- wall:{label:'سيراميك حوائط 30×60',tileL:60,tileW:30,waste:10,adhRate:4,groutRate:0.4},
- small:{label:'سيراميك 30×30 (مناطق خدمية)',tileL:30,tileW:30,waste:10,adhRate:4,groutRate:0.5},
+ ceramic60:{label:'سيراميك أرضيات 60×60',tileL:60,tileW:60,waste:10,adhRate:5,groutRate:0.3,priceKey:'tileCeramic60',laborKey:'floorLaborCeramic'},
+ porcelain:{label:'بورسلين 60×120',tileL:120,tileW:60,waste:10,adhRate:5,groutRate:0.2,priceKey:'tilePorcelain',laborKey:'floorLaborPorcelain'},
+ wall:{label:'سيراميك حوائط 30×60',tileL:60,tileW:30,waste:10,adhRate:4,groutRate:0.4,priceKey:'tileWall',laborKey:'floorLaborCeramic'},
+ small:{label:'سيراميك 30×30 (مناطق خدمية)',tileL:30,tileW:30,waste:10,adhRate:4,groutRate:0.5,priceKey:'tileSmall',laborKey:'floorLaborCeramic'},
  custom:{label:'مخصص (يدوي)'}}},
 painting:{sel:'paintingType',fields:['puttyCoats','puttyRate','primerCoats','primerRate','paintCoats','paintRate','waste'],options:{
- economic:{label:'اقتصادي (معجون وجهان + بطانة + وجهان)',puttyCoats:2,puttyRate:0.8,primerCoats:1,primerRate:0.08,paintCoats:2,paintRate:0.1,waste:5},
- super:{label:'سوبر لوكس (معجون 3 سكاكين + بطانة + وجهان)',puttyCoats:3,puttyRate:0.7,primerCoats:1,primerRate:0.08,paintCoats:2,paintRate:0.1,waste:5},
- refresh:{label:'تجديد دهان (بدون معجون كامل)',puttyCoats:1,puttyRate:0.3,primerCoats:1,primerRate:0.08,paintCoats:2,paintRate:0.1,waste:5},
+ economic:{label:'اقتصادي (معجون وجهان + بطانة + وجهان)',puttyCoats:2,puttyRate:0.8,primerCoats:1,primerRate:0.08,paintCoats:2,paintRate:0.1,waste:5,topcoatKey:'topcoatEconomic',laborKey:'paintLaborEconomic'},
+ super:{label:'سوبر لوكس (معجون 3 سكاكين + بطانة + وجهان)',puttyCoats:3,puttyRate:0.7,primerCoats:1,primerRate:0.08,paintCoats:2,paintRate:0.1,waste:5,topcoatKey:'topcoatSuper',laborKey:'paintLaborSuper'},
+ refresh:{label:'تجديد دهان (بدون معجون كامل)',puttyCoats:1,puttyRate:0.3,primerCoats:1,primerRate:0.08,paintCoats:2,paintRate:0.1,waste:5,topcoatKey:'topcoatEconomic',laborKey:'paintLaborRefresh'},
  custom:{label:'مخصص (يدوي)'}}},
 carpentry:{sel:'carpentryType',fields:['width','height','faceFactor','frameFactor','sheetArea','hingeQty','handleQty'],options:{
  room90:{label:'باب غرفة 90×210 سم',width:0.9,height:2.1,faceFactor:2,frameFactor:1.15,sheetArea:2.98,hingeQty:3,handleQty:1},
@@ -863,16 +880,17 @@ carpentry:{sel:'carpentryType',fields:['width','height','faceFactor','frameFacto
  bath70:{label:'باب حمام 70×210 سم',width:0.7,height:2.1,faceFactor:2,frameFactor:1.15,sheetArea:2.98,hingeQty:3,handleQty:1},
  custom:{label:'مخصص (يدوي)'}}},
 aluminum:{sel:'aluminumType',fields:['profileKg','glassRatio','setsRate','waste'],options:{
- psSmall:{label:'قطاع PS صغير — زجاج سنجل',profileKg:8,glassRatio:0.85,setsRate:0.4,waste:8},
- psLarge:{label:'قطاع PS كبير',profileKg:10,glassRatio:0.85,setsRate:0.4,waste:8},
- tango:{label:'قطاع تانجو — زجاج دبل',profileKg:12,glassRatio:0.82,setsRate:0.4,waste:8},
- jumbo:{label:'قطاع جامبو — فتحات واسعة',profileKg:15,glassRatio:0.82,setsRate:0.5,waste:8},
+ psSmall:{label:'قطاع PS صغير — زجاج سنجل',profileKg:8,glassRatio:0.85,setsRate:0.4,waste:8,glassKey:'glassSingle'},
+ psLarge:{label:'قطاع PS كبير',profileKg:10,glassRatio:0.85,setsRate:0.4,waste:8,glassKey:'glassSingle'},
+ tango:{label:'قطاع تانجو — زجاج دبل',profileKg:12,glassRatio:0.82,setsRate:0.4,waste:8,glassKey:'glassDouble'},
+ jumbo:{label:'قطاع جامبو — فتحات واسعة',profileKg:15,glassRatio:0.82,setsRate:0.5,waste:8,glassKey:'glassDouble'},
  custom:{label:'مخصص (يدوي)'}}},
 decor:{sel:'decorType',fields:['panelL','panelW','waste'],options:{
- wpc:{label:'بديل خشب WPC (لوح 17×280 سم)',panelL:280,panelW:17,waste:10},
- marbleAlt:{label:'بديل رخام PVC (لوح 122×280 سم)',panelL:280,panelW:122,waste:10},
+ wpc:{label:'بديل خشب WPC (لوح 17×280 سم)',panelL:280,panelW:17,waste:10,priceKey:'decorWPC'},
+ marbleAlt:{label:'بديل رخام PVC (لوح 122×280 سم)',panelL:280,panelW:122,waste:10,priceKey:'decorMarbleAlt'},
  custom:{label:'مخصص (يدوي)'}}}
 };
+function currentPreset(p){const cfg=sectionPresets[p];if(!cfg)return null;const sel=$(cfg.sel);const key=sel?sel.value:Object.keys(cfg.options)[0];return cfg.options[key]||cfg.options[Object.keys(cfg.options)[0]]}
 function presetOptions(p){return Object.entries(sectionPresets[p].options).map(([k,v])=>[k,v.label])}
 function applySectionPreset(p){const cfg=sectionPresets[p];if(!cfg)return;const sel=$(cfg.sel);if(!sel)return;const pr=cfg.options[sel.value];if(!pr||sel.value==='custom')return;cfg.fields.forEach(k=>{const el=$(k);if(el&&pr[k]!==undefined)el.value=pr[k]})}
 function wireSectionPreset(p){const cfg=sectionPresets[p];if(!cfg)return;cfg.fields.forEach(id=>{const el=$(id);if(el&&el.addEventListener)el.addEventListener('input',()=>{const sel=$(cfg.sel);if(sel)sel.value='custom'})})}
@@ -885,22 +903,22 @@ const kitchenPresets={
  custom:{label:'مخصص (يدوي)'}};
 function applyKitchenPreset(){const sel=$('kitchenType');if(!sel)return;const pr=kitchenPresets[sel.value];if(!pr||sel.value==='custom')return;['kuLength','klLength','kDoors','kDrawers','kShelvesCount'].forEach(k=>{const el=$(k);if(el)el.value=pr[k]})}
 const moduleConfig={
-masonry:{title:'المباني والطوب',fields:[['L','طول الحائط',4,'م'],['H','ارتفاع الحائط',3,'م'],['O','مساحة الفتحات المخصومة',0,'م²'],['brickType','نوع الطوب / البلوك (يملأ المقاسات، ويمكن تعديلها يدويًا)',Object.entries(brickPresets).map(([k,v])=>[k,v.label]),null],['wall','سمك الحائط',[['0.12','12 سم (نصف طوبة)'],['0.25','25 سم (طوبة كاملة)'],['0.10','10 سم'],['0.15','15 سم'],['0.20','20 سم'],['0.30','30 سم']],null],['bw','طول الطوبة',24,'سم'],['bh','ارتفاع الطوبة',6,'سم'],['bd','عرض/سمك الطوبة',11,'سم'],['joint','سمك اللحام',1,'سم'],['waste','هالك الطوب والمونة',5,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'masonry'},
-plaster:{title:'المحارة الأسمنتية',fields:[['plasterType','نوع المحارة (يملأ الخلطة والسمك، ويمكن تعديلهما يدويًا)',Object.entries(plasterPresets).map(([k,v])=>[k,v.label]),null],['area','المساحة الكلية قبل خصم الفتحات',100,'م²'],['openings','مساحة الفتحات المخصومة (أبواب وشبابيك)',0,'م²'],['tartasha','الطرطشة المسمارية قبل المحارة',[['1','نعم — تشمل الطرطشة'],['0','لا — بدون طرطشة']],null],['thick','متوسط السمك',20,'مم'],['waste','هالك المونة',5,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'plaster'},
+masonry:{title:'المباني والطوب',fields:[['L','طول الحائط',4,'م'],['H','ارتفاع الحائط',3,'م'],['O','مساحة الفتحات المخصومة',0,'م²'],['brickType','نوع الطوب / البلوك (لكل نوع سعره ومصنعيته في المكتبة)',Object.entries(brickPresets).map(([k,v])=>[k,v.label]),null],['wall','سمك الحائط',[['0.12','12 سم (نصف طوبة)'],['0.25','25 سم (طوبة كاملة)'],['0.10','10 سم'],['0.15','15 سم'],['0.20','20 سم'],['0.30','30 سم']],null],['bw','طول الطوبة',24,'سم'],['bh','ارتفاع الطوبة',6,'سم'],['bd','عرض/سمك الطوبة',11,'سم'],['joint','سمك اللحام',1,'سم'],['waste','هالك الطوب والمونة',5,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'masonry'},
+plaster:{title:'المحارة الأسمنتية',fields:[['plasterType','نوع المحارة (لكل نوع مصنعيته في المكتبة)',Object.entries(plasterPresets).map(([k,v])=>[k,v.label]),null],['area','المساحة الكلية قبل خصم الفتحات',100,'م²'],['openings','مساحة الفتحات المخصومة (أبواب وشبابيك)',0,'م²'],['tartasha','الطرطشة المسمارية قبل المحارة',[['1','نعم — تشمل الطرطشة'],['0','لا — بدون طرطشة']],null],['thick','متوسط السمك',20,'مم'],['waste','هالك المونة',5,'%'],['mixC','نسبة الأسمنت',1,'جزء'],['mixS','نسبة الرمل',4,'جزء']],kind:'plaster'},
 plumbing:{title:'السباكة',fields:[['plumbingType','نوع الفراغ (يملأ النقاط والأطوال، ويمكن تعديلها يدويًا)',Object.entries(plumbingPresets).map(([k,v])=>[k,v.label]),null],['coldPts','نقاط التغذية الباردة',4,'نقطة'],['hotPts','نقاط التغذية الساخنة',2,'نقطة'],['drainPts','نقاط الصرف',4,'نقطة'],['coldLen','طول مواسير البارد',18,'م'],['hotLen','طول مواسير الساخن',10,'م'],['drainLen','طول صرف 50/75 مم (حوض/شاور/صفاية)',12,'م'],['drain110Len','طول صرف 110 مم (تواليت/رئيسي)',4,'م'],['fitPer','وصلات لكل نقطة',3,'قطعة'],['valves','عدد المحابس',4,'قطعة'],['sanitary','عدد الأجهزة الصحية',3,'قطعة'],['floorDrains','عدد الصفايات الأرضية',1,'قطعة'],['pressureTest','اختبار ضغط التغذية قبل قفل الحوائط',[['1','نعم — مطلوب قبل القفل'],['0','لا — غير مشمول']],null],['waste','هالك المواسير والوصلات',7,'%']],kind:'plumbing'},
 electric:{title:'الكهرباء',fields:[['electricType','نموذج جاهز (يملأ النقاط، ويمكن تعديلها يدويًا)',presetOptions('electric'),null],['lights','نقاط الإنارة',12,'نقطة'],['sockets','مخارج القوى',10,'نقطة'],['switches','المفاتيح',8,'نقطة'],['heavyPts','نقاط أحمال ثقيلة (تكييف/سخان/فرن)',2,'نقطة'],['conPer','متوسط مواسير لكل نقطة',5,'م/نقطة'],['wireRuns','مسارات الأسلاك داخل الماسورة',3,'مسار'],['wirePer','متوسط طول السلك لكل نقطة',5,'م/نقطة'],['boxPer','علب لكل نقطة',1,'علبة/نقطة'],['panels','لوحات التوزيع',1,'لوحة'],['waste','هالك',10,'%']],kind:'electric'},
-insulation:{title:'العزل',fields:[['insulationType','نظام العزل (يملأ الأوجه والمعدلات، ويمكن تعديلها يدويًا)',presetOptions('insulation'),null],['area','مساحة الأرضية',10,'م²'],['perimeter','محيط الفراغ (للصاعد على الحائط)',12,'م'],['upturn','ارتفاع الصاعد على الحائط',30,'سم'],['coats','عدد الأوجه',2,'وجه'],['rate','استهلاك المادة لكل وجه',1.5,'كجم/م²'],['primerRate','استهلاك البرايمر',0.3,'كجم/م²'],['meshOn','شبك تقوية الأركان والوصلات',[['1','نعم — يشمل الشبك'],['0','لا — بدون شبك']],null],['waste','هالك وتراكب',5,'%']],kind:'insulation'},
-flooring:{title:'الأرضيات',fields:[['flooringType','نوع البلاط (يملأ المقاس والمعدلات، ويمكن تعديلها يدويًا)',presetOptions('flooring'),null],['area','المساحة',50,'م²'],['skirtingLen','طول الوزرة (النعلة)',0,'م طولي'],['tileL','طول البلاطة',60,'سم'],['tileW','عرض البلاطة',60,'سم'],['waste','هالك وقص',10,'%'],['adhRate','استهلاك اللاصق',5,'كجم/م²'],['groutRate','استهلاك ملء الفواصل',0.3,'كجم/م²']],kind:'flooring'},
-painting:{title:'الدهانات',fields:[['paintingType','مستوى الدهان (يملأ الأوجه والمعدلات، ويمكن تعديلها يدويًا)',presetOptions('painting'),null],['area','المساحة الكلية (حوائط وأسقف)',100,'م²'],['openings','مساحة الفتحات المخصومة',0,'م²'],['puttyCoats','أوجه المعجون',2,'وجه'],['puttyRate','استهلاك المعجون لكل وجه',0.8,'كجم/م²'],['primerCoats','أوجه البطانة',1,'وجه'],['primerRate','استهلاك البطانة/السيلر لكل وجه',0.08,'لتر/م²'],['paintCoats','أوجه الدهان النهائي',2,'وجه'],['paintRate','استهلاك الدهان لكل وجه',0.1,'لتر/م²'],['waste','هالك',5,'%']],kind:'painting'},
+insulation:{title:'العزل',fields:[['insulationType','نظام العزل (لكل نظام سعر خامته ومصنعيته في المكتبة)',presetOptions('insulation'),null],['area','مساحة الأرضية',10,'م²'],['perimeter','محيط الفراغ (للصاعد على الحائط)',12,'م'],['upturn','ارتفاع الصاعد على الحائط',30,'سم'],['coats','عدد الأوجه',2,'وجه'],['rate','استهلاك المادة لكل وجه',1.5,'كجم/م²'],['primerRate','استهلاك البرايمر',0.3,'كجم/م²'],['meshOn','شبك تقوية الأركان والوصلات',[['1','نعم — يشمل الشبك'],['0','لا — بدون شبك']],null],['waste','هالك وتراكب',5,'%']],kind:'insulation'},
+flooring:{title:'الأرضيات',fields:[['flooringType','نوع البلاط (لكل نوع سعر متره ومصنعيته في المكتبة)',presetOptions('flooring'),null],['area','المساحة',50,'م²'],['skirtingLen','طول الوزرة (النعلة)',0,'م طولي'],['tileL','طول البلاطة',60,'سم'],['tileW','عرض البلاطة',60,'سم'],['waste','هالك وقص',10,'%'],['adhRate','استهلاك اللاصق',5,'كجم/م²'],['groutRate','استهلاك ملء الفواصل',0.3,'كجم/م²']],kind:'flooring'},
+painting:{title:'الدهانات',fields:[['paintingType','مستوى الدهان (لكل مستوى سعر دهانه ومصنعيته في المكتبة)',presetOptions('painting'),null],['area','المساحة الكلية (حوائط وأسقف)',100,'م²'],['openings','مساحة الفتحات المخصومة',0,'م²'],['puttyCoats','أوجه المعجون',2,'وجه'],['puttyRate','استهلاك المعجون لكل وجه',0.8,'كجم/م²'],['primerCoats','أوجه البطانة',1,'وجه'],['primerRate','استهلاك البطانة/السيلر لكل وجه',0.08,'لتر/م²'],['paintCoats','أوجه الدهان النهائي',2,'وجه'],['paintRate','استهلاك الدهان لكل وجه',0.1,'لتر/م²'],['waste','هالك',5,'%']],kind:'painting'},
 carpentry:{title:'النجارة والأبواب',fields:[['carpentryType','نوع الباب (يملأ المقاس، ويمكن تعديله يدويًا)',presetOptions('carpentry'),null],['qty','عدد الأبواب / الوحدات',1,'وحدة'],['width','عرض الوحدة',0.9,'م'],['height','ارتفاع الوحدة',2.1,'م'],['faceFactor','عدد الأوجه المحسوبة',2,'وجه'],['frameFactor','معامل الإطار والتجهيز',1.15,'معامل'],['sheetArea','مساحة اللوح التجاري 122×244',2.98,'م²/لوح'],['hingeQty','عدد المفصلات لكل وحدة',3,'قطعة/وحدة'],['handleQty','عدد المقابض لكل وحدة',1,'قطعة/وحدة']],kind:'assembly'},
-aluminum:{title:'الألوميتال والزجاج',fields:[['aluminumType','نوع القطاع (يملأ معدل الوزن، ويمكن تعديله يدويًا)',presetOptions('aluminum'),null],['area','مساحة الشغل (عرض×ارتفاع)',5,'م²'],['profileKg','معدل وزن القطاعات',8,'كجم/م²'],['glassRatio','نسبة مساحة الزجاج من الشغل',0.85,'معامل'],['setsRate','معدل أطقم الإكسسوارات',0.4,'طقم/م²'],['waste','هالك القطاعات والزجاج',8,'%']],kind:'assembly'},
-decor:{title:'الديكورات والتجليد',fields:[['decorType','نوع التجليد (يملأ مقاس اللوح، ويمكن تعديله يدويًا)',presetOptions('decor'),null],['area','مساحة التنفيذ',20,'م²'],['panelL','طول اللوح',280,'سم'],['panelW','عرض اللوح',17,'سم'],['waste','هالك وقص',10,'%']],kind:'manual'}
+aluminum:{title:'الألوميتال والزجاج',fields:[['aluminumType','نوع القطاع (يغيّر وزن المتر ونوع الزجاج وسعره)',presetOptions('aluminum'),null],['area','مساحة الشغل (عرض×ارتفاع)',5,'م²'],['profileKg','معدل وزن القطاعات',8,'كجم/م²'],['glassRatio','نسبة مساحة الزجاج من الشغل',0.85,'معامل'],['setsRate','معدل أطقم الإكسسوارات',0.4,'طقم/م²'],['waste','هالك القطاعات والزجاج',8,'%']],kind:'assembly'},
+decor:{title:'الديكورات والتجليد',fields:[['decorType','نوع التجليد (لكل نوع سعر متره في المكتبة)',presetOptions('decor'),null],['area','مساحة التنفيذ',20,'م²'],['panelL','طول اللوح',280,'سم'],['panelW','عرض اللوح',17,'سم'],['waste','هالك وقص',10,'%']],kind:'manual'}
 };
 function kitchenPage(){
 $('content').innerHTML=`<div class="page-head"><div><h2>محرك تسعير المطابخ التفصيلي</h2><div class="sub">حصر الوحدات العلوية والسفلية والأبواب والأدراج والأرفف وسطح العمل والوزرة الخلفية والحوض والخلاط، وكل الأسعار من المكتبة المشتركة.</div></div><span class="pill">محرك تفصيلي V15</span></div>
 <div class="notice">اترك طول العلوي أو السفلي صفرًا إذا لم يوجد. عدد الأبواب/الأدراج/الأرفف: أدخل العدد الفعلي من الرسمة، أو اتركه صفرًا للتقدير التلقائي وسيظهر تنبيه بأنه تقديري.</div>
 <section class="panel"><h3>1) أبعاد الوحدات</h3><div class="grid">
-${selectField('kitchenType','نموذج مطبخ جاهز (يملأ الأطوال والأعداد، ويمكن تعديلها يدويًا)',Object.entries(kitchenPresets).map(([k,v])=>[k,v.label]),'applyKitchenPreset()')}${field('kuLength','طول الوحدات العلوية',3,'م طولي')}${field('kuHeight','ارتفاع الوحدة العلوية',0.72,'م')}${field('kuDepth','عمق الوحدة العلوية',0.35,'م')}
+${selectField('kitchenType','نموذج مطبخ جاهز (يملأ الأطوال والأعداد، ويمكن تعديلها يدويًا)',Object.entries(kitchenPresets).map(([k,v])=>[k,v.label]),'applyKitchenPreset()')}${selectField('kitchenFrontType','خامة الواجهات والأبواب (لكل خامة سعرها في المكتبة)',[['kitchenFrontHPL','HPL'],['kitchenFrontAcrylic','أكريليك'],['kitchenFrontUV','UV'],['kitchenFrontLamiGloss','لامي جلوس']],null)}${selectField('kitchenWorktopType','خامة سطح العمل (لكل خامة سعرها في المكتبة)',[['kitchenWorktopGranite','جرانيت'],['kitchenWorktopQuartz','كوارتز'],['kitchenWorktopMarble','رخام']],null)}${field('kuLength','طول الوحدات العلوية',3,'م طولي')}${field('kuHeight','ارتفاع الوحدة العلوية',0.72,'م')}${field('kuDepth','عمق الوحدة العلوية',0.35,'م')}
 ${field('klLength','طول الوحدات السفلية',4,'م طولي')}${field('klHeight','ارتفاع جسم الوحدة السفلية',0.72,'م')}${field('klDepth','عمق الوحدة السفلية',0.60,'م')}
 ${field('kBay','متوسط عرض التقسيمة',0.60,'م')}${field('kSheetArea','مساحة اللوح التجاري 122×244',2.98,'م²/لوح')}${field('kWaste','هالك قص الألواح',12,'%')}
 </div></section>
@@ -948,7 +966,7 @@ const backsplashArea=backsplashLength*v('kBacksplashHeight')*(1+v('kBacksplashWa
 const base=upL+loL;
 const lines=[
  lineFor('kitchenBoard','ألواح جسم الوحدات (علوي + سفلي)',carcassArea,'م²'),
- lineFor('kitchenDoorBoard','ألواح الأبواب وواجهات الأدراج',doorArea,'م²'),
+ lineFor(priceMeta[($('kitchenFrontType')||{}).value]?$('kitchenFrontType').value:'kitchenFrontHPL',priceMeta[priceMeta[($('kitchenFrontType')||{}).value]?$('kitchenFrontType').value:'kitchenFrontHPL'][0],doorArea,'م²'),
  lineFor('kitchenBackBoard','ألواح الظهر',backArea,'م²'),
  lineFor('kitchenShelfBoard','الأرفف الداخلية',shelfAreaW,'م²'),
  lineFor('kitchenEdge','شريط حواف PVC',edge,'م طولي'),
@@ -957,7 +975,7 @@ const lines=[
  lineFor('kitchenHandle','المقابض',handles,'قطعة'),
  lineFor('kitchenLeg','الأرجل',legs,'قطعة'),
  lineFor('kitchenSkirting','وزرة المطبخ السفلية',skirting,'م طولي'),
- lineFor('kitchenWorktop','سطح العمل / الرخامة',worktopArea,'م²'),
+ lineFor((($('kitchenWorktopType')||{}).value||'kitchenWorktopGranite'),priceMeta[(($('kitchenWorktopType')||{}).value||'kitchenWorktopGranite')][0],worktopArea,'م²'),
  lineFor('kitchenBacksplash','الوزرة الخلفية / ظهر الرخامة',backsplashArea,'م²'),
  lineFor('kitchenSink','الحوض',Math.ceil(v('kSinkQty')),'قطعة'),
  lineFor('kitchenTap','الخلاط',Math.ceil(v('kTapQty')),'قطعة'),
@@ -1001,7 +1019,7 @@ let brickVol=bricksNet*bw*bh*bd;
 let wet=Math.max(0,wallVol-brickVol),dry=wet*1.33*(1+w),bags=(dry*mc/(mc+ms))/.035,sand=dry*ms/(mc+ms);
 q={'مساحة المباني الصافية':num(area)+' م²','حجم الحائط':num(wallVol)+' م³','عدد الطوب لكل م² صافي قبل الهالك':num(bricksNet/area)+' طوبة/م²','عدد طبقات الطوب عبر سمك الحائط':layers,'عدد الطوب الصافي قبل الهالك':num(bricksNet)+' طوبة','عدد الطوب للشراء بعد الهالك (تقريب لأعلى)':bricksBuy+' طوبة','المونة الرطبة':num(wet)+' م³','المونة الجافة بعد الهالك':num(dry)+' م³','الأسمنت':num(bags)+' شيكارة','الرمل':num(sand)+' م³'};
 if(Math.abs(wall-layers*bd)>0.03)q['⚠ تنبيه سمك الحائط']='سمك الحائط لا يطابق عددًا صحيحًا من طبقات الطوبة؛ راجع السمك أو عرض الطوبة قبل الاعتماد';
-L('brick','الطوب',bricksBuy,'طوبة');L('cement','الأسمنت',bags,'شيكارة 50 كجم');L('sand','الرمل',sand,'م³');L('masonryLabor','مصنعية المباني',area,'م²');baseArea=area;
+const bSel=$('brickType');const bPreset=brickPresets[bSel?bSel.value:'red24']||brickPresets.red24;q['نوع الطوب / البلوك']=bPreset.label;q['بند السعر في المكتبة']=priceMeta[bPreset.priceKey][0]+' — '+money(prices[bPreset.priceKey]||0)+' / '+priceMeta[bPreset.priceKey][1];L(bPreset.priceKey,bPreset.label,bricksBuy,priceMeta[bPreset.priceKey][1]);L('cement','الأسمنت',bags,'شيكارة 50 كجم');L('sand','الرمل',sand,'م³');L(bPreset.laborKey,priceMeta[bPreset.laborKey][0],area,'م²');baseArea=area;
 }else if(p==='plaster'){
 let gross=v('area'),openings=v('openings'),area=gross-openings,mc=v('mixC'),ms=v('mixS');
 if(gross<=0||openings<0||openings>=gross){alert('راجع المساحة والفتحات: الفتحات المخصومة يجب أن تكون أقل من المساحة الكلية');return}
@@ -1014,7 +1032,7 @@ q={'المساحة الكلية':num(gross)+' م²','الفتحات المخصو
 if(tart){q['أسمنت الطرطشة (2.5 كجم/م²)']=num(tartBags)+' شيكارة';q['رمل الطرطشة (0.005 م³/م²)']=num(tartSand)+' م³'}
 q['إجمالي الأسمنت للشراء']=num(bags+tartBags)+' شيكارة';q['إجمالي الرمل للشراء']=num(sand+tartSand)+' م³';
 q['معدل الأسمنت لكل م²']=num((bags+tartBags)*50/area)+' كجم/م²';q['معدل الرمل لكل م²']=num((sand+tartSand)/area)+' م³/م²';
-L('plasterCement','أسمنت المحارة'+(tart?' والطرطشة':''),bags+tartBags,'شيكارة 50 كجم');L('plasterSand','رمل المحارة'+(tart?' والطرطشة':''),sand+tartSand,'م³');L('plasterLabor','مصنعية المحارة',area,'م²');baseArea=area;
+L('plasterCement','أسمنت المحارة'+(tart?' والطرطشة':''),bags+tartBags,'شيكارة 50 كجم');L('plasterSand','رمل المحارة'+(tart?' والطرطشة':''),sand+tartSand,'م³');const plSel=$('plasterType');const plPreset=plasterPresets[plSel?plSel.value:'ordinary']||plasterPresets.ordinary;q['نوع المحارة']=plPreset.label;L(plPreset.laborKey,priceMeta[plPreset.laborKey][0],area,'م²');baseArea=area;
 }else if(p==='plumbing'){
 let cp=v('coldPts'),hp=v('hotPts'),dp=v('drainPts'),w=v('waste')/100,pts=cp+hp+dp;
 if(pts<=0){alert('أدخل عدد نقاط السباكة');return}
@@ -1028,25 +1046,25 @@ if(pts<=0){alert('أدخل عدد نقاط الكهرباء');return}
 let con=pts*v('conPer')*(1+w),wire=pts*v('wirePer')*v('wireRuns')*(1+w),boxes=Math.ceil(pts*v('boxPer')*(1+w));
 let laborPts=pts+heavy; // heavy-load point counts double for labor (dedicated run to panel)
 q={'إجمالي النقاط':num(pts)+' نقطة','نقاط أحمال ثقيلة (تُحسب ضعفًا في المصنعية)':heavy+' نقطة','مواسير كهرباء مع الهالك':num(con)+' م','أسلاك مع الهالك':num(wire)+' م','معدل السلك لكل نقطة':num(wire/pts)+' م/نقطة','علب للشراء مع الهالك':boxes+' علبة','نقاط إنارة':num(v('lights')),'مخارج قوى':num(v('sockets')),'مفاتيح':num(v('switches')),'لوحات توزيع':Math.ceil(v('panels')),'مقاسات السلك المعتادة':'إنارة 1.5 مم² — برايز 2.5 مم² — أحمال ثقيلة 4 مم²'};
-L('conduit','مواسير كهرباء',con,'متر');L('wire','أسلاك كهرباء',wire,'متر');L('box','علب كهرباء',boxes,'قطعة');L('light','نقاط/وحدات إنارة',Math.ceil(v('lights')),'نقطة');L('socket','مخارج قوى',Math.ceil(v('sockets')),'نقطة');L('switch','مفاتيح',Math.ceil(v('switches')),'نقطة');L('panel','لوحات توزيع',Math.ceil(v('panels')),'قطعة');L('electricLabor','مصنعية الكهرباء (الثقيلة بضعف النقطة)',laborPts,'نقطة مرجحة');baseArea=pts;unit='نقطة';
+const wireLightQty=v('lights')*v('wirePer')*v('wireRuns')*(1+w),wireSocketQty=(v('sockets')+v('switches'))*v('wirePer')*v('wireRuns')*(1+w),wireHeavyQty=heavy*v('wirePer')*v('wireRuns')*(1+w);q['سلك إنارة 1.5 مم²']=num(wireLightQty)+' م';q['سلك برايز 2.5 مم²']=num(wireSocketQty)+' م';q['سلك أحمال ثقيلة 4 مم²']=num(wireHeavyQty)+' م';L('conduit','مواسير كهرباء',con,'متر');L('wireLight','سلك إنارة 1.5 مم²',wireLightQty,'متر');L('wireSocket','سلك برايز 2.5 مم²',wireSocketQty,'متر');L('wireHeavy','سلك أحمال ثقيلة 4 مم²',wireHeavyQty,'متر');L('box','علب كهرباء',boxes,'قطعة');L('light','نقاط/وحدات إنارة',Math.ceil(v('lights')),'نقطة');L('socket','مخارج قوى',Math.ceil(v('sockets')),'نقطة');L('switch','مفاتيح',Math.ceil(v('switches')),'نقطة');L('panel','لوحات توزيع',Math.ceil(v('panels')),'قطعة');L('electricLabor','مصنعية الكهرباء (الثقيلة بضعف النقطة)',laborPts,'نقطة مرجحة');baseArea=pts;unit='نقطة';
 }else if(p==='insulation'){
 let floor=v('area'),upArea=v('perimeter')*v('upturn')/100,a=floor+upArea,w=1+v('waste')/100;
 if(floor<=0||v('coats')<=0||v('rate')<=0){alert('راجع المساحة وعدد الأوجه ومعدل الاستهلاك');return}
 let kg=a*v('coats')*v('rate')*w,primer=a*v('primerRate')*w,meshOn=$('meshOn')&&String($('meshOn').value)==='1',mesh=meshOn?a*w:0;
 q={'مساحة الأرضية':num(floor)+' م²','مساحة الصاعد على الحائط':num(upArea)+' م²','إجمالي مساحة العزل':num(a)+' م²','مادة العزل مع الهالك':num(kg)+' كجم','معدل المادة لكل م² (كل الأوجه)':num(kg/a)+' كجم/م²','البرايمر مع الهالك':num(primer)+' كجم','الشبك مع الهالك والتراكب':num(mesh)+' م²','اختبار الغمر':'24 ساعة قبل تركيب السيراميك — خطوة إلزامية'};
-L('membrane','مادة العزل',kg,'كجم');L('primer','البرايمر',primer,'كجم');if(meshOn)L('mesh','شبك العزل',mesh,'م²');L('insulationLabor','مصنعية العزل',a,'م²');baseArea=a;
+const insPreset=currentPreset('insulation')||{};const insType=($('insulationType')||{}).value||'cementitious';q['نظام العزل']=insPreset.label||'أسمنتي بوليمري';if(insType==='ultra'){L('membraneBitumen','غشاء/مادة بيتوميني (طبقة)',a*1.2*w,'كجم');L('membraneCementitious','مادة عزل أسمنتي بوليمري (وشّان)',a*1.5*2*w,'كجم')}else L(insPreset.membraneKey||'membraneCementitious',priceMeta[insPreset.membraneKey||'membraneCementitious'][0],kg,'كجم');L('primer','البرايمر',primer,'كجم');if(meshOn)L('mesh','شبك العزل',mesh,'م²');L(insPreset.laborKey||'insulationLaborCementitious',priceMeta[insPreset.laborKey||'insulationLaborCementitious'][0],a,'م²');baseArea=a;
 }else if(p==='flooring'){
 let a=v('area'),tileArea=v('tileL')/100*v('tileW')/100,w=1+v('waste')/100;
 if(a<=0||tileArea<=0){alert('راجع المساحة ومقاس البلاطة');return}
 let tiles=Math.ceil(a*w/tileArea),tileBuyArea=tiles*tileArea,adh=a*v('adhRate')*w,grout=a*v('groutRate')*w,skirt=v('skirtingLen');
 q={'مساحة التنفيذ':num(a)+' م²','عدد البلاطات للشراء (تقريب لأعلى)':tiles+' قطعة','مساحة البلاط للشراء':num(tileBuyArea)+' م²','الفائض عن مساحة التنفيذ':num(tileBuyArea-a)+' م²','لاصق البلاط مع الهالك':num(adh)+' كجم','شيكاير لاصق 25 كجم للشراء':Math.ceil(adh/25)+' شيكارة','مواد ملء الفواصل مع الهالك':num(grout)+' كجم','طول الوزرة':num(skirt)+' م طولي'};
-L('tile','البلاط / السيراميك',tileBuyArea,'م²');L('adhesive','لاصق البلاط',adh,'كجم');L('grout','مادة ملء الفواصل',grout,'كجم');L('floorExtra','مستلزمات الأرضيات والوزرة',a+skirt*0.1,'م²');L('floorLabor','مصنعية التركيب',a,'م²');baseArea=a;
+const flPreset=currentPreset('flooring')||{};q['نوع البلاط']=flPreset.label||'سيراميك أرضيات 60×60';L(flPreset.priceKey||'tileCeramic60',priceMeta[flPreset.priceKey||'tileCeramic60'][0],tileBuyArea,'م²');L('adhesive','لاصق البلاط',adh,'كجم');L('grout','مادة ملء الفواصل',grout,'كجم');L('floorExtra','مستلزمات الأرضيات والوزرة',a+skirt*0.1,'م²');L(flPreset.laborKey||'floorLaborCeramic',priceMeta[flPreset.laborKey||'floorLaborCeramic'][0],a,'م²');baseArea=a;
 }else if(p==='painting'){
 let gross=v('area'),openings=v('openings'),a=gross-openings,w=1+v('waste')/100;
 if(gross<=0||openings<0||openings>=gross){alert('راجع المساحة والفتحات: الفتحات المخصومة يجب أن تكون أقل من المساحة الكلية');return}
 let putty=a*v('puttyCoats')*v('puttyRate')*w,primer=a*v('primerCoats')*v('primerRate')*w,paint=a*v('paintCoats')*v('paintRate')*w;
 q={'المساحة الكلية':num(gross)+' م²','الفتحات المخصومة':num(openings)+' م²','مساحة الدهان الصافية':num(a)+' م²','المعجون مع الهالك':num(putty)+' كجم','البطانة/السيلر مع الهالك':num(primer)+' لتر','الدهان النهائي مع الهالك':num(paint)+' لتر','تغطية الدهان لكل وجه':num(1/v('paintRate'))+' م²/لتر','الصنفرة والمستهلكات':num(a*w)+' م²'};
-L('putty','المعجون',putty,'كجم');L('paintPrimer','البطانة',primer,'لتر');L('topcoat','الدهان النهائي',paint,'لتر');L('sandpaper','الصنفرة والمستهلكات',a*w,'م²');L('paintLabor','مصنعية الدهان',a,'م²');baseArea=a;
+const paPreset=currentPreset('painting')||{};q['مستوى الدهان']=paPreset.label||'اقتصادي';L('putty','المعجون',putty,'كجم');L('paintPrimer','البطانة',primer,'لتر');L(paPreset.topcoatKey||'topcoatEconomic',priceMeta[paPreset.topcoatKey||'topcoatEconomic'][0],paint,'لتر');L('sandpaper','الصنفرة والمستهلكات',a*w,'م²');L(paPreset.laborKey||'paintLaborEconomic',priceMeta[paPreset.laborKey||'paintLaborEconomic'][0],a,'م²');baseArea=a;
 }else if(p==='carpentry'){
 let qty=v('qty');
 if(qty<=0||v('width')<=0||v('height')<=0||v('sheetArea')<=0){alert('راجع عدد الوحدات والأبعاد ومساحة اللوح');return}
@@ -1059,13 +1077,13 @@ if(qty<=0){alert('أدخل مساحة شغل الألوميتال');return}
 if(v('glassRatio')>1){alert('نسبة مساحة الزجاج معامل بين 0 و1: اكتب 0.85 لتعني 85٪، وليس 85');return}
 let profileWeight=qty*v('profileKg')*w,glassArea=qty*v('glassRatio')*w,sets=Math.ceil(qty*v('setsRate'));
 q={'مساحة الشغل':num(qty)+' م²','وزن القطاعات بعد الهالك':num(profileWeight)+' كجم','معدل وزن القطاع':num(v('profileKg'))+' كجم/م²','مساحة الزجاج بعد الهالك':num(glassArea)+' م²','أطقم الإكسسوارات':sets+' طقم','تنبيه قياس السوق':'كثير من الورش تحاسب بحد أدنى 1 م² للفتحة؛ راجع عرض السعر'};
-L('alumProfile','قطاعات الألومنيوم',profileWeight,'كجم');L('glass','الزجاج',glassArea,'م²');L('alumAccessory','إكسسوارات الألوميتال',sets,'طقم');L('alumLabor','مصنعية الألوميتال',qty,'م²');baseArea=qty;
+const alPreset=currentPreset('aluminum')||{};q['نوع القطاع']=alPreset.label||'قطاع PS صغير';q['تسعير القطاع']='بالكيلو: نوع القطاع يغيّر وزن المتر (كجم/م²) فيتغيّر الإجمالي، وسعر الكيلو واحد في المكتبة';L('alumProfile','قطاعات الألومنيوم ('+(alPreset.label||'PS صغير')+')',profileWeight,'كجم');L(alPreset.glassKey||'glassSingle',priceMeta[alPreset.glassKey||'glassSingle'][0],glassArea,'م²');L('alumAccessory','إكسسوارات الألوميتال',sets,'طقم');L('alumLabor','مصنعية الألوميتال',qty,'م²');baseArea=qty;
 }else if(p==='decor'){
 let qty=v('area'),panelArea=v('panelL')/100*v('panelW')/100;
 if(qty<=0||panelArea<=0){alert('أدخل مساحة التنفيذ ومقاس اللوح');return}
 let qArea=qty*(1+v('waste')/100),panels=Math.ceil(qArea/panelArea);
 q={'مساحة التنفيذ':num(qty)+' م²','الخامة مع الهالك':num(qArea)+' م²','مساحة اللوح الواحد':num(panelArea)+' م²','عدد الألواح للشراء (تقريب لأعلى)':panels+' لوح'};
-L('decorMaterial','خامة الديكور/التجليد',qArea,'م²');L('decorLabor','مصنعية الديكور',qty,'م²');baseArea=qty;
+const dePreset=currentPreset('decor')||{};q['نوع التجليد']=dePreset.label||'بديل خشب WPC';L(dePreset.priceKey||'decorWPC',priceMeta[dePreset.priceKey||'decorWPC'][0],qArea,'م²');L('decorLabor','مصنعية الديكور',qty,'م²');baseArea=qty;
 }else{alert('قسم غير معروف');return}
 const r=finishCalc(p,c.title,baseArea,unit,q,lines);if(!r)return;
 $('calcResult').innerHTML=resultStatsHTML(r,'الكمية الأساسية');
@@ -1327,6 +1345,11 @@ function projectsPage(){
  <div class="notice" id="projectNoResults" style="display:none">لا توجد مشاريع مطابقة لبحثك. جرّب كلمة أقصر أو امسح البحث.</div></section>`;
 }
 
+// Per-type pricing migration: a legacy shared price moves ONLY to the default
+// type it was entered for, and only if that type has no price yet. Other types
+// stay blank (explicit warning / indicative seeding), never silently shared.
+const legacyTypePriceMap={brick:'brickRed24',masonryLabor:'masonryLaborBrick',plasterLabor:'plasterLaborOrdinary',wire:'wireSocket',membrane:'membraneCementitious',insulationLabor:'insulationLaborCementitious',tile:'tileCeramic60',floorLabor:'floorLaborCeramic',topcoat:'topcoatEconomic',paintLabor:'paintLaborEconomic',kitchenDoorBoard:'kitchenFrontHPL',kitchenWorktop:'kitchenWorktopGranite',glass:'glassSingle',decorMaterial:'decorWPC'};
+function migrateLegacyTypePrices(){Object.entries(legacyTypePriceMap).forEach(([oldKey,newKey])=>{if(prices[oldKey]>0&&!(prices[newKey]>0)){prices[newKey]=prices[oldKey];['_brand_','_s_','_q_','_src_','_d_','_pack_'].forEach(pre=>{if(prices[pre+oldKey]&&!prices[pre+newKey])prices[pre+newKey]=prices[pre+oldKey]})}})}
 function sanitizeState(){
  if(!project||typeof project!=='object'||Array.isArray(project))project={};
  ['name','client','location','date','engineer','notes'].forEach(k=>{project[k]=typeof project[k]==='string'?cleanText(project[k]):''});
@@ -1348,12 +1371,13 @@ function sanitizeState(){
   else if(k.startsWith('_')){prices[k]=typeof prices[k]==='string'?cleanText(prices[k]):''}
   else{const n=parseNum(prices[k]);prices[k]=Number.isFinite(n)&&n>0?Math.min(MAXNUM,n):0}
  });
+ migrateLegacyTypePrices();
 }
 function persist(){const beforeProjects=cloneJSON(projects),beforeCurrentId=currentProjectId;try{syncCurrentProjectEntry();localStorage.setItem('kr10_project',JSON.stringify(project));localStorage.setItem('kr10_prices',JSON.stringify(prices));localStorage.setItem('kr10_boq',JSON.stringify(boq));localStorage.setItem('kr11_pricing',JSON.stringify(pricing));localStorage.setItem('kr16_projects',JSON.stringify(projects));localStorage.setItem('kr16_current_id',JSON.stringify(currentProjectId));meta.lastModifiedAt=new Date().toISOString();localStorage.setItem('kr15_meta',JSON.stringify(meta));return true}catch(e){projects=beforeProjects;currentProjectId=beforeCurrentId;alert('تعذر الحفظ على الجهاز (قد تكون مساحة التخزين ممتلئة أو المتصفح يمنع الحفظ). لم تُحفظ هذه الخطوة؛ صدّر نسخة احتياطية فورًا من صفحة بيانات المشروع.');return false}}
 let resultStale=false;
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{if(currentResult&&e.target.closest&&e.target.closest('#content')){if(!resultStale){resultStale=true;const r=$('calcResult');if(r)r.insertAdjacentHTML('beforeend','<div class="notice warn">⚠ تغيّرت المدخلات بعد الحساب. اضغط «احسب» مرة أخرى قبل الإضافة للمقايسة.</div>')}}}));
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')&&!['date','file','checkbox','radio','button'].includes(t.type)&&t.value){setTimeout(()=>{try{t.select()}catch(_){}},0)}});
-function lineFor(key,label,qty,unit){qty=parseNum(qty);qty=Number.isFinite(qty)?Math.max(0,qty):0;let price=parseNum(prices[key]);price=Number.isFinite(price)?Math.min(MAXNUM,Math.max(0,price)):0;let pack=parseNum(prices['_pack_'+key]);pack=Number.isFinite(pack)?Math.max(0,pack):0;let purchase=qty,packs=null,surplus=0;if(pack>0&&qty>0){packs=Math.ceil(qty/pack-1e-9);purchase=packs*pack;surplus=purchase-qty}const cost=purchase*price;return{key,label,brand:cleanText(prices['_brand_'+key]||''),qty,unit,price,pack,packs,purchase,surplus,cost,missing:qty>0&&price<=0,isLabor:/Labor$/.test(key)||key==='kitchenExtraLabor'}}
+function lineFor(key,label,qty,unit){qty=parseNum(qty);qty=Number.isFinite(qty)?Math.max(0,qty):0;let price=parseNum(prices[key]);price=Number.isFinite(price)?Math.min(MAXNUM,Math.max(0,price)):0;let pack=parseNum(prices['_pack_'+key]);pack=Number.isFinite(pack)?Math.max(0,pack):0;let purchase=qty,packs=null,surplus=0;if(pack>0&&qty>0){packs=Math.ceil(qty/pack-1e-9);purchase=packs*pack;surplus=purchase-qty}const cost=purchase*price;return{key,label,brand:cleanText(prices['_brand_'+key]||''),qty,unit,price,pack,packs,purchase,surplus,cost,missing:qty>0&&price<=0,isLabor:/Labor/.test(key)||key==='kitchenExtraLabor'}}
 function finishCalc(pageKey,name,quantity,unit,q,lines,extraLaborLine){
  if(extraLaborLine)lines.push(extraLaborLine);
  const cost={};lines.forEach(l=>{cost[l.key]=(cost[l.key]||0)+l.cost});
@@ -1423,7 +1447,7 @@ function backupSummary(data){
  if(badItems)warnings.push('يوجد '+badItems+' بند بأرقام ناقصة أو غير صالحة؛ ستظهر قيمها صفرًا وتحتاج مراجعة.');
  const pr=data.pricing||{};
  ['overhead','contingency','profit','tax'].forEach(k=>{const n=parseNum(pr[k]);if(pr[k]!==undefined&&(!Number.isFinite(n)||n<0||n>1000))warnings.push('نسبة تسعير غير صالحة ('+k+') وستُضبط داخل حدود آمنة عند الاستيراد.')});
- const priced=Object.keys(priceMeta).filter(k=>parseNum(data.prices[k])>0).length;
+ const priced=Object.keys(priceMeta).filter(k=>parseNum(data.prices[k])>0||Object.keys(legacyTypePriceMap).some(l=>legacyTypePriceMap[l]===k&&parseNum(data.prices[l])>0)).length;
  const total=data.boq.reduce((sum,x)=>sum+(Number.isFinite(parseNum(x&&x.total))?parseNum(x.total):0),0);
  return{version:data.version??'غير معروف',exportedAt:data.exportedAt||null,projectName:(data.project&&data.project.name)||'بدون اسم',client:(data.project&&data.project.client)||'غير مسجل',boqCount:data.boq.length,boqTotal:total,pricedCount:priced,pricing:pr,projectsCount:Array.isArray(data.projects)?sanitizeProjects(data.projects).length:1,warnings};
 }
@@ -1450,5 +1474,5 @@ initProjects();
 if(!meta||typeof meta!=='object'||Array.isArray(meta))meta={};['lastExportAt','lastModifiedAt','lastImportAt'].forEach(k=>{if(meta[k]&&!Number.isFinite(Date.parse(meta[k])))delete meta[k]});if(meta.snoozeUntil&&!Number.isFinite(Number(meta.snoozeUntil)))delete meta.snoozeUntil;
 window.KREVORA={version:'15'};
 if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('online',updateNetStatus);window.addEventListener('offline',updateNetStatus)}
-render();updateNetStatus();
-</script><script>if("serviceWorker" in navigator){window.addEventListener("load",async()=>{try{const reg=await navigator.serviceWorker.register("sw.js");window.__krRegistration=reg;if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg);reg.addEventListener("updatefound",()=>{const w=reg.installing;if(!w)return;w.addEventListener("statechange",()=>{if(w.state==="installed"&&navigator.serviceWorker.controller)showUpdateBanner(reg)})});let refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing)return;refreshing=true;location.reload()})}catch(e){console.warn("SW",e)}})}</script></body></html>
+render();restoreDraft();restoreStashedDrafts();restoreDraft();updateNetStatus();
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",async()=>{try{const reg=await navigator.serviceWorker.register("sw.js");window.__krRegistration=reg;const hadController=!!navigator.serviceWorker.controller;let refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!shouldAutoReload(hadController,refreshing))return;refreshing=true;stashDraftsForUpdate();location.reload()});setupAutoUpdate(reg)}catch(e){console.warn("SW",e)}})}</script></body></html>
