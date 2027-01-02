@@ -134,7 +134,7 @@ table.rtable td select.fam-select{flex:1 1 100%;max-width:100%;width:100%}
 .fam-toggle{flex:1 1 100%}
 .fam-hint{color:var(--muted);font-size:12px;width:100%}
 @media(max-width:640px){table.rtable tr.lib-family td{flex-direction:column;align-items:stretch}table.rtable tr.lib-family td::before{content:none}.fam-select{max-width:100%}}
-</style></head>
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:99;padding:16px}.modal-card{max-width:480px;width:100%}</style></head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
@@ -155,6 +155,7 @@ table.rtable td select.fam-select{flex:1 1 100%;max-width:100%;width:100%}
   <button data-page="carpentry"><span class="ico">▣</span>النجارة والأبواب</button>
   <button data-page="kitchen"><span class="ico">▤</span>المطابخ والأخشاب</button>
   <button data-page="aluminum"><span class="ico">▥</span>الألوميتال والزجاج</button>
+  <button data-page="iron"><span class="ico">⚒</span>أعمال الحديد</button>
   <button data-page="decor"><span class="ico">◇</span>الديكورات والتجليد</button>
   <div class="nav-label">الإدارة والتسعير</div>
   <button data-page="design"><span class="ico">✦</span>التصميم والستايلات</button>
@@ -204,7 +205,7 @@ let boq=safeLoad('kr10_boq',[]);
 let pricing=safeLoad('kr11_pricing',{overhead:0,contingency:0,profit:0,tax:0});
 let projects=safeLoad('kr16_projects',[]);
 let currentProjectId=safeLoad('kr16_current_id','');
-const pageNames={home:'لوحة التحكم',projects:'مشاريعي',project:'بيانات المشروع',masonry:'المباني والطوب',plaster:'المحارة',plumbing:'السباكة',electric:'الكهرباء',insulation:'العزل',flooring:'الأرضيات',painting:'الدهانات',carpentry:'النجارة والأبواب',kitchen:'المطابخ والأخشاب',aluminum:'الألوميتال والزجاج',decor:'الديكورات والتجليد',design:'التصميم والستايلات',library:'مكتبة الأسعار والموديلات',boq:'المقايسة الموحدة'};
+const pageNames={home:'لوحة التحكم',projects:'مشاريعي',project:'بيانات المشروع',masonry:'المباني والطوب',plaster:'المحارة',plumbing:'السباكة',electric:'الكهرباء',insulation:'العزل',flooring:'الأرضيات',painting:'الدهانات',carpentry:'النجارة والأبواب',kitchen:'المطابخ والأخشاب',aluminum:'الألوميتال والزجاج',iron:'أعمال الحديد',decor:'الديكورات والتجليد',design:'التصميم والستايلات',library:'مكتبة الأسعار والموديلات',boq:'المقايسة الموحدة'};
 const priceMeta={
 brickRed24:['طوب أحمر طفلي 24×11×6','طوبة'],brickRedDouble:['طوب أحمر دوبل 24×11×12','طوبة'],brickRed25:['طوب أحمر 25×12×6 (10 خرم)','طوبة'],brickCementSolid:['طوب أسمنتي مصمت 25×12×6','طوبة'],blockHollow10:['بلوك أسمنتي مفرغ 40×20×10','بلوكة'],blockHollow15:['بلوك أسمنتي مفرغ 40×20×15','بلوكة'],blockHollow20:['بلوك أسمنتي مفرغ 40×20×20','بلوكة'],blockAAC20:['بلوك خفيف AAC 60×25×20','بلوكة'],brickCustom:['طوب/بلوك مقاس مخصص','قطعة'],cement:['أسمنت','شيكارة 50 كجم'],sand:['رمل','م³'],masonryLaborBrick:['مصنعية مباني طوب أحمر','م²'],masonryLaborSolid:['مصنعية مباني طوب أسمنتي مصمت','م²'],masonryLaborBlock:['مصنعية مباني بلوك مفرغ','م²'],masonryLaborAAC:['مصنعية مباني بلوك خفيف AAC','م²'],
 plasterCement:['أسمنت محارة','شيكارة 50 كجم'],plasterSand:['رمل محارة','م³'],plasterLaborOrdinary:['مصنعية محارة عادية/داخلية','م²'],plasterLaborBoaj:['مصنعية محارة بؤج وأوتار','م²'],plasterLaborFacade:['مصنعية محارة واجهات/رطبة','م²'],
@@ -217,7 +218,8 @@ woodBoard:['لوح خشب/مصنعية خامة','لوح'],hinge:['مفصلة','
 kitchenBoard:['ألواح جسم المطبخ','م²'],kitchenAccessory:['إكسسوارات مطبخ متنوعة','طقم'],kitchenLabor:['مصنعية تصنيع وتركيب مطبخ','م طولي'],
 kitchenFrontHPL:['واجهات مطبخ HPL','م²'],kitchenFrontAcrylic:['واجهات مطبخ أكريليك','م²'],kitchenFrontUV:['واجهات مطبخ UV','م²'],kitchenFrontLamiGloss:['واجهات مطبخ لامي جلوس','م²'],kitchenBackBoard:['ألواح الظهر','م²'],kitchenEdge:['شريط حواف PVC','م طولي'],kitchenHinge:['مفصلة باب مطبخ','قطعة'],kitchenRunner:['طقم مجرى درج','طقم'],kitchenHandle:['مقبض مطبخ','قطعة'],kitchenLeg:['رجل وحدة','قطعة'],kitchenSkirting:['وزرة مطبخ','م طولي'],kitchenShelfBoard:['لوح رف داخلي','م²'],kitchenWorktopGranite:['سطح عمل جرانيت','م²'],kitchenWorktopQuartz:['سطح عمل كوارتز','م²'],kitchenWorktopMarble:['سطح عمل رخام','م²'],kitchenBacksplash:['وزرة خلفية / ظهر رخامة','م²'],kitchenSink:['حوض مطبخ','قطعة'],kitchenTap:['خلاط مطبخ','قطعة'],
 alumProfile:['قطاع ألومنيوم (بالكيلو — الوزن يختلف حسب القطاع)','كجم'],glassSingle:['زجاج سنجل 6 مم','م²'],glassDouble:['زجاج دبل','م²'],alumAccessory:['إكسسوارات ألوميتال','طقم'],alumLabor:['مصنعية ألوميتال','م²'],
-decorWPC:['بديل خشب WPC','م²'],decorMarbleAlt:['بديل رخام PVC','م²'],decorLabor:['مصنعية ديكور','م²']
+decorWPC:['بديل خشب WPC','م²'],decorMarbleAlt:['بديل رخام PVC','م²'],decorLabor:['مصنعية ديكور','م²'],
+ironSteel:['حديد (قطاعات/صاج/مواسير)','كجم'],ironLabor:['مصنعية تشكيل ولحام حديد','م²'],ironPaint:['دهان حديد (برايمر + لون)','م²'],ironAccessory:['إكسسوارات حديد (قفل/مفصلات/مقابض)','طقم']
 };
 
 const APP_VERSION='15';
@@ -258,13 +260,13 @@ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',(
 function field(id,label,val,unit='',type='number'){const num=type==='number';const lab=`<label for="${id}">${label}${unit?' ('+unit+')':''}</label>`;if(type==='textarea')return `<div class="field">${lab}<textarea id="${id}" rows="3">${esc(val??'')}</textarea></div>`;return `<div class="field">${lab}<input id="${id}" type="${num?'text':type}" ${num?'inputmode="decimal" autocomplete="off" dir="ltr" style="text-align:right"':''} value="${esc(val??'')}"></div>`}
 function selectField(id,label,opts,onchange){return `<div class="field"><label for="${id}">${label}</label><select id="${id}"${onchange?` onchange="${onchange}"`:''}>${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`}
 function panel(title,body){return `<section class="panel"><h3>${title}</h3>${body}</section>`}
-function render(){if(page==='home')home();else if(page==='projects')projectsPage();else if(page==='project')projectPage();else if(page==='design')designPage();else if(page==='library')libraryPage();else if(page==='boq')boqPage();else if(page==='kitchen')kitchenPage();else calcPage(page)}
+function render(){if(page==='home')home();else if(page==='projects')projectsPage();else if(page==='project')projectPage();else if(page==='design')designPage();else if(page==='library')libraryPage();else if(page==='boq')boqPage();else if(page==='iron')ironPage();else if(page==='kitchen')kitchenPage();else calcPage(page)}
 function home(){
 let total=boq.reduce((s,x)=>s+x.total,0),count=boq.length;
-$('content').innerHTML=`${backupBannerHTML()}<div class="mobile-brand"><h1>KREVORA</h1><p>نظام الحصر والتسعير وإدارة المقايسات</p></div><div class="page-head"><div><h2>أهلاً بك في KREVORA</h2><div class="sub">كل أدوات الحصر والتسعير والمقايسات في مكان واحد.</div></div><button class="btn primary" onclick="go('project')">بيانات المشروع</button></div>
+$('content').innerHTML=`${backupBannerHTML()}<div class="mobile-brand"><h1>KREVORA</h1><p>نظام الحصر والتسعير وإدارة المقايسات</p></div><div class="page-head"><div><h2>أهلاً بك في KREVORA</h2><div class="sub">كل أدوات الحصر والتسعير والمقايسات في مكان واحد.</div></div><button class="btn primary" style="font-size:18px;padding:16px 22px" onclick="saveCurrentProject()">💾 حفظ المشروع</button></div><div class="banner">💰 <b>أسعار السوق الاسترشادية موجودة في البرنامج — آخر تحديث: يناير 2027</b><br>أسمنت وطوب وبلوك ورمل وسيراميك ودهانات وسلك ومواسير بأسعار السوق، بتتحدث مع كل إصدار ومش بتمس أسعارك. <button class="btn" onclick="go('library')">شوف الأسعار</button></div>
 <div class="stats"><button type="button" class="stat clickable" onclick="go('boq')" aria-label="عدد بنود المقايسة ${num(count)} — اضغط لفتح المقايسة"><small>عدد بنود المقايسة</small><strong>${num(count)}</strong><span class="tap-hint">اضغط للتفاصيل ‹</span></button><button type="button" class="stat clickable" onclick="go('boq')" aria-label="إجمالي المشروع الحالي ${money(total)} — اضغط لمعرفة الإجمالي جاي منين"><small>إجمالي المشروع الحالي</small><strong>${money(total)}</strong><span class="tap-hint">اضغط لمعرفة جاي منين ‹</span></button><button type="button" class="stat clickable" onclick="openLibraryFiltered('priced')" aria-label="الخامات المسجلة ${Object.keys(priceMeta).filter(k=>prices[k]>0).length} — اضغط لفتح قائمتها"><small>الخامات المسجلة</small><strong>${Object.keys(priceMeta).filter(k=>prices[k]>0).length}</strong><span class="tap-hint">اضغط لفتح القائمة ‹</span></button><button type="button" class="stat clickable" onclick="go('projects')" aria-label="المشروع الحالي — اضغط لفتح مشاريعي"><small>المشروع الحالي</small><strong style="font-size:16px">${esc(currentIsDraft()?'بدون اسم (مسودة)':(project.name||currentProjectEntry()?.name||'المشروع الحالي'))}</strong><span class="tap-hint">اضغط للتفاصيل ‹</span></button></div>
 ${panel(currentIsDraft()?'مشروعك الحالي — مسودة بدون اسم':'مشروعك الحالي',`<div class="sub"><b>${esc(currentIsDraft()?'بدون اسم (مسودة)':(project.name||currentProjectEntry()?.name||'المشروع الحالي'))}</b>${project.client?' — العميل: '+esc(project.client):''}<br>إجمالي المقايسة: <b>${money(total)}</b> في ${num(count)} بند.${currentIsDraft()?' دي مسودة محفوظة تلقائيًا على جهازك ومش هتضيع لو قفلت التطبيق. اشتغل وحط بياناتك وخاماتك، وفي الآخر دوس <b>💾 حفظ المشروع</b> وساعتها بس هيسألك: هتسمي المشروع إيه؟':' كل مشروع محفوظ لوحده، والمشروع الجديد بيتصفر على طول من غير سؤال عن الاسم، ومكتبة الأسعار والماركات مشتركة بين كل المشاريع.'}</div><div class="actions"><button class="btn primary" onclick="newProject()">+ مشروع جديد يبدأ بصفر</button><button class="btn primary" onclick="saveCurrentProject()">💾 حفظ المشروع</button><button class="btn" onclick="go('projects')">مشاريعي والبحث بالاسم</button><button class="btn ghost" onclick="go('project')">بيانات المشروع الحالي</button><button class="btn ghost" onclick="go('boq')">تفاصيل الإجمالي والبنود</button><button class="btn ghost" onclick="openLibraryFiltered('priced')">الخامات المسجلة (${Object.keys(priceMeta).filter(k=>prices[k]>0).length})</button></div>`)}
-${panel('ابدأ من القسم المطلوب',`<div class="module-grid">${[['masonry','▦','المباني والطوب','حساب الطوب والمونة والأسمنت والرمل'],['plaster','▤','المحارة','حساب المونة ومكونات المحارة'],['plumbing','♧','السباكة','المواسير والوصلات والمحابس والنقاط'],['electric','ϟ','الكهرباء','المواسير والأسلاك والعلب والنقاط'],['insulation','◈','العزل','مواد العزل والبرايمر والشبك'],['flooring','▧','الأرضيات','عدد البلاطات واللاصق والفواصل'],['painting','◩','الدهانات','المعجون والبطانة والدهان'],['carpentry','▣','النجارة والأبواب','تسعير الأبواب والنجارة'],['kitchen','▤','المطابخ والأخشاب','وحدات المطبخ والخامات والإكسسوارات'],['aluminum','▥','الألوميتال والزجاج','القطاعات والزجاج والإكسسوارات'],['decor','◇','الديكورات والتجليد','الخامات والمصنعية'],['design','✦','التصميم والستايلات','ستايلات وألوان بالمـاركات وتصور للمكان'],['library','▤','مكتبة الأسعار والموديلات','كل الأسعار والموديلات والماركات في مكان واحد']].map(x=>`<button class="module" onclick="go('${x[0]}')"><span>${x[1]}</span><b>${x[2]}</b><span>${x[3]}</span></button>`).join('')}</div>`)}
+${panel('ابدأ من القسم المطلوب',`<div class="module-grid">${[['masonry','▦','المباني والطوب','حساب الطوب والمونة والأسمنت والرمل'],['plaster','▤','المحارة','حساب المونة ومكونات المحارة'],['plumbing','♧','السباكة','المواسير والوصلات والمحابس والنقاط'],['electric','ϟ','الكهرباء','المواسير والأسلاك والعلب والنقاط'],['insulation','◈','العزل','مواد العزل والبرايمر والشبك'],['flooring','▧','الأرضيات','عدد البلاطات واللاصق والفواصل'],['painting','◩','الدهانات','المعجون والبطانة والدهان'],['carpentry','▣','النجارة والأبواب','تسعير الأبواب والنجارة'],['kitchen','▤','المطابخ والأخشاب','وحدات المطبخ والخامات والإكسسوارات'],['aluminum','▥','الألوميتال والزجاج','القطاعات والزجاج والإكسسوارات'],['iron','⚒','أعمال الحديد','أبواب وشبابيك وسور ودرابزين وهياكل'],['decor','◇','الديكورات والتجليد','الخامات والمصنعية'],['design','✦','التصميم والستايلات','ستايلات وألوان بالمـاركات وتصور للمكان'],['library','▤','مكتبة الأسعار والموديلات','كل الأسعار والموديلات والماركات في مكان واحد']].map(x=>`<button class="module" onclick="go('${x[0]}')"><span>${x[1]}</span><b>${x[2]}</b><span>${x[3]}</span></button>`).join('')}</div>`)}
 ${panel('المقايسة الموحدة',`<div class="sub">كل بند تضيفه من أي قسم يظهر هنا في إجمالي واحد، ويمكنك طباعته للعميل أو تصديره أو مراجعة ملخصه الداخلي.</div><div class="actions"><button class="btn primary" onclick="go('boq')">فتح المقايسة (${count} بند)</button><button class="btn" onclick="go('library')">فتح مكتبة الأسعار والموديلات</button></div>`)}
 <div class="notice">تنبيه: KREVORA V15 نسخة محلية للاستخدام والاختبار، وليست منصة سحابية. الحفظ على هذا الجهاز والمتصفح فقط، فصدّر نسخة احتياطية بانتظام. الأسعار ومعدلات الاستهلاك مسؤولية المستخدم وتحتاج تحققًا من المورد والرسومات قبل اعتماد أي سعر.</div>`;
 }
@@ -280,8 +282,8 @@ pricing={overhead:readVal('overhead'),contingency:readVal('contingency'),profit:
 if(persist())alert('تم حفظ بيانات المشروع وإعدادات التسعير على هذا الجهاز.');else{project=oldProject;pricing=oldPricing}
 }
 
-const libGroups={masonry:['brickRed24','brickRedDouble','brickRed25','brickCementSolid','blockHollow10','blockHollow15','blockHollow20','blockAAC20','brickCustom','cement','sand','masonryLaborBrick','masonryLaborSolid','masonryLaborBlock','masonryLaborAAC'],plaster:['plasterCement','plasterSand','plasterLaborOrdinary','plasterLaborBoaj','plasterLaborFacade'],plumbing:['coldPipe','hotPipe','drainPipe','drainPipe110','plumbFitting','valve','sanitary','floorDrain','plumbLabor'],electric:['conduit','wireLight','wireSocket','wireHeavy','box','socket','switch','light','panel','electricLabor'],insulation:['membraneCementitious','membraneBitumen','primer','mesh','insulationLaborBitumen','insulationLaborCementitious','insulationLaborUltra'],flooring:['tileCeramic60','tilePorcelain','tileWall','tileSmall','adhesive','grout','floorExtra','floorLaborCeramic','floorLaborPorcelain'],painting:['putty','paintPrimer','topcoatEconomic','topcoatSuper','sandpaper','paintLaborEconomic','paintLaborSuper','paintLaborRefresh'],carpentry:['woodBoard','hinge','handle','carpLabor'],kitchen:['kitchenBoard','kitchenAccessory','kitchenLabor','kitchenFrontHPL','kitchenFrontAcrylic','kitchenFrontUV','kitchenFrontLamiGloss','kitchenBackBoard','kitchenEdge','kitchenHinge','kitchenRunner','kitchenHandle','kitchenLeg','kitchenSkirting','kitchenShelfBoard','kitchenWorktopGranite','kitchenWorktopQuartz','kitchenWorktopMarble','kitchenBacksplash','kitchenSink','kitchenTap'],aluminum:['alumProfile','glassSingle','glassDouble','alumAccessory','alumLabor'],decor:['decorWPC','decorMarbleAlt','decorLabor']};
-const libGroupNames={masonry:'المباني',plaster:'المحارة',plumbing:'السباكة',electric:'الكهرباء',insulation:'العزل',flooring:'الأرضيات',painting:'الدهانات',carpentry:'النجارة',kitchen:'المطابخ',aluminum:'الألوميتال',decor:'الديكور'};
+const libGroups={masonry:['brickRed24','brickRedDouble','brickRed25','brickCementSolid','blockHollow10','blockHollow15','blockHollow20','blockAAC20','brickCustom','cement','sand','masonryLaborBrick','masonryLaborSolid','masonryLaborBlock','masonryLaborAAC'],plaster:['plasterCement','plasterSand','plasterLaborOrdinary','plasterLaborBoaj','plasterLaborFacade'],plumbing:['coldPipe','hotPipe','drainPipe','drainPipe110','plumbFitting','valve','sanitary','floorDrain','plumbLabor'],electric:['conduit','wireLight','wireSocket','wireHeavy','box','socket','switch','light','panel','electricLabor'],insulation:['membraneCementitious','membraneBitumen','primer','mesh','insulationLaborBitumen','insulationLaborCementitious','insulationLaborUltra'],flooring:['tileCeramic60','tilePorcelain','tileWall','tileSmall','adhesive','grout','floorExtra','floorLaborCeramic','floorLaborPorcelain'],painting:['putty','paintPrimer','topcoatEconomic','topcoatSuper','sandpaper','paintLaborEconomic','paintLaborSuper','paintLaborRefresh'],carpentry:['woodBoard','hinge','handle','carpLabor'],kitchen:['kitchenBoard','kitchenAccessory','kitchenLabor','kitchenFrontHPL','kitchenFrontAcrylic','kitchenFrontUV','kitchenFrontLamiGloss','kitchenBackBoard','kitchenEdge','kitchenHinge','kitchenRunner','kitchenHandle','kitchenLeg','kitchenSkirting','kitchenShelfBoard','kitchenWorktopGranite','kitchenWorktopQuartz','kitchenWorktopMarble','kitchenBacksplash','kitchenSink','kitchenTap'],aluminum:['alumProfile','glassSingle','glassDouble','alumAccessory','alumLabor'],decor:['decorWPC','decorMarbleAlt','decorLabor'],iron:['ironSteel','ironLabor','ironPaint','ironAccessory']};
+const libGroupNames={masonry:'المباني',plaster:'المحارة',plumbing:'السباكة',electric:'الكهرباء',insulation:'العزل',flooring:'الأرضيات',painting:'الدهانات',carpentry:'النجارة',kitchen:'المطابخ',aluminum:'الألوميتال',decor:'الديكور',iron:'أعمال الحديد'};
 function libGroupOf(k){for(const[g,ks]of Object.entries(libGroups))if(ks.includes(k))return g;return 'other'}
 // Compact library: per-type variants grouped under ONE family card (collapsed by
 // default) so Mohamed opens the family, picks the type from a dropdown inside,
@@ -321,7 +323,7 @@ function libChosenType(fam){const def=libFamilies[fam];if(!def)return '';if(!def
 function toggleLibFamily(fam){if(!libFamilies[fam])return false;if(libExpandedFamilies.has(fam))libExpandedFamilies.delete(fam);else libExpandedFamilies.add(fam);filterLibrary();return libExpandedFamilies.has(fam)}
 function chooseLibFamilyType(fam,key){if(!libFamilies[fam]||!libFamilies[fam].keys.includes(key))return false;libFamilyChoice[fam]=key;libExpandedFamilies.add(fam);filterLibrary();const el=$('price_'+key);if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'});return true}
 function libFamilyHeaderHTML(fam){const def=libFamilies[fam],chosen=libChosenType(fam),priced=def.keys.filter(k=>prices[k]>0).length,open=libExpandedFamilies.has(fam);
-return `<tr class="lib-family" data-family="${fam}"><td colspan="9"><div class="fam-head"><button type="button" class="fam-toggle" data-family="${fam}" aria-expanded="${open?'true':'false'}" onclick="toggleLibFamily('${fam}')"><span class="fam-arrow">${open?'▾':'▸'}</span> ${esc(def.label)} <span class="sub">(${def.keys.length} أنواع — ${priced} لها سعر)</span></button><select class="fam-select" data-family="${fam}" aria-label="اختر نوع ${esc(def.label)}" onchange="chooseLibFamilyType('${fam}',this.value)">${def.keys.map(k=>`<option value="${k}"${k===chosen?' selected':''}>${esc(priceMeta[k][0])} — ${prices[k]>0?money(prices[k])+' / '+esc(priceMeta[k][1]):'بدون سعر'}</option>`).join('')}</select><span class="fam-hint">افتح العائلة واختار النوع من القائمة، وعدّل سعره وماركته ومورده تحت على طول — من غير ما تنزل في قائمة طويلة.</span></div></td></tr>`}
+return `<tr class="lib-family" data-family="${fam}"><td colspan="9"><div class="fam-head"><button type="button" class="fam-toggle" data-family="${fam}" aria-expanded="${open?'true':'false'}" onclick="toggleLibFamily('${fam}')"><span class="fam-arrow">${open?'▾':'▸'}</span> ${esc(def.label)} <span class="sub">(${def.keys.length} أنواع — ${priced} لها سعر${(()=>{const ps=def.keys.filter(k=>prices[k]>0);return ps.length?' — مثال: '+esc(priceMeta[ps[0]][0])+' '+money(prices[ps[0]])+' / '+esc(priceMeta[ps[0]][1]):''})()})</span></button><select class="fam-select" data-family="${fam}" aria-label="اختر نوع ${esc(def.label)}" onchange="chooseLibFamilyType('${fam}',this.value)">${def.keys.map(k=>`<option value="${k}"${k===chosen?' selected':''}>${esc(priceMeta[k][0])} — ${prices[k]>0?money(prices[k])+' / '+esc(priceMeta[k][1]):'بدون سعر'}</option>`).join('')}</select><span class="fam-hint">افتح العائلة واختار النوع من القائمة، وعدّل سعره وماركته ومورده تحت على طول — من غير ما تنزل في قائمة طويلة.</span></div></td></tr>`}
 function libRowHTML(k,initialFilter){const v=priceMeta[k],fam=libFamilyOf(k);
 const match=libraryMatches(k,'',initialFilter||'all','all');
 const visible=match&&(!fam||(initialFilter&&initialFilter!=='all')||(libExpandedFamilies.has(fam)&&libChosenType(fam)===k));
@@ -434,28 +436,34 @@ balcony:{en:'Balcony / Terrace',desc:'بلكونة أو تراس مفتوح: ق�
 entrance:{en:'Exterior Door',desc:'الباب الخارجي نفسه وشكله من بره: مصفح أو خشب وإضاءة مدخل.'},
 facade:{en:'Facade',desc:'واجهة الفيلا أو العمارة من الشارع: دهانات وحجر وإضاءة ليلية.'}};
 const designStyles={
-classic:{name:'كلاسيك هادي',desc:'ألوان دافئة هادية وبانوهات حوائط ونجف كلاسيك، شكل شيك ومريح يدوم.',
+economy:{name:'اقتصادي عملي',desc:'شقة مصرية عادية عملية: دهان فاتح بسيط وسيراميك عملي وأثاث بسيط مريح، من غير رخام ولا دهبي ولا تكلفة زيادة.',costFactor:1,paintKey:'topcoatEconomic',laborKey:'paintLaborEconomic',
+ palette:[{n:'أبيض مكسور',hex:'#F5F1E8',paint:'مثال: GLC / سكيب — أبيض مكسور اقتصادي'},{n:'بيج فاتح',hex:'#E4D5BE',paint:'مثال: سكيب — بيج فاتح'},{n:'أخضر فاتح للمسة',hex:'#B9C9A8',paint:'حائط واحد أو ستارة'}],
+ flooring:'سيراميك أرضيات 60×60 كليوباترا / الجوهرة فرز أول اقتصادي',lighting:'إضاءة LED عادية ونجفة بسيطة',furniture:'كنب قماش عملي وستائر جاهزة وسجادة بسيطة'},
+midrange:{name:'متوسط مصري',desc:'شقة مصرية متوسطة حلوة: ألوان دافية وسيراميك أو بورسلين متوسط وأثاث مريح وستائر شيك بسيطة، من غير فخامة غالية.',costFactor:1.35,paintKey:'topcoatSuper',laborKey:'paintLaborSuper',
+ palette:[{n:'كريمي دافئ',hex:'#F1E7D7',paint:'مثال: جوتن / سكيب — كريمي'},{n:'كافيه فاتح',hex:'#C8A88A',paint:'مثال: GLC — كافيه فاتح لحائط مميز'},{n:'زيتوني هادي',hex:'#8A927F',paint:'لمسات قماش وستائر'}],
+ flooring:'بورسلين متوسط أو سيراميك كبير كليوباترا / ليسيكو',lighting:'نجفة متوسطة + إضاءة مخفية بسيطة دافئة',furniture:'كنب مريح قماش كويس وستائر طبقتين وسجادة متوسطة'},
+classic:{costFactor:1.6,name:'كلاسيك هادي',desc:'ألوان دافئة هادية وبانوهات حوائط ونجف كلاسيك، شكل شيك ومريح يدوم.',
  palette:[{n:'عاجي دافئ',hex:'#EFE6D8',paint:'مثال: جوتن Jotun — لون عاجي/أوف وايت (تأكد من الكود عند الوكيل)'},{n:'بيج رملي',hex:'#D8C3A5',paint:'مثال: سكيب Scib — بيج دافئ'},{n:'ذهبي مطفي للمسات',hex:'#B08D57',paint:'إكسسوارات وإطارات ذهبي مطفي'}],
  flooring:'باركيه خشب فاتح أو بورسلين كليوباترا / الجوهرة بمظهر رخام هادي',lighting:'نجفة كلاسيك + إضاءة مخفية دافئة 3000K',furniture:'كنب كريمي وكراسي كلاسيك وستائر ثقيلة مع شيفون، طاولة رخام بأرجل ذهبية'},
-neoclassic:{name:'نيو كلاسيك',desc:'كلاسيك أخف وأنضف: بانوهات بسيطة وألوان فاتحة ولمسات ذهبية قليلة.',
+neoclassic:{costFactor:1.5,name:'نيو كلاسيك',desc:'كلاسيك أخف وأنضف: بانوهات بسيطة وألوان فاتحة ولمسات ذهبية قليلة.',
  palette:[{n:'أبيض مكسور',hex:'#F4F1EA',paint:'مثال: جوتن Jotun — أوف وايت'},{n:'رمادي فاتح دافئ',hex:'#CFC8BC',paint:'مثال: GLC — رمادي فاتح'},{n:'أخضر مريمي للمسة',hex:'#9CAF88',paint:'حائط واحد أو كرسي مميز'}],
  flooring:'بورسلين كبير 60×120 كليوباترا / ليسيكو أو باركيه فاتح',lighting:'إضاءة مخفية + أباليك بسيطة ونجفة خفيفة',furniture:'أثاث بخطوط ناعمة وأقمشة سادة وستائر خفيفة'},
-modern:{name:'مودرن شبابي',desc:'خطوط مستقيمة وألوان جريئة محسوبة وخامات عصرية سهلة التنظيف.',
+modern:{costFactor:1.4,name:'مودرن شبابي',desc:'خطوط مستقيمة وألوان جريئة محسوبة وخامات عصرية سهلة التنظيف.',
  palette:[{n:'أبيض نقي',hex:'#FAFAF8',paint:'مثال: سكيب Scib — أبيض'},{n:'رمادي غامق',hex:'#5A5E63',paint:'مثال: جوتن Jotun — رمادي'},{n:'أزرق بترولي للمسة',hex:'#1F4E5F',paint:'حائط مميز واحد أو وحدات مطبخ'}],
  flooring:'بورسلين رويال / آرت مظهر خرساني أو خشب رمادي',lighting:'سبوتات وإضاءة خطية LED بيضاء دافئة',furniture:'كنب مودرن قماش سهل التنظيف وطاولات معدن وستائر رول'},
-natural:{name:'بسيط طبيعي',desc:'ألوان ترابية وخامات طبيعية وإحساس بالهدوء والوسع.',
+natural:{costFactor:1.3,name:'بسيط طبيعي',desc:'ألوان ترابية وخامات طبيعية وإحساس بالهدوء والوسع.',
  palette:[{n:'أبيض دافئ',hex:'#F7F2E9',paint:'مثال: GLC — أبيض دافئ'},{n:'ترابي فاتح',hex:'#C9A87C',paint:'مثال: كابسي Kapci — ترابي'},{n:'زيتوني هادي',hex:'#7D8471',paint:'لمسات قماش ونباتات'}],
  flooring:'باركيه بلوط فاتح أو سيراميك الجوهرة مظهر خشب',lighting:'إضاءة طبيعية أكبر + وحدات خشب وخيزران',furniture:'أثاث خشب طبيعي وكتان ونباتات داخلية وستائر كتان خفيفة'},
-hotel:{name:'فندقي فخم',desc:'إحساس فنادق خمس نجوم: خشب جوز غامق ونحاس ورخام ومخمل وإضاءة دافئة درامية.',en:'Hotel Luxury',
+hotel:{costFactor:2.2,name:'فندقي فخم',desc:'إحساس فنادق خمس نجوم: خشب جوز غامق ونحاس ورخام ومخمل وإضاءة دافئة درامية.',en:'Hotel Luxury',
  palette:[{n:'جوز غامق',hex:'#4A3428',paint:'تجليد خشب جوز / قشرة طبيعية — مثال: كونتر بلاي بقشرة جوز'},{n:'بيج فندقي دافئ',hex:'#D9C7AE',paint:'مثال: جوتن Jotun — بيج دافئ (تأكد من الكود عند الوكيل)'},{n:'نحاسي / ذهبي',hex:'#B08D57',paint:'إكسسوارات وإطارات وإضاءة نحاس/ذهبي مطفي'}],
  flooring:'رخام أو بورسلين كليوباترا / الجوهرة مظهر رخام مع سجادة كبيرة، أو باركيه جوز غامق',lighting:'إضاءة طبقات دافئة 2700K: نجفة مميزة + أباليك + إضاءة مخفية خلف السرير/الكنبة',furniture:'مخمل (Velvet) بألوان عميقة، سرير بهيدبورد مبطن عالي، ستائر تعتيم ثقيلة مع شيفون، طاولات رخام ونحاس'},
-andalusian:{name:'إسلامي أندلسي',desc:'أقواس ومشربيات وزليج ونجف نحاس، ألوان رملية وفيروزية وإحساس بالعراقة والدفء.',en:'Islamic Andalusian',
+andalusian:{costFactor:1.8,name:'إسلامي أندلسي',desc:'أقواس ومشربيات وزليج ونجف نحاس، ألوان رملية وفيروزية وإحساس بالعراقة والدفء.',en:'Islamic Andalusian',
  palette:[{n:'رملي دافئ',hex:'#E3D3B8',paint:'مثال: سكيب Scib — رملي/بيج دافئ (تأكد من الكود عند الوكيل)'},{n:'فيروزي أندلسي',hex:'#2E7D7B',paint:'زليج/سيراميك كليوباترا / الجوهرة بدرجات فيروزية في أجزاء مميزة'},{n:'نحاس عتيق',hex:'#A67C44',paint:'نجف وفوانيس وإكسسوارات نحاس مشغول'}],
  flooring:'سيراميك/بورسلين مزخرف كليوباترا / ليسيكو أو رخام مع سجاد شرقي، وزليج في الحمام والمطبخ',lighting:'فوانيس ونجف نحاس مشغول بإضاءة دافئة + إضاءة مخفية تبرز الأقواس والمشربيات',furniture:'خشب محفور ومشربيات، كنب بأقمشة شرقية هادية، ستائر ثقيلة مطرزة خفيف، طاولات نحاس/صدف'},
-french:{name:'فرنسي كلاسيك',desc:'رقة باريسية: باستيل ناعم وبانوهات مزخرفة وباركيه شيفرون ونجفة كريستال أنيقة.',en:'French Classic',
+french:{costFactor:1.9,name:'فرنسي كلاسيك',desc:'رقة باريسية: باستيل ناعم وبانوهات مزخرفة وباركيه شيفرون ونجفة كريستال أنيقة.',en:'French Classic',
  palette:[{n:'عاجي وردي ناعم',hex:'#F3E6DC',paint:'مثال: جوتن Jotun — أوف وايت مائل للوردي (تأكد من الكود عند الوكيل)'},{n:'أزرق باستيل',hex:'#B9CBD6',paint:'مثال: GLC — أزرق باستيل لحائط مميز أو أثاث'},{n:'ذهبي شامبين',hex:'#C6A15B',paint:'إطارات ومرايات وإكسسوارات ذهبي شامبين'}],
  flooring:'باركيه شيفرون (Herringbone) خشب فاتح أو بورسلين رويال / آرت مظهر باركيه',lighting:'نجفة كريستال أنيقة + أباليك كلاسيك وإضاءة دافئة ناعمة',furniture:'كراسي منحنية فرنسية، كنب كتان فاتح، مراية كبيرة بإطار مزخرف، ستائر شيفون طويلة مع ثقيلة باستيل'},
-industrial:{name:'صناعي مودرن',desc:'خرسانة ومعدن أسود وطوب مكشوف وجلد وإضاءة إديسون، شكل شبابي جريء ومختلف.',en:'Industrial',
+industrial:{costFactor:1.45,name:'صناعي مودرن',desc:'خرسانة ومعدن أسود وطوب مكشوف وجلد وإضاءة إديسون، شكل شبابي جريء ومختلف.',en:'Industrial',
  palette:[{n:'رمادي خرساني',hex:'#8A8D90',paint:'مثال: سكيب Scib / GLC — رمادي خرساني، أو دهان تأثير خرسانة (تأكد من الكود عند الوكيل)'},{n:'أسود مطفي',hex:'#232527',paint:'معدن وإطارات وإكسسوارات أسود مطفي'},{n:'طوبي / جلد بني',hex:'#9A5B43',paint:'حائط طوب مكشوف واحد + جلد بني في الأثاث'}],
  flooring:'بورسلين كليوباترا / الجوهرة مظهر خرسانة أو خشب معاد تدويره، وسجادة بسيطة',lighting:'وحدات إديسون مكشوفة + سبوتات سوداء وإضاءة خطية، درجات دافئة',furniture:'جلد بني/أسود، طاولات خشب ومعدن أسود، رفوف معدن مفتوحة، ستائر رول رمادية'}
 };
@@ -519,12 +527,12 @@ function designSpaceCardsHTML(selected){
 }
 function selectDesignSpace(k){readDesignInputs();if(designSpaceInfo[k])designState.space=k;designPage();const el=$('designLiveExample');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}
 
-let designState={space:'reception',style:'classic',L:5,W:4,H:3,openings:4,doorSide:'small',windowSide:'big',windowDir:''};
+let designState={space:'reception',style:'economy',L:5,W:4,H:3,openings:4,doorSide:'small',windowSide:'big',windowDir:''};
 let designPhotoURL='';let designPhotos=[];
 
 function sideName(v){return v==='big'?'الجنب الكبير':v==='small'?'الجنب الصغير':'مفيش شباك'}
 function designLayoutPlan(st){
- const sty=designStyles[st.style]||designStyles.classic;
+ const sty=designStyles[st.style]||designStyles.economy;
  const big=Math.max(parseNum(st.L)||0,parseNum(st.W)||0),small=Math.min(parseNum(st.L)||0,parseNum(st.W)||0);
  const win=st.windowSide||'big',door=st.doorSide||'small';
  const winTxt=win==='none'?'مفيش شباك':('الشباك على '+sideName(win)+(st.windowDir?' (اتجاهه '+st.windowDir+')':''));
@@ -580,7 +588,7 @@ function designPlanSVG(st){
  const L=Math.max(parseNum(st.L)||5,1),W=Math.max(parseNum(st.W)||4,1);
  const vw=400,vh=Math.max(220,Math.min(360,400*W/L)),pad=44;
  const iw=vw-pad*2,ih=vh-pad*2,sx=iw/L,sy=ih/W;
- const sty=designStyles[st.style]||designStyles.classic;
+ const sty=designStyles[st.style]||designStyles.economy;
  const R=(x,y,w,h,fill,label)=>`<rect x="${pad+x*sx}" y="${pad+y*sy}" width="${Math.max(w*sx,8)}" height="${Math.max(h*sy,8)}" rx="4" fill="${fill}" stroke="#c8a45b" stroke-width="1.2"/><text x="${pad+(x+w/2)*sx}" y="${pad+(y+h/2)*sy+4}" fill="#141414" font-size="${w*sx<52?9:11}" font-weight="700" text-anchor="middle">${label}</text>`;
  let furn='';
  if(['master','guest','kids'].includes(st.space)){
@@ -634,7 +642,7 @@ function designEstimate(L,W,H,openings){
   puttyKg:wall*2*0.8*waste,primerL:wall*1*0.08*waste,topcoatL:wall*2*0.1*waste};
 }
 function designRequestTextFor(st,est){
- const sp=designSpaces[st.space]||st.space,info=designSpaceInfo[st.space],sty=designStyles[st.style]||designStyles.classic;
+ const sp=designSpaces[st.space]||st.space,info=designSpaceInfo[st.space],sty=designStyles[st.style]||designStyles.economy;
  return 'عايز تصور تصميم طبيعي وواقعي لـ'+sp+(info?' ('+info.en+') — '+info.desc:'')+' بستايل '+sty.name+'.\n'+
  'المقاسات: الطول '+st.L+' م × العرض '+st.W+' م × الارتفاع '+st.H+' م، والفتحات المخصومة '+st.openings+' م².\n'+
  'الألوان المقترحة: '+sty.palette.map(c=>c.n).join('، ')+'.\n'+
@@ -676,7 +684,7 @@ function addDesignToBOQ(){
  const missingLabor=lines.filter(([k])=>/Labor/.test(k)&&!(prices[k]>0)).map(([k])=>priceMeta[k][0]);
  if(missingLabor.length&&!confirm('⚠ الإجمالي ده من غير مصنعية\nالمصنعية المفقودة: '+missingLabor.join('، ')+' — الإجمالي ناقص ومش نهائي.\nإضافة البند رغم ذلك؟'))return;
  if(missing.length&&!confirm('تنبيه: أسعار مفقودة محسوبة بصفر ('+missing.join('، ')+'). إضافة البند رغم ذلك؟'))return;
- const sty=designStyles[st.style]||designStyles.classic;
+ const sty=designStyles[st.style]||designStyles.economy;
  const name='دهانات وتشطيب '+designSpaces[st.space]+' — ستايل '+sty.name+' ('+sty.palette[0].n+')';
  const item=makeManualItem(name,Math.round(est.wall*100)/100,'م²',total/est.wall);
  if(!item){alert('تعذر إنشاء البند. راجع المقاسات والأسعار.');return}
@@ -714,7 +722,7 @@ function designImageSrc(space,style){
 function applyDesignLiveImage(){
  try{
   const img=$('designLiveImg');if(!img)return false;
-  const style=designStyles[designState.style]?designState.style:'classic';
+  const style=designStyles[designState.style]?designState.style:'economy';
   img.dataset.space=designState.space;img.dataset.style=style;
   img.alt='صورة توضيحية حية — '+designSpaces[designState.space]+' بستايل '+designStyles[style].name;
   const cap=$('designLiveCaption');
@@ -734,7 +742,7 @@ function applyDesignLiveImage(){
 }
 function ensureDesignImages(){
  if(applyDesignLiveImage())return;
- const style=designStyles[designState.style]?designState.style:'classic';
+ const style=designStyles[designState.style]?designState.style:'economy';
  if(designImagesLoading[style])return;
  try{
   if(typeof document==='undefined'||!document.createElement||!document.head||!document.head.appendChild)return;
@@ -748,11 +756,11 @@ function ensureDesignImages(){
 function designPage(){
  if(designState.space==='bedroom')designState.space='master';
  if(!designSpaceInfo[designState.space])designState.space='reception';
- const st=designState,sty=designStyles[st.style]||designStyles.classic;
+ const st=designState,sty=designStyles[st.style]||designStyles.economy;
  const est=designEstimate(st.L,st.W,st.H,st.openings);
  const reqText=designRequestTextFor(st,est);
- const costLines=est?[['putty','معجون',est.puttyKg,'كجم'],['paintPrimer','بطانة / سيلر',est.primerL,'لتر'],['topcoatEconomic','دهان نهائي اقتصادي',est.topcoatL,'لتر'],['paintLaborEconomic','مصنعية دهان اقتصادي',est.wall,'م²']]:[];
- const designTotal=costLines.reduce((s,[k,,q])=>s+q*(prices[k]||0),0);
+ const cf=sty.costFactor||1;const costLines=est?[['putty','معجون',est.puttyKg,'كجم'],['paintPrimer','بطانة / سيلر',est.primerL,'لتر'],[sty.paintKey||'topcoatEconomic','دهان نهائي — '+sty.name,est.topcoatL,'لتر'],[sty.laborKey||'paintLaborEconomic','مصنعية دهان — '+sty.name,est.wall,'م²']]:[];
+ const designTotal=costLines.reduce((s,[k,,q])=>s+q*(prices[k]||0),0)*cf;
  const needs=designNeeds[st.space]||[],selNeeds=designSelectedNeeds(st);
  $('content').innerHTML=`<div class="page-head"><div><h2>التصميم والستايلات</h2><div class="sub">اختار المكان، شوف صورته الحية على طول، وبعدها الستايل واحتياجات المكان.</div></div><button class="btn" onclick="go('library')">مكتبة الأسعار والموديلات</button></div>
  <section class="panel"><h3>١) اختار المكان</h3>
@@ -761,7 +769,7 @@ function designPage(){
  <div class="notice">المكان المختار دلوقتي: <b>${esc(designSpaces[st.space])}</b> <span dir="ltr">(${esc(designSpaceInfo[st.space].en)})</span> — ${esc(designSpaceInfo[st.space].desc)}</div>
  <h3>٢) الستايل — الصورة نفسها هتتغير معاك</h3>
  <input type="hidden" id="designStyle" value="${st.style}">
- <div class="style-chips" role="radiogroup" aria-label="اختيار الستايل">${Object.entries(designStyles).map(([k,v])=>`<button type="button" class="style-chip${k===st.style?' selected':''}" role="radio" aria-checked="${k===st.style}" data-style="${k}" onclick="selectDesignStyle('${k}')">${esc(v.name)}</button>`).join('')}</div>
+ <div class="sub" id="designOfflineStatus">جاري تجهيز صور الستايلات على الجهاز…</div><div class="style-chips" role="radiogroup" aria-label="اختيار الستايل">${Object.entries(designStyles).map(([k,v])=>`<button type="button" class="style-chip${k===st.style?' selected':''}" role="radio" aria-checked="${k===st.style}" data-style="${k}" onclick="selectDesignStyle('${k}')">${esc(v.name)}</button>`).join('')}</div>
  <div class="live-example" id="designLiveExample"><span id="designLivePlaceholder">جاري تحميل الصورة التوضيحية الحية…</span><img id="designLiveImg" data-space="${st.space}" data-style="${st.style}" style="display:none" alt="صورة توضيحية حية — ${esc(designSpaces[st.space])} بستايل ${esc(sty.name)}" loading="lazy"></div>
  <div class="sub" id="designLiveCaption">دي صورة حية توضيحية لشكل ${esc(designSpaces[st.space])} بستايل ${esc(sty.name)} — غيّر الستايل فوق والصورة نفسها هتتغير قدامك بألوانها وشكلها.</div>
  <div class="style-card"><b>${esc(sty.name)}</b><div class="sub">${esc(sty.desc)}</div>
@@ -811,7 +819,7 @@ function designPage(){
  const ds=$('designDoorSide');if(ds)ds.value=st.doorSide||'small';
  const ws=$('designWindowSide');if(ws)ws.value=st.windowSide||'big';
  const wd=$('designWindowDir');if(wd)wd.value=st.windowDir||'';
- ensureDesignImages();
+ ensureDesignImages();preloadAllDesignImages();
 }
 function librarySummary(){const ks=Object.keys(priceMeta);return{total:ks.length,priced:ks.filter(k=>prices[k]>0).length,unpriced:ks.filter(k=>!(prices[k]>0)).length,brands:ks.filter(k=>String(prices['_brand_'+k]||'').trim()).length}}
 let libInitialFilter='all';
@@ -820,9 +828,9 @@ function setLibraryFilter(f){const el=$('libFilter');if(el)el.value=f;filterLibr
 function libraryPage(){
 let rows=Object.entries(priceMeta);
 $('content').innerHTML=`<div class="page-head"><div><h2>مكتبة الأسعار والموديلات</h2><div class="sub">مكتبة موحدة واحدة لكل الأقسام: كل خامة بسعرها وموديلها وماركتها وموردها ومصدر سعرها. السعر بالجنيه لكل وحدة بيع موضحة.</div></div><button class="btn primary" onclick="saveLibrary()">حفظ المكتبة</button></div>
-<div class="notice">الأسعار لا تُعبأ تلقائيًا. يمكنك تعبئة البنود الفارغة فقط بأسعار استرشادية من السوق المصري (ديسمبر 2026) بزر «تعبئة أسعار استرشادية» — أما «الماركة / المصنع» فتختارها أنت من قائمة الأنواع المعروفة لكل خامة (أو «أخرى» وتكتب بنفسك). لن يتغير أي سعر أو ماركة أدخلتهما بنفسك، ويجب التحقق من الأسعار الاسترشادية من موردك قبل التسعير. <b>حجم عبوة الشراء</b> اختياري: إذا كان سعر الدهان للتر والعبوة 10 لتر اكتب 10، فيقرّب التطبيق الشراء لأعلى ويظهر الفائض. اتركه صفرًا إذا اشتريت بالوحدة نفسها.</div>
+<div class="notice">أسعار السوق الاسترشادية موجودة عندك تلقائيًا — آخر تحديث: يناير 2027. بتتعبى لوحدها للبنود الفارغة وبتتحدث مع كل إصدار، ومش بتلمس أي سعر دخلته بنفسك — أما «الماركة / المصنع» فتختارها أنت من قائمة الأنواع المعروفة لكل خامة (أو «أخرى» وتكتب بنفسك). لن يتغير أي سعر أو ماركة أدخلتهما بنفسك، ويجب التحقق من الأسعار الاسترشادية من موردك قبل التسعير. <b>حجم عبوة الشراء</b> اختياري: إذا كان سعر الدهان للتر والعبوة 10 لتر اكتب 10، فيقرّب التطبيق الشراء لأعلى ويظهر الفائض. اتركه صفرًا إذا اشتريت بالوحدة نفسها.</div>
 <div class="stats lib-summary" id="libSummary">${(()=>{const sm=librarySummary();return `<button type="button" class="stat clickable" data-filter="all" aria-pressed="false" onclick="setLibraryFilter('all')" aria-label="إجمالي البنود ${sm.total} — اضغط لعرض الكل"><small>إجمالي البنود</small><strong>${sm.total}</strong><span class="tap-hint">اضغط لعرض الكل ‹</span></button><button type="button" class="stat clickable" data-filter="priced" aria-pressed="false" onclick="setLibraryFilter('priced')" aria-label="لها سعر ${sm.priced} — اضغط لعرضها فقط"><small>لها سعر</small><strong>${sm.priced}</strong><span class="tap-hint">اضغط لعرضها فقط ‹</span></button><button type="button" class="stat clickable" data-filter="unpriced" aria-pressed="false" onclick="setLibraryFilter('unpriced')" aria-label="بدون سعر ${sm.unpriced} — اضغط لعرضها فقط"><small>بدون سعر</small><strong>${sm.unpriced}</strong><span class="tap-hint">اضغط لعرضها فقط ‹</span></button><button type="button" class="stat clickable" data-filter="branded" aria-pressed="false" onclick="setLibraryFilter('branded')" aria-label="ماركة مختارة ${sm.brands} — اضغط لعرضها فقط"><small>ماركة مختارة</small><strong>${sm.brands}</strong><span class="tap-hint">اضغط لعرضها فقط ‹</span></button>`})()}</div>
-<section class="panel"><div class="lib-tools"><input id="libSearch" type="search" aria-label="بحث في مكتبة الخامات" placeholder="ابحث بالاسم أو الماركة/المصنع أو الوحدة أو المورد…" oninput="filterLibrary()"><select id="libGroup" aria-label="تصفية حسب القسم" onchange="filterLibrary()"><option value="all">كل الأقسام</option>${Object.entries(libGroupNames).map(([g,n])=>`<option value="${g}">${n}</option>`).join('')}</select><select id="libFilter" aria-label="تصفية حسب حالة السعر" onchange="filterLibrary()">${[['all','كل الأسعار'],['priced','لها سعر'],['unpriced','بدون سعر'],['branded','ماركة مختارة'],['stale','سعر قديم +180 يوم']].map(([v,l])=>`<option value="${v}"${libInitialFilter===v?' selected':''}>${l}</option>`).join('')}</select></div><div class="sub" id="libCount">${libInitialFilter==='priced'?'الخامات المسجلة اللي لها سعر بس — ':libInitialFilter==='unpriced'?'الخامات اللي بدون سعر بس — ':libInitialFilter==='branded'?'الخامات اللي اخترت ماركتها بس — ':''}المعروض: ${rows.filter(([k])=>libraryMatches(k,'',libInitialFilter,'all')).length} من ${rows.length} بندًا</div><div class="sub">الأنواع متجمعة في <b>عائلات مقفولة</b> عشان القائمة تبقى قصيرة: افتح عائلة زي «الطوب والبلوك» واختار النوع من القائمة اللي جواها وعدّل سعره وماركته ومورده. البحث بيلاقي النوع نفسه وبيفتح عائلته. بنود بدون سعر حتى الآن: <b>${rows.filter(([k])=>!(prices[k]>0)).length}</b> من ${rows.length}</div><div class="actions"><button class="btn" onclick="seedIndicativePrices()">تعبئة أسعار استرشادية (للبنود الفارغة فقط)</button></div><div class="table-wrap"><table class="rtable"><thead><tr><th>الخامة / الخدمة</th><th>الماركة / المصنع</th><th>وحدة البيع</th><th>السعر (ج.م)</th><th>حجم عبوة الشراء</th><th>المورد</th><th>الجودة / المواصفة</th><th>مصدر السعر</th><th>تاريخ التحديث</th></tr></thead><tbody>${libraryRowsHTML(libInitialFilter)}</tbody></table></div><div class="actions"><button class="btn primary" onclick="saveLibrary()">حفظ جميع الأسعار</button><button class="btn ghost" onclick="exportLibrary()">تصدير المكتبة CSV</button></div></section>`;
+<div class="banner">💰 <b>أسعار السوق الاسترشادية — آخر تحديث: يناير 2027</b> (مصادر سوق مصرية موثقة، للاسترشاد وتتحقق من موردك قبل عرض السعر)</div><section class="panel"><div class="lib-tools"><input id="libSearch" type="search" aria-label="بحث في مكتبة الخامات" placeholder="ابحث بالاسم أو الماركة/المصنع أو الوحدة أو المورد…" oninput="filterLibrary()"><select id="libGroup" aria-label="تصفية حسب القسم" onchange="filterLibrary()"><option value="all">كل الأقسام</option>${Object.entries(libGroupNames).map(([g,n])=>`<option value="${g}">${n}</option>`).join('')}</select><select id="libFilter" aria-label="تصفية حسب حالة السعر" onchange="filterLibrary()">${[['all','كل الأسعار'],['priced','لها سعر'],['unpriced','بدون سعر'],['branded','ماركة مختارة'],['stale','سعر قديم +180 يوم']].map(([v,l])=>`<option value="${v}"${libInitialFilter===v?' selected':''}>${l}</option>`).join('')}</select></div><div class="sub" id="libCount">${libInitialFilter==='priced'?'الخامات المسجلة اللي لها سعر بس — ':libInitialFilter==='unpriced'?'الخامات اللي بدون سعر بس — ':libInitialFilter==='branded'?'الخامات اللي اخترت ماركتها بس — ':''}المعروض: ${rows.filter(([k])=>libraryMatches(k,'',libInitialFilter,'all')).length} من ${rows.length} بندًا</div><div class="sub">الأنواع متجمعة في <b>عائلات مقفولة</b> عشان القائمة تبقى قصيرة: افتح عائلة زي «الطوب والبلوك» واختار النوع من القائمة اللي جواها وعدّل سعره وماركته ومورده. البحث بيلاقي النوع نفسه وبيفتح عائلته. بنود بدون سعر حتى الآن: <b>${rows.filter(([k])=>!(prices[k]>0)).length}</b> من ${rows.length}</div><div class="actions"><button class="btn" onclick="seedIndicativePrices()">تعبئة أسعار استرشادية (للبنود الفارغة فقط)</button></div><div class="table-wrap"><table class="rtable"><thead><tr><th>الخامة / الخدمة</th><th>الماركة / المصنع</th><th>وحدة البيع</th><th>السعر (ج.م)</th><th>حجم عبوة الشراء</th><th>المورد</th><th>الجودة / المواصفة</th><th>مصدر السعر</th><th>تاريخ التحديث</th></tr></thead><tbody>${libraryRowsHTML(libInitialFilter)}</tbody></table></div><div class="actions"><button class="btn primary" onclick="saveLibrary()">حفظ جميع الأسعار</button><button class="btn ghost" onclick="exportLibrary()">تصدير المكتبة CSV</button></div></section>`;
 filterLibrary();libInitialFilter='all';
 }
 function saveLibrary(){
@@ -840,15 +848,15 @@ prices=next;currentResult=null;resultStale=false;
 if(persist())alert('تم حفظ مكتبة الأسعار. أعد حساب أي بند قبل إضافته حتى يستخدم الأسعار الجديدة.');else prices=oldPrices;
 }
 
-// Indicative Dec-2026 Egyptian market prices (researched, see section data reports).
+// Indicative Jan-2027 Egyptian market prices (researched, see section data reports).
 // Seeding fills ONLY empty prices; never overwrites user-entered values.
-const indicativePrices={brickRed24:3.3,brickRedDouble:5.2,brickCementSolid:3.8,blockHollow10:22,blockHollow15:25,blockHollow20:28,blockAAC20:90,cement:205,sand:440,masonryLaborBrick:30,masonryLaborSolid:50,plasterCement:205,plasterSand:440,plasterLaborOrdinary:50,plasterLaborBoaj:65,plasterLaborFacade:80,
-coldPipe:35,hotPipe:55,drainPipe:100,drainPipe110:321,plumbFitting:25,valve:165,sanitary:3000,plumbLabor:250,
+const indicativePrices={brickRed24:3.3,brickRedDouble:5.2,brickCementSolid:3.8,blockHollow15:20,blockHollow20:24,blockAAC20:90,cement:200,sand:500,masonryLaborBrick:30,masonryLaborSolid:50,plasterCement:200,plasterSand:640,plasterLaborOrdinary:45,plasterLaborBoaj:70,plasterLaborFacade:80,
+coldPipe:55,hotPipe:90,drainPipe:120,drainPipe110:300,plumbFitting:25,valve:165,sanitary:3000,plumbLabor:250,
 conduit:15,wireLight:15.1,wireSocket:24.5,wireHeavy:38,box:15,socket:150,switch:150,panel:4000,electricLabor:120,
-membraneCementitious:46,membraneBitumen:46,insulationLaborBitumen:50,insulationLaborCementitious:80,insulationLaborUltra:110,tileCeramic60:250,tilePorcelain:575,tileWall:199,tileSmall:152,adhesive:7,floorLaborCeramic:100,floorLaborPorcelain:150,
-putty:13,paintPrimer:55,topcoatEconomic:60,topcoatSuper:160,paintLaborEconomic:65,paintLaborSuper:90,paintLaborRefresh:25,woodBoard:1560,hinge:25,carpLabor:400,
+membraneCementitious:46,membraneBitumen:46,insulationLaborBitumen:50,insulationLaborCementitious:80,insulationLaborUltra:110,tileCeramic60:308,tilePorcelain:642,tileWall:199,tileSmall:152,adhesive:7,floorLaborCeramic:100,floorLaborPorcelain:150,
+putty:13,paintPrimer:55,topcoatEconomic:58,topcoatSuper:75,paintLaborEconomic:65,paintLaborSuper:90,paintLaborRefresh:25,woodBoard:1560,hinge:25,carpLabor:400,
 kitchenBoard:525,kitchenFrontHPL:770,kitchenBackBoard:125,kitchenShelfBoard:525,kitchenHinge:65,kitchenRunner:170,kitchenWorktopGranite:1600,
-alumProfile:400,glassSingle:450,glassDouble:1000,decorWPC:370,decorMarbleAlt:235,decorLabor:125};
+alumProfile:400,glassSingle:450,glassDouble:1000,decorWPC:370,decorMarbleAlt:235,decorLabor:125,ironSteel:42};
 
 // Indicative Egyptian brand/factory examples (Dec 2026). Seeding fills ONLY empty brand fields;
 // these are examples to edit to the user's actual supplier, never a specification imposed on him.
@@ -910,9 +918,9 @@ function seedIndicativePrices(){
 const empty=Object.keys(indicativePrices).filter(k=>!(prices[k]>0));
 const skipped=Object.keys(priceMeta).filter(k=>prices[k]>0).length;
 if(!empty.length){alert('كل البنود ذات السعر الاسترشادي ممتلئة بالفعل. لن يتم تغيير أي سعر، واختر الماركة/النوع بنفسك من قائمة كل خامة.');return}
-if(!confirm('سيتم تعبئة '+empty.length+' بندًا فارغًا بأسعار استرشادية (ديسمبر 2026).\nلن يتم تغيير أي سعر أو ماركة أدخلتهما بنفسك، والماركة/النوع تختاره أنت من قائمة كل خامة.\nالأسعار للاسترشاد فقط: تحقق منها من موردك قبل اعتماد أي عرض سعر.\n\nمتابعة؟'))return;
-const oldPrices=prices;const next={...prices};const INDICATIVE_SOURCE_DATE='2026-12-01';
-empty.forEach(k=>{next[k]=indicativePrices[k];next['_src_'+k]='سعر استرشادي سوق مصري ديسمبر 2026';next['_d_'+k]=INDICATIVE_SOURCE_DATE;if(!next['_q_'+k])next['_q_'+k]='استرشادي — تحقق من المورد'});
+if(!confirm('سيتم تعبئة '+empty.length+' بندًا فارغًا بأسعار استرشادية (يناير 2027).\nلن يتم تغيير أي سعر أو ماركة أدخلتهما بنفسك، والماركة/النوع تختاره أنت من قائمة كل خامة.\nالأسعار للاسترشاد فقط: تحقق منها من موردك قبل اعتماد أي عرض سعر.\n\nمتابعة؟'))return;
+const oldPrices=prices;const next={...prices};const INDICATIVE_SOURCE_DATE='2027-01-02';
+empty.forEach(k=>{next[k]=indicativePrices[k];next['_src_'+k]='سعر استرشادي سوق مصري يناير 2027';next['_d_'+k]=INDICATIVE_SOURCE_DATE;if(!next['_q_'+k])next['_q_'+k]='استرشادي — تحقق من المورد'});
 prices=next;currentResult=null;resultStale=false;
 if(persist()){render();alert('تمت تعبئة '+empty.length+' بندًا بأسعار استرشادية. ما أدخلته بنفسك لم يتغير. الآن اختر الماركة/النوع لكل خامة من قائمتها، وراجع الأسعار حسب موردك قبل التسعير.')}
 else prices=oldPrices;
@@ -1229,7 +1237,7 @@ if(currentResult.missingPrices.length&&!confirm('تنبيه: توجد أسعار
 const fingerprint=[currentResult.page,currentResult.name,currentResult.quantity.toFixed(6),currentResult.total.toFixed(2),JSON.stringify(currentResult.qty)].join('|');
 if(boq.some(x=>x.fingerprint===fingerprint||(normAr(x.name)===normAr(currentResult.name)&&Math.abs((parseNum(x.quantity)||0)-currentResult.quantity)<1e-9&&Math.abs((parseNum(x.total)||0)-currentResult.total)<0.01))&&!confirm('يوجد بند مطابق بالفعل في المقايسة. هل تريد إضافته مرة أخرى؟'))return;
 boq.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),fingerprint,sourcePage:currentResult.page,name:currentResult.name,quantity:currentResult.quantity,unit:currentResult.unit,rate:currentResult.rate,total:currentResult.total,details:currentResult.qty,lines:currentResult.lines,breakdown:{materials:currentResult.materialsTotal,labor:currentResult.laborTotal,direct:currentResult.directTotal,overhead:currentResult.overheadValue,contingency:currentResult.contingencyValue,profit:currentResult.profitValue,tax:currentResult.taxValue},pricingSnapshot:currentResult.pricingSnapshot,missingPrices:currentResult.missingPrices,missingLabor:currentResult.missingLabor||[],stalePrices:currentResult.stalePrices,createdAt:new Date().toISOString()});
-if(persist()){alert('تمت إضافة البند إلى المقايسة الموحدة.');currentResult=null;resultStale=false;go('boq')}else boq.pop()
+if(persist()){currentResult=null;resultStale=false;go('boq');showSavedToast('اتضاف البند للمقايسة ✅')}else boq.pop()
 }
 function boqIssues(){
 const issues=[];const seen=new Map();
@@ -1347,7 +1355,7 @@ function initProjects(){
  projects=sanitizeProjects(projects);
  if(!projects.length){
   // Migrate existing single-project data (incl. old test item) into a saved project.
-  const entry={id:newProjectId(),name:cleanText(project.name||'')||'المشروع الحالي',client:cleanText(project.client||''),created:new Date().toISOString(),updated:new Date().toISOString(),project:cloneJSON(project)||{},boq:cloneJSON(boq)||[],pricing:cloneJSON(pricing)||{overhead:0,contingency:0,profit:0,tax:0}};
+  const entry={id:newProjectId(),name:cleanText(project.name||'')||DRAFT_PROJECT_NAME,draft:!cleanText(project.name||''),client:cleanText(project.client||''),created:new Date().toISOString(),updated:new Date().toISOString(),project:cloneJSON(project)||{},boq:cloneJSON(boq)||[],pricing:cloneJSON(pricing)||{overhead:0,contingency:0,profit:0,tax:0}};
   projects=[entry];currentProjectId=entry.id;
  }else if(!currentProjectEntry()){
   const entry=projects[0];currentProjectId=entry.id;
@@ -1440,12 +1448,7 @@ function saveCurrentProject(name,client){
  syncCurrentProjectEntry();
  const entry=currentProjectEntry();if(!entry)return false;
  if(isDraftProject(entry)||name!==undefined){
-  if(name===undefined){
-   if(typeof prompt==='undefined')return false;
-   name=prompt('هتسمي المشروع إيه؟');if(name===null)return false;
-   if(!cleanText(name)){alert('اكتب اسمًا للمشروع عشان يتحفظ باسمه. المسودة لسه محفوظة بدون اسم ومش هتضيع.');return false}
-   client=prompt('اسم العميل (اختياري):','');if(client===null)client='';
-  }
+  if(name===undefined)return showSaveProjectForm(entry);
   name=cleanText(name||'');if(!name){alert('اكتب اسمًا للمشروع عشان يتحفظ باسمه.');return false}
   const before={projects:cloneJSON(projects),project:cloneJSON(project)};
   entry.name=name;entry.draft=false;entry.client=cleanText(client??entry.client??'');entry.updated=new Date().toISOString();
@@ -1506,7 +1509,7 @@ function sanitizeState(){
   else if(k.startsWith('_')){prices[k]=typeof prices[k]==='string'?cleanText(prices[k]):''}
   else{const n=parseNum(prices[k]);prices[k]=Number.isFinite(n)&&n>0?Math.min(MAXNUM,n):0}
  });
- Object.keys(priceMeta).forEach(k=>{const src=String(prices['_src_'+k]||'');if(src.includes('استرشادي')){if(!src.includes('ديسمبر 2026'))prices['_src_'+k]=src+' — ديسمبر 2026';prices['_d_'+k]='2026-12-01'}});
+ Object.keys(priceMeta).forEach(k=>{const src=String(prices['_src_'+k]||'');if(src.includes('استرشادي')){if(!src.includes('يناير 2027'))prices['_src_'+k]=src+' — يناير 2027';prices['_d_'+k]='2027-01-02'}});
  migrateLegacyTypePrices();
 }
 function persist(){const beforeProjects=cloneJSON(projects),beforeCurrentId=currentProjectId;try{syncCurrentProjectEntry();localStorage.setItem('kr10_project',JSON.stringify(project));localStorage.setItem('kr10_prices',JSON.stringify(prices));localStorage.setItem('kr10_boq',JSON.stringify(boq));localStorage.setItem('kr11_pricing',JSON.stringify(pricing));localStorage.setItem('kr16_projects',JSON.stringify(projects));localStorage.setItem('kr16_current_id',JSON.stringify(currentProjectId));meta.lastModifiedAt=new Date().toISOString();localStorage.setItem('kr15_meta',JSON.stringify(meta));return true}catch(e){projects=beforeProjects;currentProjectId=beforeCurrentId;alert('تعذر الحفظ على الجهاز (قد تكون مساحة التخزين ممتلئة أو المتصفح يمنع الحفظ). لم تُحفظ هذه الخطوة؛ صدّر نسخة احتياطية فورًا من صفحة بيانات المشروع.');return false}}
@@ -1597,7 +1600,7 @@ function cancelImport(){pendingImport=null;const el=document.getElementById('imp
 function confirmImport(){if(!pendingImport)return;const data=pendingImport.data;const before={project,prices,boq,pricing,projects:cloneJSON(projects),currentProjectId};project=data.project||{};prices=data.prices||{};boq=data.boq||[];pricing=data.pricing||{};sanitizeState();
  const importedProjects=Array.isArray(data.projects)?sanitizeProjects(data.projects):[];
  if(importedProjects.length){projects=importedProjects;currentProjectId=importedProjects.some(e=>e.id===data.currentProjectId)?data.currentProjectId:importedProjects[0].id}
- else{const now=new Date().toISOString();const entry={id:newProjectId(),name:cleanText(project.name||'')||'المشروع الحالي',client:cleanText(project.client||''),created:now,updated:now,project:cloneJSON(project)||{},boq:cloneJSON(boq)||[],pricing:cloneJSON(pricing)||{}};projects=[entry];currentProjectId=entry.id}
+ else{const now=new Date().toISOString();const entry={id:newProjectId(),name:cleanText(project.name||'')||DRAFT_PROJECT_NAME,draft:!cleanText(project.name||''),client:cleanText(project.client||''),created:now,updated:now,project:cloneJSON(project)||{},boq:cloneJSON(boq)||[],pricing:cloneJSON(pricing)||{}};projects=[entry];currentProjectId=entry.id}
  pendingImport=null;lastDeleted=null;editingBOQId=null;currentResult=null;const el=document.getElementById('importPreview');if(el)el.remove();meta.lastImportAt=new Date().toISOString();saveMeta();if(persist()){alert('تم استيراد النسخة الاحتياطية بنجاح.');go('home')}else{project=before.project;prices=before.prices;boq=before.boq;pricing=before.pricing;projects=before.projects;currentProjectId=before.currentProjectId;go('home')}}
 function importBackup(input){const file=input.files&&input.files[0];if(!file)return;if(file.size>5*1024*1024){alert('ملف النسخة الاحتياطية أكبر من 5 ميجابايت، وهذا غير معتاد لنسخة KREVORA. اختر الملف الصحيح.');input.value='';return}const reader=new FileReader();reader.onload=()=>{try{parseImportText(reader.result);showImportPreview()}catch(e){pendingImport=null;alert('تعذر الاستيراد: '+e.message)}finally{input.value=''}};reader.onerror=()=>{alert('تعذر قراءة الملف من الجهاز. جرّب اختيار الملف مرة أخرى.');input.value=''};reader.readAsText(file)}
 function newProject(name,client){
@@ -1609,8 +1612,105 @@ function newProject(name,client){
 }
 function clearBOQ(){if(!boq.length)return;if(!confirm('حذف كل بنود المقايسة الحالية؟ يمكنك التراجع بعد الحذف.'))return;const old=boq;lastDeleted={items:boq.slice(),index:0};boq=[];if(persist())boqPage();else{boq=old;lastDeleted=null;boqPage()}}
 
+// Auto-seed/update indicative market prices: fill empty, refresh old indicative, never user entries.
+function autoSeedIndicativePrices(){
+ let changed=0;const next={...prices};
+ Object.keys(indicativePrices).forEach(k=>{
+  const src=String(prices['_src_'+k]||'');const isIndicative=src.includes('استرشادي');
+  if(!(prices[k]>0)||isIndicative){
+   if(next[k]!==indicativePrices[k])changed++;
+   next[k]=indicativePrices[k];next['_src_'+k]='سعر استرشادي سوق مصري يناير 2027';next['_d_'+k]='2027-01-02';
+   if(!next['_q_'+k]||isIndicative)next['_q_'+k]='استرشادي — تحقق من المورد';
+  }});
+ if(changed){const old=prices;prices=next;if(!persist())prices=old}
+ return changed;
+}
+// Clear save form (not prompt-only): name + client, confirm where saved.
+function showSaveProjectForm(entry){
+ if(typeof document==='undefined')return false;
+ document.getElementById('saveProjectModal')?.remove();
+ const div=document.createElement('div');div.id='saveProjectModal';div.className='modal-backdrop';
+ div.innerHTML=`<section class="panel modal-card" role="dialog" aria-modal="true" aria-label="حفظ المشروع"><h3>💾 حفظ المشروع</h3><div class="sub">اكتب اسم المشروع واسم العميل، وبعدها هتلاقيه في «مشاريعي» وتقدر تبحث عنه باسمه.</div><div class="grid">${field('saveName','اسم المشروع',entry&&!isDraftProject(entry)?entry.name:'','','text')}${field('saveClient','اسم العميل (اختياري)',entry?.client||'','','text')}</div><div class="actions"><button class="btn primary" id="saveConfirmBtn">💾 حفظ المشروع دلوقتي</button><button class="btn ghost" id="saveCancelBtn">إلغاء</button></div></section>`;
+ document.body.appendChild(div);
+ const nameEl=document.getElementById('saveName');if(nameEl)nameEl.focus();
+ document.getElementById('saveCancelBtn').onclick=()=>div.remove();
+ document.getElementById('saveConfirmBtn').onclick=()=>{
+  const name=cleanText(nameEl.value),client=cleanText(document.getElementById('saveClient').value);
+  if(!name){alert('اكتب اسمًا للمشروع عشان يتحفظ باسمه.');nameEl.focus();return}
+  div.remove();saveCurrentProject(name,client);
+ };
+ return true;
+}
+function showSavedToast(msg){
+ if(typeof document==='undefined')return;document.getElementById('savedToast')?.remove();
+ const div=document.createElement('div');div.id='savedToast';div.className='banner no-print';
+ div.innerHTML='<b>'+esc(msg)+'</b> <button class="btn primary" onclick="saveCurrentProject()">💾 حفظ المشروع</button> <button class="btn" onclick="go(\'boq\')">فتح المقايسة</button>';
+ const c=$('content');if(c)c.prepend(div);setTimeout(()=>div.remove(),10000);
+}
+// Preload/cache ALL style images in background so switching is instant offline.
+const DESIGN_STYLE_FILES=['design-images-economy.js','design-images-midrange.js','design-images.js','design-images-neoclassic.js','design-images-modern.js','design-images-natural.js','design-images-hotel.js','design-images-andalusian.js','design-images-french.js','design-images-industrial.js'];
+let designPreloadStarted=false;
+async function preloadAllDesignImages(){
+ const status=()=>document.getElementById('designOfflineStatus');
+ if(designPreloadStarted){const el=status();if(el&&window.__krDesignCached)el.textContent='✅ الصور محفوظة على الجهاز وتشتغل من غير نت';return}
+ designPreloadStarted=true;let done=0;
+ for(const f of DESIGN_STYLE_FILES){
+  try{
+   let hit=false;
+   if(typeof caches!=='undefined'){hit=!!await caches.match(f)}
+   if(!hit&&typeof fetch!=='undefined'){const r=await fetch(f);if(r.ok&&typeof caches!=='undefined'){const c=await caches.open('krevora-v15-28');await c.put(f,r.clone())}}
+  }catch(e){}
+  done++;const el=status();if(el)el.textContent=done<DESIGN_STYLE_FILES.length?('جاري تخزين صور الستايلات على الجهاز… '+done+' من '+DESIGN_STYLE_FILES.length):'✅ الصور محفوظة على الجهاز وتشتغل من غير نت';
+ }
+ window.__krDesignCached=true;
+}
+// أعمال الحديد
+const ironPresets={
+door:{label:'باب حديد',kg:28,acc:1,spec:'صاج/علب 40×40 سمك 1.5-2 مم، مفصلات وقفل، دهان برايمر + لون'},
+crittal:{label:'كريتال / شبابيك حديد',kg:16,acc:1,spec:'قطاعات كريتال/علب صغيرة سمك 1.25-1.5 مم، شبك حماية، دهان'},
+awning:{label:'تندات حديد',kg:20,acc:0,spec:'هيكل علب/مواسير + صاج معرج أو قماش، تثبيت حائطي، دهان ضد الصدأ'},
+fence:{label:'أسوار حديد',kg:20,acc:0,spec:'أعمدة علب 50×50 + قضبان/شبك، قواعد تثبيت، دهان'},
+villaGate:{label:'بوابة فيلا حديد',kg:32,acc:1,spec:'علب 50×50/60×40 سمك 2 مم، زخارف حسب التصميم، مفصلات ثقيلة وقفل/موتور اختياري'},
+hangar:{label:'هناجر (هيكل معدني)',kg:38,acc:0,spec:'أعمدة وجمالونات كمرات IPE + مدادات + صاج سقف معرج؛ الوزن تقريبي ويحتاج تصميم إنشائي'},
+rail:{label:'درابزين وسلم (بند منفصل)',kg:15,acc:0,spec:'مواسير/علب + كوبستة، تثبيت على السلم، دهان — منفصل عن باقي شغل الحديد'}};
+function ironCalc(type,w,h,qty){
+ const pr=ironPresets[type]||ironPresets.door;const area=w*h*qty;const kg=area*pr.kg;
+ const lines=[['ironSteel','حديد — '+pr.label,kg,'كجم'],['ironLabor','مصنعية تشكيل ولحام',area,'م²'],['ironPaint','دهان حديد',area,'م²']];
+ if(pr.acc)lines.push(['ironAccessory','إكسسوارات (قفل/مفصلات)',qty,'طقم']);
+ return{area,kg,lines,missing:lines.filter(([k])=>!(prices[k]>0)).map(([k])=>priceMeta[k][0])};
+}
+function ironPage(){
+ $('content').innerHTML=`<div class="page-head"><div><h2>أعمال الحديد</h2><div class="sub">كريتال وشبابيك وتندات وأسوار وبوابة فيلا وهناجر، والدرابزين بند منفصل — النوع من فوق يغير الوزن والمصنعية والسعر.</div></div></div>
+ <section class="panel"><h3>بيانات الحصر</h3><div class="grid">
+ ${selectField('ironType','نوع شغل الحديد',Object.entries(ironPresets).map(([k,v])=>[k,v.label+' — حوالي '+v.kg+' كجم/م²']),'ironTypeChanged()')}
+ ${field('ironW','العرض',1,'م')}${field('ironH','الارتفاع',2.1,'م')}${field('ironQty','العدد',1,'قطعة')}
+ </div><div class="notice" id="ironStrip"></div><div class="actions"><button class="btn primary" onclick="calcIron()">احسب التكلفة</button></div><div id="ironResult"></div>
+ <div class="actions"><button class="btn primary" onclick="addIronToBOQ()">＋ إضافة الحديد للمقايسة الموحدة</button><button class="btn ghost" onclick="go('boq')">فتح المقايسة</button></div></section>`;
+ ironTypeChanged();
+}
+function ironTypeChanged(){const t=$('ironType')?.value||'door',pr=ironPresets[t];const el=$('ironStrip');if(el)el.innerHTML='⚒ <b>'+esc(pr.label)+'</b> — '+esc(pr.spec)+' — وزن تقريبي '+pr.kg+' كجم/م² — سعر كجم الحديد: '+(prices.ironSteel>0?money(prices.ironSteel):'بدون سعر ⚠')+' — مصنعية: '+(prices.ironLabor>0?money(prices.ironLabor)+' / م²':'بدون سعر ⚠ الإجمالي هيبقى من غير مصنعية')}
+let ironResult=null;
+function calcIron(){
+ if(!validateNumbers(['ironW','ironH','ironQty']))return null;
+ const type=$('ironType').value,w=readVal('ironW'),h=readVal('ironH'),qty=readVal('ironQty');
+ if(!(w>0&&h>0&&qty>0)){alert('اكتب مقاسات وعدد أكبر من صفر.');return null}
+ const r=ironCalc(type,w,h,qty);
+ const total=r.lines.reduce((s,[k,,q])=>s+q*(prices[k]||0),0);
+ ironResult={type,w,h,qty,...r,total};
+ const el=$('ironResult');if(el)el.innerHTML=`<div class="notice">${r.missing.length?'⚠ أسعار مفقودة محسوبة بصفر: '+esc(r.missing.join('، '))+'<br>':''}المساحة: <b>${num(r.area)} م²</b> — الوزن التقريبي: <b>${num(r.kg)} كجم</b><br>${r.lines.map(([k,n,q,u])=>esc(n)+': '+num(q)+' '+u+' × '+(prices[k]>0?money(prices[k]):'بدون سعر')).join('<br>')}<br><b>الإجمالي: ${money(total)}</b></div>`;
+ return ironResult;
+}
+function addIronToBOQ(){
+ const r=ironResult||calcIron();if(!r)return false;
+ if(r.missing.length&&!confirm('⚠ أسعار مفقودة: '+r.missing.join('، ')+'\nالإجمالي ناقص. تضيفه للمقايسة برضه؟'))return false;
+ const item=makeManualItem('أعمال حديد — '+ironPresets[r.type].label+' '+num(r.w)+'×'+num(r.h)+' × '+num(r.qty),r.area,'م²',r.area?r.total/r.area:0);
+ if(!item)return false;item.sourcePage='iron';item.details={kg:r.kg};item.missingPrices=r.missing;
+ boq.push(item);if(persist()){showSavedToast('اتضاف بند الحديد للمقايسة ✅');return true}boq.pop();return false;
+}
+
 sanitizeState();
 initProjects();
+autoSeedIndicativePrices();
 if(!meta||typeof meta!=='object'||Array.isArray(meta))meta={};['lastExportAt','lastModifiedAt','lastImportAt'].forEach(k=>{if(meta[k]&&!Number.isFinite(Date.parse(meta[k])))delete meta[k]});if(meta.snoozeUntil&&!Number.isFinite(Number(meta.snoozeUntil)))delete meta.snoozeUntil;
 window.KREVORA={version:'15'};
 if(typeof window!=='undefined'&&window.addEventListener){window.addEventListener('online',updateNetStatus);window.addEventListener('offline',updateNetStatus)}

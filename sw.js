@@ -1,5 +1,5 @@
-const CACHE='krevora-v15-27';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./design-images.js'];
+const CACHE='krevora-v15-28';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./design-images-economy.js','./design-images-midrange.js','./design-images.js','./design-images-neoclassic.js','./design-images-modern.js','./design-images-natural.js','./design-images-hotel.js','./design-images-andalusian.js','./design-images-french.js','./design-images-industrial.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});
